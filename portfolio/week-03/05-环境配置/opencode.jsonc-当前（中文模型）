@@ -1,0 +1,15 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "zotero": {
+      "type": "local",
+      "command": ["/Users/liumingjie/.venv/bin/zotero-mcp"],
+      "environment": {
+        "ZOTERO_LOCAL": "true",
+        "PYTHONUTF8": "1",
+        "ZOTERO_EMBEDDING_MODEL": "BAAI/bge-small-zh-v1.5",
+        "HF_HUB_OFFLINE": "1"
+      }
+    }
+  }
+}
