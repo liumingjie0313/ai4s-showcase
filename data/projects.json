@@ -311,7 +311,7 @@
       "title": "研究设计 · 方法审计配置",
       "module": "研究设计",
       "milestone": "阶段成果一 25%",
-      "status": "in_progress",
+      "status": "completed",
       "summary": "阶段成果一汇总提交节点。已具备检索列表、RAG、综述、Gap 分析、问题陈述；假设候选清单与研究设计方案待补。",
       "deliverables": [
         {
@@ -327,19 +327,37 @@
         {
           "name": "研究问题陈述",
           "status": "completed",
-          "path": "portfolio/week-04/gap-analysis/20-gaps.md",
+          "path": "portfolio/week-05/proposal/研究问题陈述初稿.md",
           "page": "docs/w4-question.html"
         },
         {
           "name": "假设候选清单",
           "status": "completed",
-          "path": null,
-          "page": "docs/w4-hypotheses.html"
+          "path": "portfolio/week-05/proposal/50-hypotheses.md",
+          "page": "docs/w5-hypotheses.html"
         },
         {
           "name": "研究设计方案 + 方法审计配置 v1",
-          "status": "pending",
-          "path": null
+          "status": "completed",
+          "path": "portfolio/week-05/proposal/60-overview.md",
+          "page": "docs/w5-overview.html"
+        },
+        {
+          "name": "proposal-gen 多智能体（9 角色 + 21 假设 + Elo）",
+          "status": "completed",
+          "path": "portfolio/week-05/proposal-gen-agents/",
+          "page": "docs/w5-agents.html"
+        },
+        {
+          "name": "观察与审计记录（3 条审计笔记）",
+          "status": "completed",
+          "path": "portfolio/week-05/notes/观察与审计记录.md",
+          "page": "docs/w5-audit.html"
+        },
+        {
+          "name": "三闸口裁决留痕",
+          "status": "completed",
+          "path": "portfolio/week-05/proposal/memory/decisions.md"
         }
       ]
     },
@@ -489,10 +507,10 @@
       "label": "阶段成果一",
       "week": "W5",
       "weight": "25%",
-      "status": "in_progress",
-      "progress": 86,
+      "status": "completed",
+      "progress": 100,
       "title": "研究选题与研究设计（含文献综述）",
-      "desc": "覆盖检索工具列表、RAG 知识库、综述文稿、Gap 多智能体分析、研究问题陈述、假设候选清单、研究设计方案。当前已完成 6/7 项。",
+      "desc": "七项交付全部完成（W5 研究设计方案已补齐）。当前 7/7 项。",
       "cards": [
         {
           "title": "检索工具列表",
@@ -532,9 +550,9 @@
         },
         {
           "title": "研究设计方案",
-          "status": "pending",
-          "note": "待更新（W5 补齐）",
-          "page": null
+          "status": "completed",
+          "note": "proposal-gen 两轮生成链，21 假设 → 4 条幸存，含四档文献表与技术路线",
+          "page": "docs/w5-overview.html"
         }
       ]
     },
@@ -769,6 +787,30 @@
       "title": "W4 · 假设候选清单",
       "source": "portfolio/week-04/假设候选清单.md",
       "crumb": "阶段成果一 / 假设候选"
+    },
+    {
+      "file": "w5-overview",
+      "title": "W5 · 研究概述与研究设计",
+      "source": "portfolio/week-05/proposal/60-overview.md",
+      "crumb": "阶段成果一 / 研究设计"
+    },
+    {
+      "file": "w5-hypotheses",
+      "title": "W5 · 假设候选与 Elo 锦标赛",
+      "source": "portfolio/week-05/proposal/50-hypotheses.md",
+      "crumb": "阶段成果一 / 假设"
+    },
+    {
+      "file": "w5-agents",
+      "title": "W5 · proposal-gen 多智能体（9 角色）",
+      "source": "portfolio/week-05/README.md",
+      "crumb": "阶段成果一 / 多智能体"
+    },
+    {
+      "file": "w5-audit",
+      "title": "W5 · 观察与审计记录",
+      "source": "portfolio/week-05/notes/观察与审计记录.md",
+      "crumb": "阶段成果一 / 审计"
     }
   ]
 }

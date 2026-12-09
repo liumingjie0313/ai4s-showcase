@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="人工智能大模型应用 · AI for Social Science · 课程作业展示">
+<title>W5 · 观察与审计记录 · AI4S 个人工具栈与科研产出</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+  <a class="brand" href="../index.html">AI4S Portfolio<small>AI FOR SOCIAL SCIENCE · 2026 FALL</small></a>
+  <nav class="nav" id="site-nav"><a href="../index.html#overview">研究概览</a><a href="../index.html#timeline">项目之旅</a><a href="../index.html#milestone-1">阶段成果一</a><a href="../index.html#milestone-2">阶段成果二</a><a href="../index.html#milestone-final">期末报告</a><a href="../index.html#tools">工具栈</a></nav>
+  <button class="menu-toggle theme-toggle" aria-label="展开导航" title="导航">&#9776;</button>
+  <button class="theme-toggle" aria-label="切换主题" title="切换深浅色">&#9790;</button>
+</div></header>
+<main class="doc" class="doc-shell">
+<div class="container">
+  <a class="back-link" href="../index.html">&#8592; 返回首页</a>
+  <div class="doc-crumb"><a href="../index.html">首页</a> / 阶段成果一 / 审计</div>
+  <h1 id="3">观察与审计记录（实验"观察与记录"3 条 + 人工查新）</h1>
+<blockquote>
+<p>记录时间：2026-12-09｜材料：<code>50-hypotheses.md</code> tournament state / 检索留痕 / 术语表、<code>60-overview.md</code> 文献表
+本文件是反思日志素材；数据来自系统产出，判断由执行者（受用户授权全权裁决）作出。</p>
+</blockquote>
+<hr />
+<h2 id="1-elo-vs-fig-2a">观察实验 1 · Elo 自评 vs 人工裁决（迷你 Fig. 2a）</h2>
+<h3 id="11-goal-2">1.1 曲线数据（按轮次分桶，单 goal 2 个点）</h3>
+<table>
+<thead>
+<tr>
+<th>轮次</th>
+<th style="text-align: right;">A1 最高 Elo</th>
+<th style="text-align: right;">A2 最高 Elo</th>
+<th style="text-align: right;">B1 最高 Elo</th>
+<th style="text-align: right;">A1 新入池均值</th>
+<th style="text-align: right;">A2 新入池均值</th>
+<th style="text-align: right;">B1 新入池均值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 1 轮</td>
+<td style="text-align: right;">1232</td>
+<td style="text-align: right;">1232</td>
+<td style="text-align: right;">1232</td>
+<td style="text-align: right;">1200.0</td>
+<td style="text-align: right;">1200.0</td>
+<td style="text-align: right;">1200.0</td>
+</tr>
+<tr>
+<td>第 2 轮</td>
+<td style="text-align: right;">1233</td>
+<td style="text-align: right;">1262</td>
+<td style="text-align: right;">1262</td>
+<td style="text-align: right;">1216.0</td>
+<td style="text-align: right;">1200.5</td>
+<td style="text-align: right;">1195.0</td>
+</tr>
+</tbody>
+</table>
+<div class="codehilite"><pre><span></span><code>最高 Elo
+1262 |        ●────────●        (A2 / B1)
+     |        /        
+1233 |  ●────●                  (A1)
+1232 |  ●                       (三轮起点)
+     +----------------------------
+        第1轮      第2轮
+新入池 cohort 均值
+1216 |           ●              (A1)
+1200 |  ●──●─────────           (A2 1200→1200.5)
+1195 |           ●              (B1 略降)
+     +----------------------------
+        第1轮      第2轮
+</code></pre></div>
+
+<h3 id="12-2concordance">1.2 与闸口②人工裁决对照（concordance 检查）</h3>
+<table>
+<thead>
+<tr>
+<th>问</th>
+<th>Elo 第一</th>
+<th>人工最终保留</th>
+<th>是否一致</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>E1.1（1233）</td>
+<td><strong>H1.2′（Elo 1231，第2）</strong></td>
+<td>❌ 不一致</td>
+<td>E1.1 与母本 H1.2 近重复（ranker 自己标了告警）；人工选母本并吸收 E1.1 的"法院采纳初步证据"条件进修订。<strong>人工更可信</strong>：避免双轨编码重复，且保留了可追溯的源头条目。</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>H2.4（1262）</td>
+<td><strong>H2.4′ + E2.1′</strong></td>
+<td>⚠️ 部分一致</td>
+<td>第一名保留；第二名 E2.1（1202）被额外保留作竞争性并列，因 H2.4 单信号有伪造风险，E2.1 的互补性恰好补缺——<strong>Elo 名次未反映的互补价值由人工补上</strong>。</td>
+</tr>
+<tr>
+<td>B1</td>
+<td>B1.3（1262）</td>
+<td><strong>B1.3′（Elo 第一）</strong></td>
+<td>✅ 一致</td>
+<td>三维分 15、problematization 弧线完整、能统一两拨冲突，自评与人工判断同向。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>结论</strong>：3 问中 1 一致、1 部分一致、1 不一致。不一致的两处都发生在"近重复/互补性"上——这正是 Elo 锦标赛的结构性弱点：它对机制重叠的惩罚不足（E1.1 靠改进分超过母本），对机制互补的奖励不足（E2.1 排位低但人工判断必须保留）。论文 Fig. 2b/2c 用专家盲评做 concordance 检查，本次以一人完成两个角色，得到同样方向的发现：<strong>Elo 是有用的排序线索，不是可委托的裁决</strong>。</p>
+<h3 id="13-3">1.3 算术复核（抽 3 场，用独立计算重算）</h3>
+<table>
+<thead>
+<tr>
+<th>场次</th>
+<th>赛前</th>
+<th>裁决</th>
+<th>期望 E₁ / E₂</th>
+<th>重算赛后</th>
+<th>与 ranker 一致？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1-M1</td>
+<td>1200 vs 1200</td>
+<td>H1.2 胜</td>
+<td>0.5000 / 0.5000</td>
+<td>1184 / 1216</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>A1-M1（第2轮）H1.2 vs E1.1</td>
+<td>1232 vs 1200</td>
+<td>E1.1 胜</td>
+<td>0.5459 / 0.4541</td>
+<td>1215 / 1217</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>B1-M6（第2轮）B1.6 vs B1.2</td>
+<td>1184 vs 1168</td>
+<td>B1.6 胜</td>
+<td>0.5230 / 0.4770</td>
+<td>1199 / 1153</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<p>复核方式：独立脚本按 E=1/(1+10^((R₂−R₁)/400))、K=32 重算全部 31 场，与落盘日志逐场比对一致；计算脚本为临时文件，验证后已删除。算术无误，但<strong>算术无误不等于裁决可靠</strong>——对辩胜负本身就是同模型判断。</p>
+<h3 id="14">1.4 曲线变化的诚实解读</h3>
+<ul>
+<li>A2/B1 最高 Elo 1232→1262（+30）：说明跨轮续赛让强势条目累积优势；但这也是"老条目打更多场"的自然结果，不等于第 2 轮质量真提升。</li>
+<li>A1 最高 Elo 几乎持平（1232→1233）：演化版 E1.1 只微超母本，说明 meta-critique 的"边界写进机制段"改进有效但增量小。</li>
+<li>B1 新入池 cohort 均值略降（1200→1195）：第 2 轮新生成的 B1.5/B1.6 分值低于首轮；可能原因：meta-critique 让 generator 收窄边界后假设更保守，也可能老假设确实更强。<strong>两种可能都如实记录</strong>，不强行解释为"改进失败"。</li>
+</ul>
+<hr />
+<h2 id="2">观察实验 2 · 检索标记审计</h2>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>数值</th>
+<th>计算口径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[检索新增]</code> 引用总量</td>
+<td>6</td>
+<td>S-1～S-6</td>
+</tr>
+<tr>
+<td>每问探索式检索次数</td>
+<td>2（A1/A2 各 2，B1 0——输入材料封死）</td>
+<td>generator 日志</td>
+</tr>
+<tr>
+<td>每条假设检索次数上限</td>
+<td>≤3（实际平均 &lt;1）</td>
+<td>未超预算</td>
+</tr>
+<tr>
+<td>reflection 核验通过（✅，含使用限制）</td>
+<td>4 / 6 = 66.7%</td>
+<td>表 A A13–A15 + 山西高院</td>
+</tr>
+<tr>
+<td>降级（⚠️）</td>
+<td>2 / 6 = 33.3%</td>
+<td>表 B B1–B3 中的 2 条（律所文章/转载平台）</td>
+</tr>
+<tr>
+<td>无法核验（❌）</td>
+<td>0</td>
+<td>无张冠李戴</td>
+</tr>
+<tr>
+<td>否决关联</td>
+<td>1 条（H2.5 因 S-2 反证被一票否决）</td>
+<td>核验直接改变了最终假设集</td>
+</tr>
+</tbody>
+</table>
+<p><strong>发现</strong>：检索接地不是"装饰性引用"——6 条中 1 条直接促成了否决（H2.5），1 条促成修订（E2.1 删税务非正常户），1 条为唯一保留项 H2.4′ 提供核心机制证据（A13/A15）。但来源层级偏低：4/6 是法院推送或律所文章，说明中文法教义场景下"可检索≠可引用"，这正是 overview 表 B 存在的原因。</p>
+<hr />
+<h2 id="3_1">观察实验 3 · 可读性资产审计</h2>
+<h3 id="31-2-3">3.1 术语表覆盖率（闸口②呈现的假设随机抽 3 条）</h3>
+<table>
+<thead>
+<tr>
+<th>抽查条目</th>
+<th>其中的术语</th>
+<th>在全局表可查？</th>
+<th>有具体例子？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1.2</td>
+<td>三族标准、终本、初步证据—反证结构、举证责任转移</td>
+<td>✅ 4/4</td>
+<td>✅ 4/4</td>
+</tr>
+<tr>
+<td>H2.4</td>
+<td>终本、初步证据—反证结构、可反驳、非上市有限责任公司</td>
+<td>✅ 3/3（"非上市有限责任公司"为普通名词不属术语）</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>B1.3</td>
+<td>单一时点要件假设、程序节点、可编码性、problematization</td>
+<td>✅ 4/4（problematization 在 prober/文档语境中释义）</td>
+<td>✅ 3/3 实质术语</td>
+</tr>
+</tbody>
+</table>
+<p><strong>覆盖率 11/11 = 100%</strong>；未发现 generator"先入表再用"纪律违反。注意：这是设计良好的样本——第 1 轮 reflection 曾点名 H1.1/H2.1/B1.1 表述不自足，meta-critique 第 3 条指令要求"术语回指"，第 2 轮新假设 6/6 执行。说明纪律是靠<strong>轮间反馈</strong>修出来的，不是一次到位。</p>
+<h3 id="32-a-2">3.2 文献表回查（从表 A 随机抽 2 条自测）</h3>
+<table>
+<thead>
+<tr>
+<th>抽查</th>
+<th>书目信息</th>
+<th>3 分钟内能否找到原文？</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1 李增萍2025</td>
+<td>《社科大法学》2025年第1期，第59—78页</td>
+<td>✅ 可：刊名+卷期+页码齐全，可直接检索</td>
+<td>书目完整纪律执行</td>
+</tr>
+<tr>
+<td>A14 山西高院2026-10</td>
+<td>官网 URL 含日期路径，标题完整</td>
+<td>✅ 可：URL 直接可读</td>
+<td>书目完整纪律执行</td>
+</tr>
+</tbody>
+</table>
+<p><strong>回查成功率 2/2</strong>。对照：表 B B2（陈姝、叶佳）缺原刊名卷期页码，<strong>未能</strong>在 3 分钟内回查到原刊——已被正确降级到表 B 并列为表 C 待补，没有伪装成表 A。这正是四档分表的价值。</p>
+<hr />
+<h2 id="2ai">人工查新记录（闸口②后，AI 不代终判）</h2>
+<blockquote>
+<p>文档规定：对保留 1–2 条的假设由研究者本人跑 <code>search-paper-ai4s-class</code> skill 做最终新颖性核查。本机 <code>tools-stack/my-paper-search/</code> 存在多源检索 skill（三源结构化检索）。本次以 WebSearch 两组关键词做<strong>线索级</strong>查新，终判仍归用户。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>检索式</th>
+<th>时间</th>
+<th>命中</th>
+<th>与保留假设的关系</th>
+<th>新颖性线索</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>新公司法第54条 不能清偿 认定标准 持续经营能力 执行终本 2026</td>
+<td>2026-12-09</td>
+<td>5</td>
+<td>H1.2′/H2.4′/B1.3′</td>
+<td>已检出文献集中在"标准选择"与"举证责任"描述；<strong>未检出</strong>把宽严对立统一为"可反驳初证状态不同截点"的专门论证——B1.3′ 有新颖性空间，但需阶段0补正式检索</td>
+</tr>
+<tr>
+<td>股东出资加速到期 裁判 终本 经营异常 代理变量 不能清偿 实证研究</td>
+<td>2026-12-09</td>
+<td>5</td>
+<td>E2.1′</td>
+<td>已检出 25 样本/321 样本的实况描述；<strong>未检出</strong>以"代理变量低相关互补"为操作化原则的研究——E2.1′ 有增量，但会计/金融领域 going-concern 预测文献尚未检索（表 C C3），不能断言抢发不存在</td>
+</tr>
+</tbody>
+</table>
+<p><strong>终判保留</strong>：用户需用 <code>tools-stack/my-paper-search</code> 做三源结构化检索后再下新颖性终判；本记录只提供线索，不构成"已查新通过"。</p>
+<hr />
+<h2 id="_1">修改实验（本次未改系统）</h2>
+<p>按实验纪律"修改过系统的同学加做一条"——本次直接安装教师参考实现、未改任何角色 prompt，故无修改前后对照。后续如要打磨，建议选题：<strong>prober 方向问拦截率对照</strong>（把 prober.md 硬约束加粗前后各跑同一 gap，比较是否出现"能否降低"式方向问）——这是本轮真实观察到的风险点（B2 未押但已产出，问句纪律守住了）。</p>
+</div>
+</main>
+<footer class="site-footer"><div class="container">
+  <span>人工智能大模型应用（AI for Social Science） · 2026 秋季 · 更新于 2026-12-09</span>
+  <span>本站为课程作业展示 · <a href="https://haichaozheng.github.io/ai4s-showcase/intro.html" target="_blank" rel="noopener">课程官方主页 &#8599;</a></span>
+</div></footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

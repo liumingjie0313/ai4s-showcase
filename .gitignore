@@ -18,6 +18,7 @@ Thumbs.db
 /week2/
 /week3作业综述/
 /week4/
+/week5/
 /week11/
 /.opencode/
 /renderer/
@@ -28,6 +29,7 @@ Thumbs.db
 # === 大体积模型权重 / 环境依赖 / 案例数据（非个人产出） ===
 models--sentence-transformers--all-MiniLM-L6-v2.zip
 portfolio/week-01/case-nlp.zip
+proposal-gen.zip
 *.pt
 *.bin
 *.safetensors
