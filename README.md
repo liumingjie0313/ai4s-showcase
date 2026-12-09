@@ -2,6 +2,9 @@
 
 《人工智能大模型应用（AI for Social Science）》课程作业展示网站，部署于 GitHub Pages。基于课程官方 [intro.html](https://haichaozheng.github.io/ai4s-showcase/intro.html) 及子页面（项目之旅 / 每周材料 / 精彩项目）梳理的 W1–W9 交付规范构建。
 
+> **在线地址**：https://liumingjie0313.github.io/ai4s-showcase/
+> **源码仓库**：https://github.com/liumingjie0313/ai4s-showcase
+
 > **当前进度**：W1–W4 已全部补齐并归档（2026-12-09）；W5–W9 以占位卡片呈现，随作业推进增量更新。全程未删除或修改任何原始作业文件——归档均为复制。补全项含从课程官网下载的 3 份附件（case-nlp.zip / WoS-api-key.md / RAG-lab.md）与基于本机留痕整理的 9 份正式交付件。
 
 ---
