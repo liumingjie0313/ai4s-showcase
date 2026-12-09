@@ -23,6 +23,9 @@ except ImportError:
 ROOT = Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "data" / "projects.json").read_text(encoding="utf-8"))
 SITE = DATA["site"]
+# GitHub 仓库地址：目录型源文件在 Pages 上无目录索引，改指向仓库目录页
+REPO_URL = "https://github.com/liumingjie0313/ai4s-showcase"
+REPO_BRANCH = "main"
 
 STATUS_LABEL = {
     "completed": "Completed",
@@ -122,7 +125,10 @@ def source_link(path: str) -> str:
     if p.is_file():
         return f' <a href="{path}" download>下载源文件</a>'
     if p.is_dir():
-        return f' <a href="{path}/">源文件目录</a>'
+        # Pages 不提供目录索引；指向 GitHub 仓库目录页（可浏览/逐个下载）
+        from urllib.parse import quote
+        url = f"{REPO_URL}/tree/{REPO_BRANCH}/{quote(path.strip('/'), safe='/')}" 
+        return f' <a href="{url}" target="_blank" rel="noopener">源文件目录 &#8599;</a>'
     return ""
 
 
