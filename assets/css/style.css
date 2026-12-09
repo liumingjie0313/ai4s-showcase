@@ -62,7 +62,7 @@ code, pre { font-family: var(--font-mono); }
   height: 60px; display: flex; align-items: center; gap: 24px;
 }
 .brand { font-family: var(--font-serif); font-weight: 700; font-size: 1.02rem; color: var(--text); white-space: nowrap; }
-.brand small { display: block; font-family: var(--font-sans); font-weight: 400; font-size: .68rem; color: var(--text-muted); letter-spacing: .04em; }
+.brand small { display: block; font-family: var(--font-sans); font-weight: 400; font-size: .66rem; color: var(--text-muted); letter-spacing: .02em; }
 .nav { display: flex; gap: 4px; margin-left: auto; flex-wrap: wrap; }
 .nav a { color: var(--text-muted); font-size: .88rem; padding: 6px 10px; border-radius: 6px; }
 .nav a:hover { color: var(--accent); background: var(--accent-soft); text-decoration: none; }
@@ -82,10 +82,33 @@ section { padding: 64px 0 16px; }
 .section-desc { color: var(--text-muted); max-width: 760px; margin: 0 0 28px; }
 
 /* ---------- Hero ---------- */
-.hero { padding: 72px 0 48px; border-bottom: 1px solid var(--border); }
-.hero h1 { font-family: var(--font-serif); font-size: clamp(2rem, 5vw, 3rem); margin: 12px 0 16px; line-height: 1.25; }
+.hero { padding: 52px 0 48px; border-bottom: 1px solid var(--border); }
+/* 身份铭牌：姓名与学号为页面首要标识 */
+.identity {
+  display: inline-block; padding: 14px 22px 14px 20px; margin-bottom: 28px;
+  border: 1px solid var(--border); border-left: 4px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0; background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.identity-name { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700; line-height: 1.2; letter-spacing: .06em; }
+.identity-id {
+  display: inline-block; margin-top: 6px; font-family: var(--font-mono); font-size: .9rem;
+  color: var(--accent); background: var(--accent-soft); padding: 2px 10px; border-radius: 5px;
+}
+.identity-course { margin-top: 8px; font-size: .8rem; color: var(--text-muted); }
+.hero h1 { font-family: var(--font-serif); font-size: clamp(2rem, 5vw, 3rem); margin: 8px 0 16px; line-height: 1.25; }
 .hero .hero-sub { color: var(--text-muted); font-size: 1.05rem; max-width: 720px; }
 .hero-meta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+/* Hero 实时统计条 */
+.hero-stats { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+.stat {
+  flex: 1 1 150px; min-width: 130px; padding: 14px 18px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.stat-num { display: block; font-family: var(--font-serif); font-size: 1.8rem; font-weight: 700; color: var(--accent); line-height: 1.1; }
+.stat-num small { font-size: .9rem; color: var(--text-muted); font-weight: 400; }
+.stat-label { display: block; margin-top: 4px; font-size: .78rem; color: var(--text-muted); letter-spacing: .03em; }
 .pill {
   display: inline-flex; align-items: center; gap: 6px; font-size: .82rem;
   padding: 5px 12px; border-radius: 999px; background: var(--surface-alt);
@@ -244,7 +267,11 @@ section { padding: 64px 0 16px; }
 @media (max-width: 520px) {
   .framework { grid-template-columns: 1fr; }
   section { padding: 44px 0 12px; }
-  .hero { padding: 48px 0 36px; }
+  .hero { padding: 40px 0 32px; }
+  .identity { display: block; padding: 14px 18px; }
+  .identity-name { font-size: 1.3rem; }
+  .stat { flex: 1 1 calc(50% - 6px); min-width: 0; padding: 12px 14px; }
+  .stat-num { font-size: 1.5rem; }
 }
 
 @media print {

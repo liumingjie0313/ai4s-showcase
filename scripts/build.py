@@ -38,6 +38,9 @@ def badge(status: str) -> str:
     return f'<span class="badge {status}">{STATUS_LABEL.get(status, status)}</span>'
 
 
+STU = SITE["student"]
+
+
 def nav_html(prefix: str = "") -> str:
     """prefix 为子页面回根目录的相对前缀，如 '../'；首页为空。"""
     links = "".join(
@@ -45,7 +48,7 @@ def nav_html(prefix: str = "") -> str:
         for item in SITE["nav"]
     )
     return f"""<header class="site-header"><div class="header-inner">
-  <a class="brand" href="{prefix}index.html">AI4S Portfolio<small>AI FOR SOCIAL SCIENCE · 2026 FALL</small></a>
+  <a class="brand" href="{prefix}index.html">{STU['name']} · AI4S Portfolio<small>{STU['studentId']} · AI FOR SOCIAL SCIENCE · 2026 FALL</small></a>
   <nav class="nav" id="site-nav">{links}</nav>
   <button class="menu-toggle theme-toggle" aria-label="展开导航" title="导航">&#9776;</button>
   <button class="theme-toggle" aria-label="切换主题" title="切换深浅色">&#9790;</button>
@@ -54,7 +57,7 @@ def nav_html(prefix: str = "") -> str:
 
 def footer_html(prefix: str = "") -> str:
     return f"""<footer class="site-footer"><div class="container">
-  <span>{SITE['course']} · {SITE['semester']} · 更新于 {SITE['updated']}</span>
+  <span><strong>{STU['name']}</strong> · 学号 {STU['studentId']} · {SITE['course']} · {SITE['semester']} · 更新于 {SITE['updated']}</span>
   <span>本站为课程作业展示 · <a href="{SITE['courseIntro']}" target="_blank" rel="noopener">课程官方主页 &#8599;</a></span>
 </div></footer>"""
 
@@ -68,8 +71,9 @@ def page_shell(title: str, body: str, prefix: str = "", doc: bool = False) -> st
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="{SITE['subtitle']}">
-<title>{title} · {SITE['title']}</title>
+<meta name="description" content="{SITE['subtitle']} · {STU['name']}（学号 {STU['studentId']}）">
+<meta name="author" content="{STU['name']}">
+<title>{title} · {STU['name']} · {SITE['title']}</title>
 <link rel="stylesheet" href="{css}">
 </head>
 <body>
@@ -96,15 +100,29 @@ def render_framework(research: dict) -> str:
   <ul class="fw-nodes">{nodes}</ul>
 </div>"""
     r = research
+    weeks_done = sum(1 for w in DATA["weeks"] if w["status"] == "completed")
+    tools_n = len(DATA["tools"])
+    m1 = next(m for m in DATA["milestones"] if m["id"] == "milestone-1")
     return f"""<section id="overview" class="container">
   <div class="hero">
+    <div class="identity">
+      <div class="identity-name">{STU['name']}</div>
+      <div class="identity-id">学号 {STU['studentId']}</div>
+      <div class="identity-course">{SITE['course']} · {SITE['semester']}</div>
+    </div>
     <div class="section-kicker">Research Overview</div>
     <h1>{r['topic']}</h1>
     <div class="hero-sub"><strong>{r['subtitle']}</strong><br>{r['abstract']}</div>
     <div class="hero-meta">
       <span class="pill">&#9679; 研究问题：{r['question']}</span>
       <span class="pill">&#9679; 工具栈覆盖 5 大科研模块</span>
-      <span class="pill">&#9679; W1–W4 已完成</span>
+      <span class="pill">&#9679; W1–W{weeks_done} 已完成</span>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">{weeks_done}<small>/9</small></span><span class="stat-label">周次完成</span></div>
+      <div class="stat"><span class="stat-num">{m1['progress']}<small>%</small></span><span class="stat-label">阶段成果一</span></div>
+      <div class="stat"><span class="stat-num">{tools_n}</span><span class="stat-label">自设计工具</span></div>
+      <div class="stat"><span class="stat-num">5</span><span class="stat-label">科研模块</span></div>
     </div>
   </div>
   <div style="margin-top:36px">
@@ -262,11 +280,11 @@ def build_tools_stack() -> str:
   {tools}
   <h2>待补模块</h2>
   <ul>
-    <li>W5：研究设计方案 + 方法审计配置</li>
     <li>W6–W7：数据 Skill / 分析 Skill</li>
     <li>W8：LangGraph 科研智能体系统（显式状态 + interrupt 断点）</li>
     <li>W9：论文评审 Skill（五维模拟评审）</li>
   </ul>
+  <p class="fw-note">注：W5 研究设计方案与方法审计配置已由 proposal-gen 多智能体实验补齐，见 <a href="w5-overview.html">研究概述与研究设计 &#8599;</a>。</p>
 </div>"""
     return page_shell("工具栈架构汇总", body, prefix="../", doc=True)
 

@@ -4,7 +4,11 @@
     "subtitle": "人工智能大模型应用 · AI for Social Science · 课程作业展示",
     "course": "人工智能大模型应用（AI for Social Science）",
     "semester": "2026 秋季",
-    "author": "博士生个人科研工具栈",
+    "author": "刘明杰",
+  "student": {
+    "name": "刘明杰",
+    "studentId": "226030105008"
+  },
     "updated": "2026-12-09",
     "courseIntro": "https://haichaozheng.github.io/ai4s-showcase/intro.html",
     "nav": [
