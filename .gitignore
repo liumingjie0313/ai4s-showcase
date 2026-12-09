@@ -62,6 +62,11 @@ literature-review.zip
 literature-review/
 portfolio/week-03/01-原始skill包/
 
+# === 归档中同样不公开的隐私/重复副本 ===
+portfolio/**/05-环境配置/
+**/opencode.jsonc*
+**/review-gen-lab (1).md
+
 # === 临时目录 / 构建缓存 ===
 .tmp/
 *.log
