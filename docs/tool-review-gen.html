@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="人工智能大模型应用 · AI for Social Science · 课程作业展示">
+<title>工具② · review-gen · AI4S 个人工具栈与科研产出</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+  <a class="brand" href="../index.html">AI4S Portfolio<small>AI FOR SOCIAL SCIENCE · 2026 FALL</small></a>
+  <nav class="nav" id="site-nav"><a href="../index.html#overview">研究概览</a><a href="../index.html#timeline">项目之旅</a><a href="../index.html#milestone-1">阶段成果一</a><a href="../index.html#milestone-2">阶段成果二</a><a href="../index.html#milestone-final">期末报告</a><a href="../index.html#tools">工具栈</a></nav>
+  <button class="menu-toggle theme-toggle" aria-label="展开导航" title="导航">&#9776;</button>
+  <button class="theme-toggle" aria-label="切换主题" title="切换深浅色">&#9790;</button>
+</div></header>
+<main class="doc" class="doc-shell">
+<div class="container">
+  <a class="back-link" href="../index.html">&#8592; 返回首页</a>
+  <div class="doc-crumb"><a href="../index.html">首页</a> / 工具栈 / 自设计工具</div>
+  <hr />
+<p>name: review-gen
+description: 人在环路的综述生成工作流。基于 LiRA 参考架构，把研究判断（信什么文献、怎么组织、引用是否成立、终稿是否合格）交还用户，AI 只做机械执行。按"检索→筛选→提取→组织→生成→审查"六阶段推进，在 G-纳入 / G-大纲 / G-引用 / G-终审 四个闸口必停等人裁决，所有决策留痕到 review/memory/decisions.md。适用于课程综述作业、开题研究现状、独立 review 文章的初稿生成。当用户要求"生成综述""写文献回顾""按我的文献库写 review"时使用。
+whenToUse: 用户要求基于文献库生成/改写综述、文献回顾、研究现状、related work；或要求按人在环路方式分阶段产出综述并保留裁决记录时使用。</p>
+<hr />
+<h1 id="review-gen">review-gen · 人在环路的综述生成</h1>
+<blockquote>
+<p>核心纪律：<strong>AI 执行机械活，你在闸口做判断</strong>。本 skill 不是 LiRA 的全自动管道——它把大纲定稿、引用核验、终审接受这三个 LiRA 交给机器的判断拿回来交给你。到闸口必须停下，不得越过。</p>
+</blockquote>
+<h2 id="_1">使用前提（每次开始先检查）</h2>
+<ul>
+<li>Zotero MCP 已连库，且已执行过 <code>update-db --fulltext</code> 建立 <code>[semantic]</code> 向量索引。</li>
+<li>本 skill <strong>只读 Zotero，不写库</strong>。</li>
+<li>续跑时先读 <code>review/PROGRESS.md</code>，从上次中断的闸口继续，不重跑已完成阶段。</li>
+</ul>
+<h2 id="1">六阶段 · 谁来做（这是你第1步的设计，可按自己的判断改）</h2>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>角色</th>
+<th>做什么</th>
+<th>检索方式</th>
+<th>谁负责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 检索</td>
+<td>Researcher</td>
+<td>关键词矩阵 × 同义词 × 英文对应词，跑关键词 + 语义检索</td>
+<td>Zotero MCP 关键词 + <code>[semantic]</code></td>
+<td>AI 执行；<code>【需你裁决】检索词是否有效</code></td>
+</tr>
+<tr>
+<td>2 筛选</td>
+<td>Researcher</td>
+<td>去重、按纳入排除标准过滤、建文献池</td>
+<td>不需要</td>
+<td>AI 初筛 → <strong>G-纳入 人裁决</strong></td>
+</tr>
+<tr>
+<td>3 提取</td>
+<td>Researcher</td>
+<td>逐篇填矩阵：研究问题｜理论框架｜方法｜核心发现｜局限</td>
+<td>摘要先行，全文只给核心 3–4 篇</td>
+<td>AI 提取；人抽查准确性</td>
+</tr>
+<tr>
+<td>4 组织</td>
+<td>Outline Drafter</td>
+<td>按争议点/理论流派/方法/情境聚类，产出候选大纲</td>
+<td>不需要</td>
+<td>AI 聚类 → <strong>G-大纲 人裁决（最重）</strong></td>
+</tr>
+<tr>
+<td>5 生成</td>
+<td>Subsection Writer → Editor</td>
+<td>逐节检索（≤文献池 25%）、写分节草稿、Editor 润色不改事实</td>
+<td>每节一次 Zotero 语义检索</td>
+<td>AI 写 → <strong>G-引用 人抽查</strong></td>
+</tr>
+<tr>
+<td>6 审查</td>
+<td>Reviewer</td>
+<td>Snyder 四准则打分（完整性/透明性/清晰性/贡献），最多 3 轮</td>
+<td>不需要</td>
+<td>AI 打分 → <strong>G-终审 人裁决</strong></td>
+</tr>
+</tbody>
+</table>
+<p>判断标准（记牢）：<strong>机械转换（格式化、润色、按模板提取）可自动；涉及研究判断（信什么、怎么组织、引用是否成立、终稿是否合格）必须人做。</strong></p>
+<h2 id="_2">四个闸口 · 行为写死</h2>
+<p>到达任一闸口，AI 必须：<strong>停止一切后续动作 → 按下列清单呈现信息 → 等待你的明确决策 → 把决策写进 <code>review/memory/decisions.md</code> → 才继续</strong>。你没有回复前，不得自行推进。</p>
+<h3 id="g-2">G-纳入（阶段 2 后）</h3>
+<ul>
+<li><strong>呈现</strong>：文献池完整清单（编号｜作者年份｜标题｜一句话主题｜纳入理由）、被排除项及排除理由、按主题分支的分布统计。</li>
+<li><strong>等什么决策</strong>：哪几篇跑题要剔除？缺哪个主题分支需要补检索？</li>
+<li><strong>留痕</strong>：<code>decisions.md</code> 记 <code>G-纳入 | 剔除 Lxx 因为… | 补检索词"…"</code>。</li>
+</ul>
+<h3 id="g-4">G-大纲（阶段 4 后，最重）</h3>
+<ul>
+<li><strong>呈现</strong>：候选大纲（逐级标题 + 每节一句话争议陈述）、每节归入的文献编号、聚类依据、你可执行的操作提示（合并/拆分/调序/改标题）。</li>
+<li><strong>等什么决策</strong>：聚类对不对？节该合并/拆分吗？是否按主题组织（而非逐篇罗列）？</li>
+<li><strong>留痕</strong>：<code>decisions.md</code> 记 <code>G-大纲 | 合并 3.2 与 3.4 因为… | 新增 3.3 因为…</code>。</li>
+</ul>
+<h3 id="g-5">G-引用（阶段 5，写完一节即停一次）</h3>
+<ul>
+<li><strong>呈现</strong>：本节全部观点句及其句末出处（完整标题作语义锚点）、随机抽取的 3 条引用对应的原文片段。</li>
+<li><strong>等什么决策</strong>：这 3 条引用是否真的支撑了该论点？有无幻觉引用/清单外文献/张冠李戴？</li>
+<li><strong>留痕</strong>：<code>decisions.md</code> 记 <code>G-引用 | 3.1 节 | L02 出处错配，改为…</code>。</li>
+</ul>
+<h3 id="g-6">G-终审（阶段 6 后）</h3>
+<ul>
+<li><strong>呈现</strong>：Reviewer 四准则打分表（各维度分数 + 理由）、轮次 N/3、上一轮到本轮的改动摘要、未解决的问题清单。</li>
+<li><strong>等什么决策</strong>：接受本轮终稿，还是再来一轮（并指明改哪里）？满 3 轮仍未通过也必须交给你裁决，不得自动发布。</li>
+<li><strong>留痕</strong>：<code>decisions.md</code> 记 <code>G-终审 | 第2轮 | 接受，条件是…</code> 或 <code>再来一轮，因为…</code>。</li>
+</ul>
+<h2 id="_3">留痕（可审计的落点）</h2>
+<p>每次闸口决策追加到 <code>review/memory/decisions.md</code>，格式：</p>
+<div class="codehilite"><pre><span></span><code>## YYYY-MM-DD HH:MM · G-大纲 · 第N次
+- 呈现了什么：（清单/大纲/引用/打分表的摘要）
+- 我的决策：（合并/剔除/改标题/接受/重来）
+- 理由：（为什么，对照 LiRA 的偏离度）
+- 下一步：（AI 接下来该做什么）
+</code></pre></div>
+
+<p>这份文件同时是你课后反思日志的现成素材——围绕"AI 辅助综述流程中的人工判断点"与"闸口设计取舍（对照 LiRA 的偏离度）"展开。</p>
+<h2 id="_4">输出文件组织</h2>
+<div class="codehilite"><pre><span></span><code>review/
+├── PROGRESS.md              # 当前阶段、已完成闸口、中断点，支持续跑
+├── memory/decisions.md      # 所有闸口决策留痕
+├── 01-pool.md               # 文献池（G-纳入 后定稿）
+├── 02-extraction.md         # 提取矩阵
+├── 03-outline.md            # 候选大纲 + 定稿大纲（G-大纲 后）
+├── 04-drafts/               # 分节草稿（每节一个文件）
+├── 05-edited/               # Editor 润色稿
+└── final/综述.md            # 终稿 + 参考文献 + 检索附录
+</code></pre></div>
+
+<p>每完成一个阶段，更新 <code>PROGRESS.md</code> 的当前状态。</p>
+<h2 id="_5">引用纪律（防幻觉）</h2>
+<ul>
+<li>正文引用一律先用<strong>完整标题作语义锚点</strong>：<code>（"论文完整标题", 年份）</code>，终稿定稿后才统一转成编号或作者-年份。</li>
+<li>只能用 <code>01-pool.md</code> 与 <code>02-extraction.md</code> 里出现过的文献；出现清单外文献视为错误。</li>
+<li>每节写完跑 G-引用抽查（3 条）；终稿前核对正文与参考文献一一对应。</li>
+</ul>
+<h2 id="lira">与 LiRA 的对照（自查用，写进反思）</h2>
+<table>
+<thead>
+<tr>
+<th>LiRA 机制</th>
+<th>本 skill 的做法</th>
+<th>偏离性质</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Outline Drafter 候选→自动合并</td>
+<td>候选大纲 → <strong>G-大纲 你裁决</strong></td>
+<td>特性：人在环路</td>
+</tr>
+<tr>
+<td>Reviewer 四准则自动循环 ≤3 轮</td>
+<td>打分 → <strong>G-终审 你裁决</strong></td>
+<td>特性：人在环路</td>
+</tr>
+<tr>
+<td>逐节 FAISS 检索 ≤25%</td>
+<td>每节一次 Zotero 语义检索 ≤25%</td>
+<td>换索引引擎，机制保留</td>
+</tr>
+<tr>
+<td>Citation 标题锚点→编号</td>
+<td>生成 + 后处理 + <strong>G-引用 抽查</strong></td>
+<td>机制保留 + 加闸口</td>
+</tr>
+<tr>
+<td>LangGraph 自动编排</td>
+<td>学生=编排者，skill=编排纪律</td>
+<td>特性：这正是教学点</td>
+</tr>
+</tbody>
+</table>
+<p><code>【需你裁决】</code> 每处偏离是特性（人在环路）还是缺陷（实现偷懒）？在反思日志里逐行说明。</p>
+<h2 id="_6">卡住时</h2>
+<ul>
+<li>语义检索提示 not available → 退回关键词检索，课后补装 <code>[semantic]</code> 并 <code>update-db</code>。</li>
+<li>综述像逐篇罗列 → 回 G-大纲，检查是否按主题组织。</li>
+<li>AI 引用清单外文献 → 回到"引用纪律"，跑 G-引用抽查。</li>
+<li>skill 不触发 → 检查 description 是否写清使用场景，或显式 <code>@review-gen</code> 点名。</li>
+</ul>
+<h2 id="references">references（分阶段提示词模板）</h2>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>用于</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>references/gate-protocol.md</code></td>
+<td>四个闸口的通用呈现/等待/留痕协议</td>
+</tr>
+<tr>
+<td><code>references/01-researcher.md</code></td>
+<td>检索 + 筛选 + 提取阶段的提示词</td>
+</tr>
+<tr>
+<td><code>references/02-outline-drafter.md</code></td>
+<td>聚类成候选大纲的提示词</td>
+</tr>
+<tr>
+<td><code>references/03-subsection-writer.md</code></td>
+<td>逐节检索 + 写分节的提示词（课堂试跑原型）</td>
+</tr>
+<tr>
+<td><code>references/04-reviewer.md</code></td>
+<td>四准则打分 + Editor 润色的提示词</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>写作质量素材（共识/缺陷/评述写法、句式库、自检脚本）可复用你已有的 <code>literature-review/references/</code>，不必重写。</p>
+</blockquote>
+</div>
+</main>
+<footer class="site-footer"><div class="container">
+  <span>人工智能大模型应用（AI for Social Science） · 2026 秋季 · 更新于 2026-12-09</span>
+  <span>本站为课程作业展示 · <a href="https://haichaozheng.github.io/ai4s-showcase/intro.html" target="_blank" rel="noopener">课程官方主页 &#8599;</a></span>
+</div></footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

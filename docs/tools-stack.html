@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="人工智能大模型应用 · AI for Social Science · 课程作业展示">
+<title>工具栈架构汇总 · AI4S 个人工具栈与科研产出</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+  <a class="brand" href="../index.html">AI4S Portfolio<small>AI FOR SOCIAL SCIENCE · 2026 FALL</small></a>
+  <nav class="nav" id="site-nav"><a href="../index.html#overview">研究概览</a><a href="../index.html#timeline">项目之旅</a><a href="../index.html#milestone-1">阶段成果一</a><a href="../index.html#milestone-2">阶段成果二</a><a href="../index.html#milestone-final">期末报告</a><a href="../index.html#tools">工具栈</a></nav>
+  <button class="menu-toggle theme-toggle" aria-label="展开导航" title="导航">&#9776;</button>
+  <button class="theme-toggle" aria-label="切换主题" title="切换深浅色">&#9790;</button>
+</div></header>
+<main class="doc" class="doc-shell">
+<div class="container">
+  <a class="back-link" href="../index.html">&#8592; 返回首页</a>
+  <div class="doc-crumb"><a href="../index.html">首页</a> / 工具栈汇总</div>
+  <h1>个人科研工具栈汇总</h1>
+  <blockquote><strong>阶段成果二（W8，15%）</strong>：覆盖文献检索、综述、空缺识别、假设构建、方法设计等环节的个人工具栈，其中至少 2 个为自设计工具。</blockquote>
+  <p>当前已构建 <strong>3 个自设计工具</strong>，覆盖文献智能与选题两大模块。工具栈遵循统一原则：<strong>人判断、AI 执行</strong>；关键闸口人工裁决；全过程留痕可审计。</p>
+  <div style="margin:28px 0;padding:20px;background:var(--surface);border:1px solid var(--border);border-radius:10px">
+  <h2 style="margin-top:0">my-paper-search <span class="tl-meta">文献智能 · 检索 · W2 · v1.2.0</span></h2>
+  <p>多源文献检索 Skill：arXiv / OpenAlex / Google Scholar（占位）/ Web of Science，输出带 query / source / retrieved_at 留痕列的 CSV，并生成多源覆盖对比。</p>
+  <p><strong>源码路径：</strong><code>tools-stack/my-paper-search/</code></p>
+  <ol class="arch-list"><li>输入层：检索词 + 数据源参数</li><li>执行层：4 个独立脚本 + 公共模块 _common.py</li><li>留痕层：CSV 三列元数据 + 覆盖率统计</li><li>边界层：不检索 CNKI、不导入 Zotero、不替人决定纳入排除</li></ol>
+  <p><a href="tool-my-paper-search.html">查看完整说明 &#8599;</a></p>
+</div><div style="margin:28px 0;padding:20px;background:var(--surface);border:1px solid var(--border);border-radius:10px">
+  <h2 style="margin-top:0">review-gen <span class="tl-meta">文献智能 · 综述 · W3 · v1.0</span></h2>
+  <p>人在环路的综述生成 Skill。基于 LiRA 参考架构，把研究判断交还给用户，AI 只做机械执行；六阶段流程在四个闸口必停等人裁决。</p>
+  <p><strong>源码路径：</strong><code>tools-stack/review-gen/</code></p>
+  <ol class="arch-list"><li>六阶段：检索→筛选→提取→组织→生成→审查</li><li>四闸口：G-纳入 / G-大纲 / G-引用 / G-终审</li><li>角色分工：Researcher / Outline Drafter / Writer / Editor / Reviewer</li><li>留痕：review/memory/decisions.md 记录每次判断</li></ol>
+  <p><a href="tool-review-gen.html">查看完整说明 &#8599;</a></p>
+</div><div style="margin:28px 0;padding:20px;background:var(--surface);border:1px solid var(--border);border-radius:10px">
+  <h2 style="margin-top:0">gap-analysis <span class="tl-meta">选题与假设 · W4 · v1.0</span></h2>
+  <p>研究空白识别多智能体系统：1 主编 + 4 子角色沿「抽取→核验→侦察」链运行，末端闸口硬停逐条裁决，产出带证据锚点的 Gap 证据表。</p>
+  <p><strong>源码路径：</strong><code>tools-stack/gap-analysis/</code></p>
+  <ol class="arch-list"><li>orchestrator：编排识别链、守末端闸口（无 edit 权限）</li><li>gap-extractor：三层扫描 + M&K 六类型标注（只读）</li><li>gap-verifier：三档判定 + 最近邻差异对比</li><li>gap-scout：四维结论 + MVR；audit-scribe：唯一写权限</li></ol>
+  <p><a href="tool-gap-analysis.html">查看完整说明 &#8599;</a></p>
+</div>
+  <h2>待补模块</h2>
+  <ul>
+    <li>W5：研究设计方案 + 方法审计配置</li>
+    <li>W6–W7：数据 Skill / 分析 Skill</li>
+    <li>W8：LangGraph 科研智能体系统（显式状态 + interrupt 断点）</li>
+    <li>W9：论文评审 Skill（五维模拟评审）</li>
+  </ul>
+</div>
+</main>
+<footer class="site-footer"><div class="container">
+  <span>人工智能大模型应用（AI for Social Science） · 2026 秋季 · 更新于 2026-12-09</span>
+  <span>本站为课程作业展示 · <a href="https://haichaozheng.github.io/ai4s-showcase/intro.html" target="_blank" rel="noopener">课程官方主页 &#8599;</a></span>
+</div></footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

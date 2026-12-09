@@ -1,0 +1,21 @@
+# W1–W4 AI4S 工具栈依赖清单
+# 安装：python3 -m venv .venv && .venv/bin/pip install -r portfolio/week-01/requirements.txt
+
+# --- W2 多源检索脚本（week2/01-检索脚本/）---
+# 仅使用 Python 标准库：urllib / json / csv / xml / argparse / ssl / time
+
+# --- W3 最小 RAG 与语义检索（rag_demo.py / week3作业综述/04-工具脚本/）---
+chromadb>=0.5.0
+sentence-transformers>=3.0.0
+torch>=2.0.0
+
+# --- W3 Zotero 文献库对接 ---
+zotero-mcp>=0.1.0
+
+# --- 展示站构建（scripts/build.py）---
+markdown>=3.5
+Pygments>=2.17
+
+# 说明：
+# - 模型权重已本地缓存（all-MiniLM-L6-v2 / BAAI/bge-small-zh-v1.5），HF_HUB_OFFLINE=1 可离线加载。
+# - Google Scholar 源经 SerpAPI，需 api_key；Web of Science 源需 WOS_API_KEY 环境变量，见 week-02/WoS-api-key.md。

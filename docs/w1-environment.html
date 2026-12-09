@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="人工智能大模型应用 · AI for Social Science · 课程作业展示">
+<title>W1 · AI 工作环境搭建 · AI4S 个人工具栈与科研产出</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+  <a class="brand" href="../index.html">AI4S Portfolio<small>AI FOR SOCIAL SCIENCE · 2026 FALL</small></a>
+  <nav class="nav" id="site-nav"><a href="../index.html#overview">研究概览</a><a href="../index.html#timeline">项目之旅</a><a href="../index.html#milestone-1">阶段成果一</a><a href="../index.html#milestone-2">阶段成果二</a><a href="../index.html#milestone-final">期末报告</a><a href="../index.html#tools">工具栈</a></nav>
+  <button class="menu-toggle theme-toggle" aria-label="展开导航" title="导航">&#9776;</button>
+  <button class="theme-toggle" aria-label="切换主题" title="切换深浅色">&#9790;</button>
+</div></header>
+<main class="doc" class="doc-shell">
+<div class="container">
+  <a class="back-link" href="../index.html">&#8592; 返回首页</a>
+  <div class="doc-crumb"><a href="../index.html">首页</a> / 项目之旅 / W1</div>
+  <h1 id="w1-python-cursor-opencode">W1 环境安装：Python + Cursor + opencode</h1>
+<blockquote>
+<p>给谁：AI4S 课程第1周，社科类博士生。<br />
+目标：电脑上有一个能跑科研脚本的 Python，Cursor 能找到它，opencode 能在项目里接管工作流。<br />
+先修假设：你有一定 Python 基础和大模型使用经验。本文只装环境，不讲语法。</p>
+</blockquote>
+<p>本课程统一口径：<strong>官网 Python 3.13 + 项目内 <code>.venv</code> + Cursor（编辑器）+ opencode（命令行 AI 助手）</strong>。不引入 Anaconda 作为默认路径，不用 Trae 备选。</p>
+<hr />
+<h2 id="python-313">第一部分：安装 Python 3.13</h2>
+<p>全班统一 <strong>3.13.x（该系列最新补丁）</strong>。官网首页大按钮现在是 3.14，<strong>不要点它</strong>——后面部分金融/社科数据包、云端镜像仍以 3.13 最省事。不要装低于 3.11 的版本。</p>
+<h3 id="11">1.1 下载与安装</h3>
+<ol>
+<li>打开 <a href="https://www.python.org/downloads/">Python 3.13 发布页</a>，在页面里找 <strong>3.13</strong> 的 Windows installer（64-bit）。不要选 embeddable、不要选 free-threaded（名字里带 <code>t</code> 的）。</li>
+<li>运行安装程序，<strong>必须勾选</strong> <code>Add python.exe to PATH</code>，再点 Install Now。</li>
+<li>Mac 同样装 3.13，用 <code>python3 --version</code> 验收。</li>
+</ol>
+<h3 id="12">1.2 验收</h3>
+<p>关掉安装窗口后，打开 PowerShell（Windows）或终端（Mac），分别输入：</p>
+<div class="codehilite"><pre><span></span><code>python --version
+pip --version
+</code></pre></div>
+
+<p>应看到 <code>Python 3.13.x</code> 和一行 pip 版本。</p>
+<p><strong>Windows 常见坑</strong>：输入 <code>python</code> 却弹出微软应用商店。到「设置 → 应用 → 高级应用设置 → 应用执行别名」里，关掉 <code>python.exe</code> / <code>python3.exe</code> 两个开关，再重开终端试一次。</p>
+<p><strong>已装过 Anaconda 的</strong>：不要卸载。本课在 IDE 里选官网 3.13，不要用 <code>base</code>。若终端里 <code>python</code> 总是落到 Anaconda 3.9，执行：</p>
+<div class="codehilite"><pre><span></span><code>conda config --set auto_activate_base false
+</code></pre></div>
+
+<p>关掉全部终端再开一个新终端。验收：<code>python --version</code> 为 3.13，或用 <code>py -3.13 --version</code> 确认 3.13 仍在。</p>
+<p><strong>验收一句</strong>：<code>python --version</code> 能打印 3.13，本步才算过。把这行截图留给环境记录。</p>
+<hr />
+<h2 id="cursor-python">第二部分：安装 Cursor 并选中 Python</h2>
+<p><a href="https://cursor.com/cn">Cursor</a> 是基于 VS Code 的 AI-first 编辑器，课堂主演示用它。它<strong>不自带 Python</strong>——只装 Cursor、不装 Python，AI 能写代码但一点"运行"就报找不到解释器。</p>
+<h3 id="21">2.1 安装与登录</h3>
+<ol>
+<li>打开 <a href="https://cursor.com/cn">https://cursor.com/cn</a>，下载并安装。</li>
+<li>首次打开时登录（可用 Google / GitHub 账号）。</li>
+</ol>
+<h3 id="22-python">2.2 选中 Python 解释器</h3>
+<p>这是本周最容易出错的一步，务必当堂完成。</p>
+<ol>
+<li>打开一个空文件夹（或教师发的示例项目文件夹）。</li>
+<li>按 <code>Ctrl+Shift+P</code>（Mac：<code>Cmd+Shift+P</code>），输入并选择 <strong>Python: Select Interpreter</strong>。</li>
+<li>选中第一步装的 3.13，路径里应有 <code>Python313</code>（例如 <code>C:\Users\你的用户名\AppData\Local\Programs\Python\Python313\python.exe</code>）。</li>
+<li><strong>不要</strong>选 <code>anaconda3</code></li>
+<li><strong>不要</strong>选 WindowsApps 里的商店别名</li>
+<li>关掉旧终端，新开一个，再跑 <code>python --version</code>，应看到 <code>3.13.x</code>。</li>
+</ol>
+<blockquote>
+<p>只走命令面板（<code>Ctrl+Shift+P</code>）这一条路。不要去改系统 PATH 或 settings.json，容易选错。</p>
+</blockquote>
+<h3 id="23">2.3 先装本周要用的包</h3>
+<p>本周还没有个人项目仓库，先在当前 Python 里装本周案例要用的包：</p>
+<div class="codehilite"><pre><span></span><code>python -m pip install pandas jieba
+</code></pre></div>
+
+<ul>
+<li><strong>pandas</strong>：数据分析基础库，案例数据读进来就是 pandas DataFrame</li>
+<li><strong>jieba</strong>：中文分词库，case-nlp 股吧文本分析案例的依赖</li>
+</ul>
+<p>装完让 Cursor 生成脚本验证：读 <code>weeks/week01/case-nlp/cleaned_300251_comments.csv</code>，统计包含"韭菜"的评论有多少条，打印结果，<strong>必须点运行且终端无报错</strong>。</p>
+<p>个人项目的 <code>.venv</code> 虚拟环境留到下面第三部分建仓库时再配。</p>
+<hr />
+<h2 id="opencode">第三部分：安装 opencode</h2>
+<p><a href="https://opencode.ai/">opencode</a> 是命令行里的 AI 编程助手。本课程从 W1 起用它接管个人项目（读取 <code>AGENTS.md</code>、对话生成代码、直接改文件并运行）。它基于 Node.js，要先有 Node，再全局安装 <code>opencode-ai</code>（名字必须带 <code>-ai</code>，不要装成 <code>opencode</code>）。</p>
+<h3 id="31-nodejs">3.1 安装 Node.js</h3>
+<ol>
+<li>打开 <a href="https://nodejs.org">https://nodejs.org</a></li>
+<li>下载 <strong>LTS</strong>（现在是 <strong>24.x</strong>，例如 24.21.0）。<strong>不要点 Current</strong>（现在是 26.x）。</li>
+<li>装完后，<strong>关掉旧终端，新开一个</strong> PowerShell（或 Mac 终端），分别输入：</li>
+</ol>
+<div class="codehilite"><pre><span></span><code>node -v
+npm -v
+</code></pre></div>
+
+<p>应看到 <code>v24.x.x</code> 和一行 npm 版本。<code>npm</code> 是 Node 的包管理器。</p>
+<p><strong>Windows PowerShell 常见坑</strong>：若出现"无法加载 <code>npm.ps1</code>，因为在此系统上禁止运行脚本"——<strong>Node 已经装好了</strong>（<code>npm.cmd -v</code> 能打出版本即可）。任选其一修复：</p>
+<div class="codehilite"><pre><span></span><code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+</code></pre></div>
+
+<p>输入 <code>Y</code>，关掉终端再开，再试 <code>npm -v</code>。不必开管理员。或者不改策略，后面一律用 <code>npm.cmd</code>（例如 <code>npm.cmd install -g opencode-ai</code>）。</p>
+<p>已有 Node 18 / 20 且 <code>npm -v</code> 能跑的：先试 3.2 步；装 <code>opencode-ai</code> 失败再改装 LTS 24。</p>
+<h3 id="32-opencode">3.2 安装 opencode</h3>
+<p>Node 验收通过后，在同一终端执行：</p>
+<div class="codehilite"><pre><span></span><code>npm install -g opencode-ai
+</code></pre></div>
+
+<p>若 PowerShell 仍禁止运行脚本，改用：</p>
+<div class="codehilite"><pre><span></span><code>npm.cmd install -g opencode-ai
+</code></pre></div>
+
+<p>验证：</p>
+<div class="codehilite"><pre><span></span><code>opencode --version
+opencode --help
+</code></pre></div>
+
+<p>能打印版本号，且 help 里能看到用法，本步才算过。把 <code>--version</code> 那行截图留给环境记录。</p>
+<h3 id="33-opencode">3.3 第一次打开 opencode</h3>
+<p><strong>必须在项目根目录打开</strong>（有 <code>AGENTS.md</code> 的那一层），不要在别的文件夹。本周先建一个练习用的项目文件夹：</p>
+<div class="codehilite"><pre><span></span><code>mkdir ai4s-my-project
+cd ai4s-my-project
+</code></pre></div>
+
+<p>在这个文件夹里输入：</p>
+<div class="codehilite"><pre><span></span><code>opencode
+</code></pre></div>
+
+<p>会打开终端界面（TUI）。第一次打开需要选模型/登录：</p>
+<ul>
+<li><strong>默认免费模型可以跟课</strong></li>
+<li>有付费模型或 token plan 的，可自行接入</li>
+</ul>
+<h3 id="34">3.4 装好后练几条命令</h3>
+<p>界面打开后，输入框里先打 <code>/</code>，再试下面几条：</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/connect</code></td>
+<td>接入模型服务商（登录或填 API key / token plan）。默认免费模型可以先不连</td>
+</tr>
+<tr>
+<td><code>/model</code></td>
+<td>查看并切换模型（默认免费模型可以跟课）</td>
+</tr>
+<tr>
+<td><code>/session</code></td>
+<td>查看、切换对话；一次课里换话题可以用它，不必退出</td>
+</tr>
+<tr>
+<td><code>/compact</code></td>
+<td>把当前对话压短，腾出上下文。聊久了变慢或提示太长时用</td>
+</tr>
+</tbody>
+</table>
+<h3 id="35-opencode">3.5 opencode 的工作模式：对话→改文件→运行</h3>
+<p>opencode 不只是聊天，它能<strong>直接改文件、运行脚本</strong>。这是科研编程的关键工作模式，与网页版 Chat 的核心区别。下面的两次练习对应课堂分组实验（同题不同问 / 让 AI 改脚本），课上跟着做，课后照着复盘。</p>
+<p><strong>第1练 · 同题不同问（对应课堂实验一）</strong>：同一个任务，两种问法，看输出差多少。</p>
+<blockquote>
+<p>先准备数据：把 <code>cleaned_300251_comments.csv</code>（约 46MB）复制到你的 <code>ai4s-my-project</code> 文件夹——从课程仓库 <code>weeks/week01/case-nlp/</code> 复制，或从课程群下载。下面提示词里的路径就按这个写。</p>
+</blockquote>
+<p>先试模糊问法——在 opencode 输入框里打：</p>
+<div class="codehilite"><pre><span></span><code>帮我分析一下这些股吧评论
+</code></pre></div>
+
+<p>看它给出什么（多半是一段泛泛的文字建议，或反问你数据在哪）。</p>
+<p>再用明确问法——把数据说清楚、把要求列全：</p>
+<div class="codehilite"><pre><span></span><code>我是社科博士生，刚装好 Python 和 pandas。当前目录的 cleaned_300251_comments.csv
+是光线传媒（300251）股吧约 12.4 万条评论，含 date 和 comment 两列。
+
+要求：
+1. 在当前目录写一个脚本 mini_emotion.py，统计包含"韭菜""利好""崩盘""涨停"的评论各有多少条
+2. 每个关键词再统计评论最集中的年份（按 date 的年份分组）
+3. 打印结果
+4. 用 pandas 读取，不要自己调 API
+5. Windows 终端要能跑：python mini_emotion.py
+</code></pre></div>
+
+<p>对比两种问法的输出：<strong>说清楚要什么、给足上下文、给足约束</strong>，问得好，AI 才做得准。</p>
+<p>opencode 会生成文件、可以让你确认后直接写入磁盘。<strong>点运行</strong>，终端无报错，本步才算过。</p>
+<p><strong>第2练 · 让 AI 改脚本（对应课堂实验二）</strong>：接着让 opencode 把写好的脚本改成用词典打分、输出每日情绪分数。</p>
+<blockquote>
+<p>数据也要备齐：把 <code>zhang_unformal_pos.txt</code>（正面词表）和 <code>zhang_unformal_neg.txt</code>（负面词表）也复制到你的 <code>ai4s-my-project</code> 文件夹（与 CSV 一起，都在课程仓库 <code>weeks/week01/case-nlp/</code>）。这是网络股吧情感词典，每行一个词，与课堂 app.py Part 3 词典法、课后 notebook 用的是同一份。</p>
+</blockquote>
+<div class="codehilite"><pre><span></span><code>请修改 mini_emotion.py：在关键词统计之外，增加词典法每日情绪分数——
+当前目录有 zhang_unformal_pos.txt（正面词表）和 zhang_unformal_neg.txt（负面词表），每行一个词。
+
+要求：
+1. 读入两个词典，去掉空行和首尾空格
+2. 用 jieba 对每条评论分词，词命中正面词表计 +1、命中负面词表计 −1（同一词重复出现重复计）
+3. 按日期汇总每条评论的分数，得到每日情绪分数
+4. 打印分数最高和最低的各 5 天，并把每日分数存成 daily_sentiment.csv
+5. 保留原有的关键词统计功能，不要删
+6. Windows 终端要能跑：python mini_emotion.py
+</code></pre></div>
+
+<p>分词打分 12.4 万条评论约需 1-2 分钟（学生机器可能更久），属正常等待，正好体会"文本数据是要算的"。</p>
+<p>改完<strong>再点运行</strong>，看终端输出——这就是"对话→改文件→运行"的完整闭环：AI 直接改磁盘上的文件、改完就能跑。这次改出来的每日情绪分数，与第1节 app.py Part 5 的"每日情绪曲线"用的是同一套词典逻辑——词典法是什么，你亲手跑了一遍。跑通后还可以继续改：往词典里加你自己的词，看情绪分数怎么变。参考/兜底脚本：<code>case-nlp/daily_sentiment.py</code>。</p>
+<h3 id="36-agentsmd-opencode">3.6 AGENTS.md：让 opencode 懂你的项目</h3>
+<p>在项目根目录建一个 <code>AGENTS.md</code>，写清楚：</p>
+<ul>
+<li>项目目标（一句话）</li>
+<li>技术栈（Python 3.13、pandas、jieba 等）</li>
+<li>目录结构约定</li>
+<li>代码风格偏好</li>
+</ul>
+<p>opencode 打开时会自动读取这个文件，作为后续所有对话的上下文。这是 opencode 区别于普通 Chat 的关键——它"记得"你的项目。详细规则见 <a href="https://opencode.ai/docs/zh-cn/rules/#%E5%88%9D%E5%A7%8B%E5%8C%96">opencode 文档：AGENTS.md 与 <code>/init</code></a>。</p>
+<p>本周先写一个最简版 <code>AGENTS.md</code>（3-5 行即可），后续随项目演进逐步完善。</p>
+<hr />
+<h2 id="_1">安装顺序速查</h2>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>验收命令</th>
+<th>截图留档</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Python 3.13</td>
+<td><code>python --version</code> → 3.13.x</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>2. Cursor + 选解释器</td>
+<td><code>Ctrl+Shift+P → Python: Select Interpreter</code> 选 Python313</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>3. 装包 pandas + jieba</td>
+<td><code>python -m pip install pandas jieba</code> 无报错</td>
+<td>—</td>
+</tr>
+<tr>
+<td>4. Node.js LTS</td>
+<td><code>node -v</code> → v24.x</td>
+<td>—</td>
+</tr>
+<tr>
+<td>5. opencode</td>
+<td><code>opencode --version</code></td>
+<td>✅</td>
+</tr>
+<tr>
+<td>6. 第一个脚本跑通</td>
+<td><code>python mini_emotion.py</code> 终端无报错</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_2">卡住了</h2>
+<ul>
+<li><strong>安装包下不动</strong>：换校园网 / 手机热点；或用课程群里教师提供的离线安装包。</li>
+<li><strong><code>python</code> 不是 3.13</strong>：把安装目录加到 PATH，或重装并勾选 Add to PATH；已装 Anaconda 的执行 <code>conda config --set auto_activate_base false</code> 后重开终端。</li>
+<li><strong>Cursor 运行按钮灰 / 提示 No interpreter</strong>：<code>Ctrl+Shift+P → Python: Select Interpreter</code> 选 <code>Python313</code>。</li>
+<li><strong>PowerShell 禁止运行 npm</strong>：用 <code>npm.cmd</code> 代替 <code>npm</code>，或执行 <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code> 后重开终端。</li>
+<li><strong>opencode 装不上</strong>：先确认 <code>node -v</code> 能跑；仍失败带报错截图进课程群，周末补齐。</li>
+<li><strong>模型连不上</strong>：先用默认免费模型；有 API key 的按 <code>/connect</code> 指引接入。</li>
+<li><strong>电脑装不上环境</strong>：借同学机器完成课堂演示，报错截图进课程群；本周交付不因安装失败清零，但须本周内补齐。</li>
+</ul>
+<hr />
+<h2 id="_3">参考资源</h2>
+<ul>
+<li><a href="https://opencode.ai/">opencode 官网</a> / <a href="https://opencode.ai/docs/">opencode 文档</a> / <a href="https://opencode.ai/docs/zh-cn/rules/">AGENTS.md 规则</a></li>
+<li><a href="https://cursor.com/cn">Cursor 官网</a> / <a href="https://docs.cursor.com/">Cursor 文档</a></li>
+<li><a href="https://www.python.org/downloads/">Python 官网</a></li>
+<li><a href="https://nodejs.org/">Node.js 官网</a></li>
+<li>本科生课程同名材料（含更多排障细节，可参考）：<code>data-analysis/weeks/week01/python-setup.md</code>、<code>data-analysis/weeks/week02/opencode-setup.md</code></li>
+</ul>
+</div>
+</main>
+<footer class="site-footer"><div class="container">
+  <span>人工智能大模型应用（AI for Social Science） · 2026 秋季 · 更新于 2026-12-09</span>
+  <span>本站为课程作业展示 · <a href="https://haichaozheng.github.io/ai4s-showcase/intro.html" target="_blank" rel="noopener">课程官方主页 &#8599;</a></span>
+</div></footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

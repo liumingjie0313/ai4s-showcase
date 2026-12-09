@@ -1,0 +1,65 @@
+# === Python 虚拟环境 / 缓存 ===
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# === 系统隐藏文件 / 项目内部记忆 ===
+.DS_Store
+Thumbs.db
+*.Zone.Identifier
+.Spotlight-V100
+.workbuddy/
+
+# === 原始工作目录（展示站用 portfolio/ 副本，原件不公开） ===
+week2/
+week3作业综述/
+week4/
+week11/
+.opencode/
+renderer/
+review/
+setup.md
+rag_demo.py
+
+# === 大体积模型权重 / 环境依赖 / 案例数据（非个人产出） ===
+models--sentence-transformers--all-MiniLM-L6-v2.zip
+portfolio/week-01/case-nlp.zip
+*.pt
+*.bin
+*.safetensors
+*.onnx
+node_modules/
+package-lock.json
+
+# === 原始文献 PDF / 版权材料（不公开上传） ===
+*.pdf
+Bail*.html
+
+# === 个人配置 / 潜在密钥 / 本地路径 ===
+opencode.jsonc
+opencode.jsonc.*
+**/05-环境配置/
+*.key
+*.token
+.env
+.env.*
+
+# === 教师参考实现 / 官方原始包（版权归属，非个人成果） ===
+week4/教师参考实现/
+portfolio/week-04/教师参考实现/
+skill-creator/
+
+# === 重复副本 / 未完成草稿（不公开） ===
+week11/
+review/
+review-gen-lab (1).md
+literature-review.zip
+literature-review/
+portfolio/week-03/01-原始skill包/
+
+# === 临时目录 / 构建缓存 ===
+.tmp/
+*.log

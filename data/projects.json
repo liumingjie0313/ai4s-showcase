@@ -1,0 +1,774 @@
+{
+  "site": {
+    "title": "AI4S 个人工具栈与科研产出",
+    "subtitle": "人工智能大模型应用 · AI for Social Science · 课程作业展示",
+    "course": "人工智能大模型应用（AI for Social Science）",
+    "semester": "2026 秋季",
+    "author": "博士生个人科研工具栈",
+    "updated": "2026-12-09",
+    "courseIntro": "https://haichaozheng.github.io/ai4s-showcase/intro.html",
+    "nav": [
+      {
+        "label": "研究概览",
+        "href": "index.html#overview"
+      },
+      {
+        "label": "项目之旅",
+        "href": "index.html#timeline"
+      },
+      {
+        "label": "阶段成果一",
+        "href": "index.html#milestone-1"
+      },
+      {
+        "label": "阶段成果二",
+        "href": "index.html#milestone-2"
+      },
+      {
+        "label": "期末报告",
+        "href": "index.html#milestone-final"
+      },
+      {
+        "label": "工具栈",
+        "href": "index.html#tools"
+      }
+    ]
+  },
+  "research": {
+    "topic": "股东出资加速到期的争点谱系与教义学回应",
+    "subtitle": "以《公司法》第 54 条为中心",
+    "abstract": "本课题围绕 2023 年修订《公司法》第 54 条「股东出资加速到期」规则展开，聚焦非破产加速到期场景下的规范适用争点。研究以裁判文书为经验材料，结合教义学分析，梳理争点谱系并回应规范解释的分歧。工具栈覆盖文献检索、RAG 综述、多智能体 Gap 分析、研究设计与写作审计全流程。",
+    "question": "在「不能清偿」标准尚未体系化、请求权构造存在对立的背景下，如何建立可操作、可核验的加速到期规则解释方案？",
+    "methodNote": "方法论姿态：人判断、AI 执行。凡涉及研究判断（信什么、怎么组织、引用是否成立、终稿是否合格）由人裁决；机械转换（格式化、润色、按模板提取）交由 AI。",
+    "framework": {
+      "title": "个人 AI4S 方法论框架重构图（W1–W4 阶段版）",
+      "note": "图示为基于课程五模块与已完成周次的重构草案；W9 将补入完整版。",
+      "columns": [
+        {
+          "name": "文献智能",
+          "weeks": "W1–W3",
+          "status": "completed",
+          "nodes": [
+            "环境搭建",
+            "多源检索",
+            "RAG 知识库",
+            "人在环路综述"
+          ]
+        },
+        {
+          "name": "选题与假设",
+          "weeks": "W4",
+          "status": "completed",
+          "nodes": [
+            "六类型 Gap",
+            "三档核验",
+            "证据锚点",
+            "人工裁决"
+          ]
+        },
+        {
+          "name": "研究设计",
+          "weeks": "W5",
+          "status": "in_progress",
+          "nodes": [
+            "假设候选",
+            "方法审计",
+            "方案定稿",
+            "待补"
+          ]
+        },
+        {
+          "name": "研究实施",
+          "weeks": "W6–W7",
+          "status": "pending",
+          "nodes": [
+            "数据三路径",
+            "StatsPAI",
+            "Mesa 仿真",
+            "待补"
+          ]
+        },
+        {
+          "name": "写作与集成",
+          "weeks": "W8–W9",
+          "status": "in_progress",
+          "nodes": [
+            "LangGraph",
+            "双 Agent 写作",
+            "引用核验",
+            "待补"
+          ]
+        }
+      ]
+    }
+  },
+  "weeks": [
+    {
+      "id": "w1",
+      "week": 1,
+      "short": "W1",
+      "title": "工具准备 · AI 工作环境搭建",
+      "module": "基础",
+      "milestone": "平时",
+      "status": "completed",
+      "summary": "完成 Python 3.13 + Cursor + opencode 环境搭建，跑通第一个 Prompt 驱动脚本，建立方法论锚定。",
+      "deliverables": [
+        {
+          "name": "环境安装与六步验收",
+          "status": "completed",
+          "path": "portfolio/week-01/setup.md",
+          "page": "docs/w1-environment.html"
+        },
+        {
+          "name": "W1 环境说明 / venv 配置",
+          "status": "completed",
+          "path": "portfolio/week-01/W1-setup.md"
+        },
+        {
+          "name": "Prompt 驱动检索脚本",
+          "status": "completed",
+          "path": "portfolio/week-01/rag_demo.py"
+        },
+        {
+          "name": "最简版 AGENTS.md",
+          "status": "completed",
+          "path": null,
+          "page": "docs/w1-agents.html"
+        },
+        {
+          "name": "依赖清单 requirements.txt",
+          "status": "completed",
+          "path": "portfolio/week-01/requirements.txt"
+        },
+        {
+          "name": "case-nlp 案例数据包（16MB，本地归档，未上传公开站）",
+          "status": "completed",
+          "path": null
+        }
+      ]
+    },
+    {
+      "id": "w2",
+      "week": 2,
+      "short": "W2",
+      "title": "文献检索 · 检索工具与策略",
+      "module": "文献智能",
+      "milestone": "阶段成果一",
+      "status": "completed",
+      "summary": "以 PRISMA 流程为骨架，用 opencode 开发 arXiv / OpenAlex / Scholar / WoS 多源检索脚本，并封装为可复用 Skill。",
+      "deliverables": [
+        {
+          "name": "多源检索脚本（4 源 + search_all）",
+          "status": "completed",
+          "path": "portfolio/week-02/01-检索脚本/",
+          "page": "docs/w2-search.html"
+        },
+        {
+          "name": "my-paper-search Skill（自设计工具①）",
+          "status": "completed",
+          "path": "tools-stack/my-paper-search/",
+          "page": "docs/tool-my-paper-search.html"
+        },
+        {
+          "name": "带留痕列 CSV（query/source/retrieved_at）",
+          "status": "completed",
+          "path": "portfolio/week-02/02-留痕CSV/"
+        },
+        {
+          "name": "三源对比表与初筛标注",
+          "status": "completed",
+          "path": "portfolio/week-02/05-对比表与初筛/"
+        },
+        {
+          "name": "质检 · 改进记录（3 份报告）",
+          "status": "completed",
+          "path": "portfolio/week-02/04-质检改进记录/"
+        },
+        {
+          "name": "WoS Starter API Key 申请教程",
+          "status": "completed",
+          "path": "portfolio/week-02/WoS-api-key.md"
+        }
+      ]
+    },
+    {
+      "id": "w3",
+      "week": 3,
+      "short": "W3",
+      "title": "文献综述 · RAG 知识库 + AI 综述",
+      "module": "文献智能",
+      "milestone": "阶段成果一",
+      "status": "completed",
+      "summary": "以 Zotero MCP 建立文献底座，手写最小 RAG，设计人在环路的 review-gen Skill，走完六阶段并留痕四个闸口。",
+      "deliverables": [
+        {
+          "name": "文献综述终稿（61 处连续编号引用）",
+          "status": "completed",
+          "path": "portfolio/week-03/03-综述产出/final/综述.md",
+          "page": "docs/w3-review.html"
+        },
+        {
+          "name": "引用核验报告 + 转换对照表",
+          "status": "completed",
+          "path": "portfolio/week-03/03-综述产出/final/引用对应核对报告.md",
+          "page": "docs/w3-citation.html"
+        },
+        {
+          "name": "review-gen Skill（自设计工具②）",
+          "status": "completed",
+          "path": "tools-stack/review-gen/",
+          "page": "docs/tool-review-gen.html"
+        },
+        {
+          "name": "最小 RAG 演示脚本",
+          "status": "completed",
+          "path": "portfolio/week-01/rag_demo.py"
+        },
+        {
+          "name": "闸口决策留痕 + 反思日志素材",
+          "status": "completed",
+          "path": "portfolio/week-03/03-综述产出/memory/decisions.md"
+        },
+        {
+          "name": "阶段反思日志",
+          "status": "completed",
+          "path": "portfolio/week-03/阶段反思日志.md",
+          "page": "docs/w3-reflection.html"
+        },
+        {
+          "name": "RAG 知识库说明",
+          "status": "completed",
+          "path": "portfolio/week-03/RAG知识库说明.md",
+          "page": "docs/w3-rag.html"
+        },
+        {
+          "name": "Zotero MCP 直连实验留痕",
+          "status": "completed",
+          "path": "portfolio/week-03/Zotero直连实验留痕.md"
+        }
+      ]
+    },
+    {
+      "id": "w4",
+      "week": 4,
+      "short": "W4",
+      "title": "研究空白分析 · Gap 多智能体",
+      "module": "选题与假设",
+      "milestone": "阶段成果一",
+      "status": "completed",
+      "summary": "1 主 + 4 子智能体沿「抽取→核验→侦察」链识别 Gap，末端闸口逐条裁决，形成带证据锚点的 20-gaps 定稿。",
+      "deliverables": [
+        {
+          "name": "Gap 证据表（12 正式 + 1 弱信号 + 4 淘汰）",
+          "status": "completed",
+          "path": "portfolio/week-04/gap-analysis/20-gaps.md",
+          "page": "docs/w4-gap.html"
+        },
+        {
+          "name": "gap-analysis 多智能体（5 角色，可运行版）",
+          "status": "completed",
+          "path": "tools-stack/gap-analysis/",
+          "page": "docs/tool-gap-analysis.html"
+        },
+        {
+          "name": "13 条裁决理由留痕",
+          "status": "completed",
+          "path": "portfolio/week-04/gap-analysis/memory/decisions.md"
+        },
+        {
+          "name": "4 项讲义交付对照与验收",
+          "status": "completed",
+          "path": "portfolio/week-04/gap-analysis-交付说明.md"
+        },
+        {
+          "name": "观察实验记录（反思日志素材）",
+          "status": "completed",
+          "path": "portfolio/week-04/notes/gap-analysis-观察实验记录.md"
+        },
+        {
+          "name": "研究问题陈述（含协变量结构）",
+          "status": "completed",
+          "path": "portfolio/week-04/研究问题陈述.md",
+          "page": "docs/w4-question.html"
+        },
+        {
+          "name": "假设候选清单（12 条候选）",
+          "status": "completed",
+          "path": "portfolio/week-04/假设候选清单.md",
+          "page": "docs/w4-hypotheses.html"
+        },
+        {
+          "name": "核验日志与人工修正点记录",
+          "status": "completed",
+          "path": "portfolio/week-04/核验日志与人工修正点.md"
+        }
+      ]
+    },
+    {
+      "id": "w5",
+      "week": 5,
+      "short": "W5",
+      "title": "研究设计 · 方法审计配置",
+      "module": "研究设计",
+      "milestone": "阶段成果一 25%",
+      "status": "in_progress",
+      "summary": "阶段成果一汇总提交节点。已具备检索列表、RAG、综述、Gap 分析、问题陈述；假设候选清单与研究设计方案待补。",
+      "deliverables": [
+        {
+          "name": "检索工具列表 / RAG 知识库 / 综述文稿",
+          "status": "completed",
+          "path": "portfolio/week-02/"
+        },
+        {
+          "name": "Gap 多智能体分析（带证据锚点）",
+          "status": "completed",
+          "path": "portfolio/week-04/gap-analysis/20-gaps.md"
+        },
+        {
+          "name": "研究问题陈述",
+          "status": "completed",
+          "path": "portfolio/week-04/gap-analysis/20-gaps.md",
+          "page": "docs/w4-question.html"
+        },
+        {
+          "name": "假设候选清单",
+          "status": "completed",
+          "path": null,
+          "page": "docs/w4-hypotheses.html"
+        },
+        {
+          "name": "研究设计方案 + 方法审计配置 v1",
+          "status": "pending",
+          "path": null
+        }
+      ]
+    },
+    {
+      "id": "w6",
+      "week": 6,
+      "short": "W6",
+      "title": "数据集（三路径）+ 实证 StatsPAI",
+      "module": "研究实施",
+      "milestone": "平时",
+      "status": "pending",
+      "summary": "待补：数据集与来源路径说明、StatsPAI 实证代码与出版级表格、数据 Skill。",
+      "deliverables": [
+        {
+          "name": "数据集（含三路径来源说明）",
+          "status": "pending",
+          "path": null
+        },
+        {
+          "name": "实证结果（StatsPAI + 出版级表格）",
+          "status": "pending",
+          "path": null
+        },
+        {
+          "name": "数据 Skill",
+          "status": "pending",
+          "path": null
+        }
+      ]
+    },
+    {
+      "id": "w7",
+      "week": 7,
+      "short": "W7",
+      "title": "仿真 · Mesa + LLM 智能体",
+      "module": "研究实施",
+      "milestone": "平时",
+      "status": "pending",
+      "summary": "待补：Mesa 基线模型、Mesa-LLM 仿真结果、LLM 调用日志、验证报告与分析 Skill。",
+      "deliverables": [
+        {
+          "name": "Mesa 基线模型 + Mesa-LLM 仿真结果",
+          "status": "pending",
+          "path": null
+        },
+        {
+          "name": "LLM 调用日志 + 验证报告",
+          "status": "pending",
+          "path": null
+        },
+        {
+          "name": "分析 Skill + dsh 使用记录",
+          "status": "pending",
+          "path": null
+        }
+      ]
+    },
+    {
+      "id": "w8",
+      "week": 8,
+      "short": "W8",
+      "title": "LangGraph 科研智能体 · 工具栈汇总",
+      "module": "写作集成",
+      "milestone": "阶段成果二 15%",
+      "status": "in_progress",
+      "summary": "已有 3 个自设计工具（my-paper-search、review-gen、gap-analysis）；工具栈汇总文档与 LangGraph 系统待补。",
+      "deliverables": [
+        {
+          "name": "个人科研工具栈汇总（≥2 自设计工具）",
+          "status": "in_progress",
+          "path": "tools-stack/",
+          "page": "docs/tools-stack.html"
+        },
+        {
+          "name": "自设计工具①：my-paper-search",
+          "status": "completed",
+          "path": "tools-stack/my-paper-search/",
+          "page": "docs/tool-my-paper-search.html"
+        },
+        {
+          "name": "自设计工具②：review-gen",
+          "status": "completed",
+          "path": "tools-stack/review-gen/",
+          "page": "docs/tool-review-gen.html"
+        },
+        {
+          "name": "附：gap-analysis 多智能体",
+          "status": "completed",
+          "path": "tools-stack/gap-analysis/",
+          "page": "docs/tool-gap-analysis.html"
+        },
+        {
+          "name": "LangGraph 设计方案 / 运行记录 / interrupt 断点",
+          "status": "pending",
+          "path": null
+        }
+      ]
+    },
+    {
+      "id": "w9",
+      "week": 9,
+      "short": "W9",
+      "title": "论文写作 · 起草 · 评审 · 修订 · 展示",
+      "module": "写作集成",
+      "milestone": "期末 50%",
+      "status": "in_progress",
+      "summary": "已有综述终稿与引用核验；论文初稿/终稿、AI 使用声明、论文评审 Skill、反思报告与方法论重构图待补。",
+      "deliverables": [
+        {
+          "name": "综述终稿（现阶段替代稿）",
+          "status": "completed",
+          "path": "portfolio/week-04/review/final/综述终稿.md",
+          "page": "docs/w3-review.html"
+        },
+        {
+          "name": "引用核验报告",
+          "status": "completed",
+          "path": "portfolio/week-03/03-综述产出/final/引用对应核对报告.md",
+          "page": "docs/w3-citation.html"
+        },
+        {
+          "name": "论文初稿 + 终稿（LaTeX+PDF）",
+          "status": "pending",
+          "path": null
+        },
+        {
+          "name": "AI 使用声明 + 复现包完整性清单",
+          "status": "pending",
+          "path": null
+        },
+        {
+          "name": "论文评审 Skill + 模拟评审意见",
+          "status": "pending",
+          "path": null
+        },
+        {
+          "name": "反思报告 + 个人 AI4S 方法论框架重构图",
+          "status": "pending",
+          "path": null
+        }
+      ]
+    }
+  ],
+  "milestones": [
+    {
+      "id": "milestone-1",
+      "label": "阶段成果一",
+      "week": "W5",
+      "weight": "25%",
+      "status": "in_progress",
+      "progress": 86,
+      "title": "研究选题与研究设计（含文献综述）",
+      "desc": "覆盖检索工具列表、RAG 知识库、综述文稿、Gap 多智能体分析、研究问题陈述、假设候选清单、研究设计方案。当前已完成 6/7 项。",
+      "cards": [
+        {
+          "title": "检索工具列表",
+          "status": "completed",
+          "note": "4 源检索脚本 + 留痕 CSV + 三源对比表",
+          "page": "docs/w2-search.html"
+        },
+        {
+          "title": "RAG 知识库",
+          "status": "completed",
+          "note": "Zotero MCP + 最小 RAG 演示",
+          "page": "docs/w3-rag.html"
+        },
+        {
+          "title": "文献综述文稿",
+          "status": "completed",
+          "note": "六阶段 + 四闸口，61 处编号引用",
+          "page": "docs/w3-review.html"
+        },
+        {
+          "title": "Gap 多智能体分析",
+          "status": "completed",
+          "note": "带证据锚点，12 正式 Gap + 13 条裁决留痕",
+          "page": "docs/w4-gap.html"
+        },
+        {
+          "title": "研究问题陈述",
+          "status": "completed",
+          "note": "含 Gap 证据表与协变量结构",
+          "page": "docs/w4-question.html"
+        },
+        {
+          "title": "假设候选清单",
+          "status": "completed",
+          "note": "12 条候选，含反方批评与筛选建议",
+          "page": "docs/w4-hypotheses.html"
+        },
+        {
+          "title": "研究设计方案",
+          "status": "pending",
+          "note": "待更新（W5 补齐）",
+          "page": null
+        }
+      ]
+    },
+    {
+      "id": "milestone-2",
+      "label": "阶段成果二",
+      "week": "W8",
+      "weight": "15%",
+      "status": "in_progress",
+      "progress": 40,
+      "title": "个人科研工具栈汇总",
+      "desc": "覆盖科研全流程的个人工具栈，至少 2 个自设计工具并给出仓库说明。当前已构建 3 个可运行工具，汇总文档与 LangGraph 系统待补。",
+      "cards": [
+        {
+          "title": "自设计工具① · my-paper-search",
+          "status": "completed",
+          "note": "多源检索 Skill，带留痕 CSV 与覆盖率对比",
+          "page": "docs/tool-my-paper-search.html"
+        },
+        {
+          "title": "自设计工具② · review-gen",
+          "status": "completed",
+          "note": "人在环路综述生成，四闸口 + 决策留痕",
+          "page": "docs/tool-review-gen.html"
+        },
+        {
+          "title": "附 · gap-analysis 多智能体",
+          "status": "completed",
+          "note": "1 主 + 4 子，六类型识别 + 三档核验",
+          "page": "docs/tool-gap-analysis.html"
+        },
+        {
+          "title": "工具栈架构汇总",
+          "status": "in_progress",
+          "note": "模块映射与依赖关系整理中",
+          "page": "docs/tools-stack.html"
+        },
+        {
+          "title": "LangGraph 科研智能体",
+          "status": "pending",
+          "note": "待更新（W8 补齐）",
+          "page": null
+        }
+      ]
+    },
+    {
+      "id": "milestone-final",
+      "label": "期末科研报告",
+      "week": "W9",
+      "weight": "50%",
+      "status": "in_progress",
+      "progress": 30,
+      "title": "论文初稿 · 终稿 · 引用核验 · 声明 · 评审 · 反思",
+      "desc": "论文初稿与终稿、引用核验报告、AI 使用声明、论文评审 Skill、工具栈仓库、反思报告（含个人 AI4S 方法论框架重构图）。",
+      "cards": [
+        {
+          "title": "论文初稿 / 终稿（LaTeX+PDF）",
+          "status": "pending",
+          "note": "待更新（现阶段以综述终稿替代展示）",
+          "page": null
+        },
+        {
+          "title": "引用核验报告",
+          "status": "completed",
+          "note": "编号对应核对 + 转换对照表",
+          "page": "docs/w3-citation.html"
+        },
+        {
+          "title": "AI 使用声明",
+          "status": "pending",
+          "note": "待更新（对照 W1–W8 审计记录）",
+          "page": null
+        },
+        {
+          "title": "论文评审 Skill",
+          "status": "pending",
+          "note": "待更新（五维模拟评审）",
+          "page": null
+        },
+        {
+          "title": "工具栈仓库",
+          "status": "in_progress",
+          "note": "本站即展示仓库，GitHub Pages 部署中",
+          "page": "docs/tools-stack.html"
+        },
+        {
+          "title": "反思报告 + 方法论重构图",
+          "status": "pending",
+          "note": "待更新（完整版 W9 补齐）",
+          "page": "index.html#overview"
+        }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "id": "my-paper-search",
+      "name": "my-paper-search",
+      "version": "1.2.0",
+      "type": "Skill",
+      "module": "文献智能 · 检索",
+      "status": "completed",
+      "week": "W2",
+      "desc": "多源文献检索 Skill：arXiv / OpenAlex / Google Scholar（占位）/ Web of Science，输出带 query / source / retrieved_at 留痕列的 CSV，并生成多源覆盖对比。",
+      "arch": [
+        "输入层：检索词 + 数据源参数",
+        "执行层：4 个独立脚本 + 公共模块 _common.py",
+        "留痕层：CSV 三列元数据 + 覆盖率统计",
+        "边界层：不检索 CNKI、不导入 Zotero、不替人决定纳入排除"
+      ],
+      "path": "tools-stack/my-paper-search/",
+      "page": "docs/tool-my-paper-search.html"
+    },
+    {
+      "id": "review-gen",
+      "name": "review-gen",
+      "version": "1.0",
+      "type": "Skill",
+      "module": "文献智能 · 综述",
+      "status": "completed",
+      "week": "W3",
+      "desc": "人在环路的综述生成 Skill。基于 LiRA 参考架构，把研究判断交还给用户，AI 只做机械执行；六阶段流程在四个闸口必停等人裁决。",
+      "arch": [
+        "六阶段：检索→筛选→提取→组织→生成→审查",
+        "四闸口：G-纳入 / G-大纲 / G-引用 / G-终审",
+        "角色分工：Researcher / Outline Drafter / Writer / Editor / Reviewer",
+        "留痕：review/memory/decisions.md 记录每次判断"
+      ],
+      "path": "tools-stack/review-gen/",
+      "page": "docs/tool-review-gen.html"
+    },
+    {
+      "id": "gap-analysis",
+      "name": "gap-analysis",
+      "version": "1.0",
+      "type": "Multi-Agent",
+      "module": "选题与假设",
+      "status": "completed",
+      "week": "W4",
+      "desc": "研究空白识别多智能体系统：1 主编 + 4 子角色沿「抽取→核验→侦察」链运行，末端闸口硬停逐条裁决，产出带证据锚点的 Gap 证据表。",
+      "arch": [
+        "orchestrator：编排识别链、守末端闸口（无 edit 权限）",
+        "gap-extractor：三层扫描 + M&K 六类型标注（只读）",
+        "gap-verifier：三档判定 + 最近邻差异对比",
+        "gap-scout：四维结论 + MVR；audit-scribe：唯一写权限"
+      ],
+      "path": "tools-stack/gap-analysis/",
+      "page": "docs/tool-gap-analysis.html"
+    }
+  ],
+  "pages": [
+    {
+      "file": "w1-environment",
+      "title": "W1 · AI 工作环境搭建",
+      "source": "portfolio/week-01/setup.md",
+      "crumb": "项目之旅 / W1"
+    },
+    {
+      "file": "w2-search",
+      "title": "W2 · 文献检索工具与策略",
+      "source": "week2/README.md",
+      "crumb": "项目之旅 / W2"
+    },
+    {
+      "file": "w3-review",
+      "title": "W3 · 文献综述终稿",
+      "source": "portfolio/week-03/03-综述产出/final/综述.md",
+      "crumb": "阶段成果一 / 综述"
+    },
+    {
+      "file": "w3-citation",
+      "title": "W3 · 引用核验报告",
+      "source": "portfolio/week-03/03-综述产出/final/引用对应核对报告.md",
+      "crumb": "阶段成果一 / 引用核验"
+    },
+    {
+      "file": "w4-gap",
+      "title": "W4 · Gap 证据表（定稿）",
+      "source": "portfolio/week-04/gap-analysis/20-gaps.md",
+      "crumb": "阶段成果一 / Gap 分析"
+    },
+    {
+      "file": "tool-my-paper-search",
+      "title": "工具① · my-paper-search",
+      "source": "tools-stack/my-paper-search/SKILL.md",
+      "crumb": "工具栈 / 自设计工具"
+    },
+    {
+      "file": "tool-review-gen",
+      "title": "工具② · review-gen",
+      "source": "tools-stack/review-gen/SKILL.md",
+      "crumb": "工具栈 / 自设计工具"
+    },
+    {
+      "file": "tool-gap-analysis",
+      "title": "附 · gap-analysis 多智能体",
+      "source": "portfolio/week-04/gap-analysis-交付说明.md",
+      "crumb": "工具栈 / 多智能体"
+    },
+    {
+      "file": "w1-agents",
+      "title": "W1 · AGENTS.md 工作区约定",
+      "source": "portfolio/week-01/AGENTS.md",
+      "crumb": "项目之旅 / W1"
+    },
+    {
+      "file": "w2-tools",
+      "title": "W2 · 文献检索工具列表",
+      "source": "portfolio/week-02/文献检索工具列表.md",
+      "crumb": "阶段成果一 / 检索工具"
+    },
+    {
+      "file": "w3-reflection",
+      "title": "W3 · 阶段反思日志",
+      "source": "portfolio/week-03/阶段反思日志.md",
+      "crumb": "阶段成果一 / 反思"
+    },
+    {
+      "file": "w3-rag",
+      "title": "W3 · RAG 知识库说明",
+      "source": "portfolio/week-03/RAG知识库说明.md",
+      "crumb": "阶段成果一 / RAG"
+    },
+    {
+      "file": "w4-question",
+      "title": "W4 · 研究问题陈述",
+      "source": "portfolio/week-04/研究问题陈述.md",
+      "crumb": "阶段成果一 / 问题陈述"
+    },
+    {
+      "file": "w4-hypotheses",
+      "title": "W4 · 假设候选清单",
+      "source": "portfolio/week-04/假设候选清单.md",
+      "crumb": "阶段成果一 / 假设候选"
+    }
+  ]
+}

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="人工智能大模型应用 · AI for Social Science · 课程作业展示">
+<title>AI4S 个人工具栈与科研产出 · AI4S 个人工具栈与科研产出</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+  <a class="brand" href="index.html">AI4S Portfolio<small>AI FOR SOCIAL SCIENCE · 2026 FALL</small></a>
+  <nav class="nav" id="site-nav"><a href="index.html#overview">研究概览</a><a href="index.html#timeline">项目之旅</a><a href="index.html#milestone-1">阶段成果一</a><a href="index.html#milestone-2">阶段成果二</a><a href="index.html#milestone-final">期末报告</a><a href="index.html#tools">工具栈</a></nav>
+  <button class="menu-toggle theme-toggle" aria-label="展开导航" title="导航">&#9776;</button>
+  <button class="theme-toggle" aria-label="切换主题" title="切换深浅色">&#9790;</button>
+</div></header>
+<main class="">
+<section id="overview" class="container">
+  <div class="hero">
+    <div class="section-kicker">Research Overview</div>
+    <h1>股东出资加速到期的争点谱系与教义学回应</h1>
+    <div class="hero-sub"><strong>以《公司法》第 54 条为中心</strong><br>本课题围绕 2023 年修订《公司法》第 54 条「股东出资加速到期」规则展开，聚焦非破产加速到期场景下的规范适用争点。研究以裁判文书为经验材料，结合教义学分析，梳理争点谱系并回应规范解释的分歧。工具栈覆盖文献检索、RAG 综述、多智能体 Gap 分析、研究设计与写作审计全流程。</div>
+    <div class="hero-meta">
+      <span class="pill">&#9679; 研究问题：在「不能清偿」标准尚未体系化、请求权构造存在对立的背景下，如何建立可操作、可核验的加速到期规则解释方案？</span>
+      <span class="pill">&#9679; 工具栈覆盖 5 大科研模块</span>
+      <span class="pill">&#9679; W1–W4 已完成</span>
+    </div>
+  </div>
+  <div style="margin-top:36px">
+    <div class="section-kicker">Methodology</div>
+    <h2 class="section-title">个人 AI4S 方法论框架重构图（W1–W4 阶段版）</h2>
+    <p class="section-desc">方法论姿态：人判断、AI 执行。凡涉及研究判断（信什么、怎么组织、引用是否成立、终稿是否合格）由人裁决；机械转换（格式化、润色、按模板提取）交由 AI。</p>
+    <div class="framework"><div class="fw-col" data-status="completed">
+  <div class="fw-weeks">W1–W3</div>
+  <h4>文献智能</h4>
+  <ul class="fw-nodes"><li>环境搭建</li><li>多源检索</li><li>RAG 知识库</li><li>人在环路综述</li></ul>
+</div><div class="fw-col" data-status="completed">
+  <div class="fw-weeks">W4</div>
+  <h4>选题与假设</h4>
+  <ul class="fw-nodes"><li>六类型 Gap</li><li>三档核验</li><li>证据锚点</li><li>人工裁决</li></ul>
+</div><div class="fw-col" data-status="in_progress">
+  <div class="fw-weeks">W5</div>
+  <h4>研究设计</h4>
+  <ul class="fw-nodes"><li>假设候选</li><li>方法审计</li><li>方案定稿</li><li>待补</li></ul>
+</div><div class="fw-col" data-status="pending">
+  <div class="fw-weeks">W6–W7</div>
+  <h4>研究实施</h4>
+  <ul class="fw-nodes"><li>数据三路径</li><li>StatsPAI</li><li>Mesa 仿真</li><li>待补</li></ul>
+</div><div class="fw-col" data-status="in_progress">
+  <div class="fw-weeks">W8–W9</div>
+  <h4>写作与集成</h4>
+  <ul class="fw-nodes"><li>LangGraph</li><li>双 Agent 写作</li><li>引用核验</li><li>待补</li></ul>
+</div></div>
+    <p class="fw-note">图示为基于课程五模块与已完成周次的重构草案；W9 将补入完整版。</p>
+  </div>
+</section><section id="timeline" class="container">
+  <div class="section-kicker">Project Journey</div>
+  <h2 class="section-title">项目之旅 · W1–W9 时间轴</h2>
+  <p class="section-desc">点击每周卡片展开交付清单，可<strong>直接下载对应源文件</strong>（.md / .py / Skill 等）。状态标记：Completed 已完成 / In Progress 进行中 / Pending 待补。</p>
+  <div class="timeline"><div class="tl-item" data-status="completed">
+  <div class="tl-head">
+    <span class="tl-week">W1</span>
+    <span class="tl-title">工具准备 · AI 工作环境搭建</span>
+    <span class="tl-meta">基础 · 平时</span>
+    <span class="badge completed">Completed</span>
+  </div>
+  <div class="tl-body">
+    <p class="tl-summary">完成 Python 3.13 + Cursor + opencode 环境搭建，跑通第一个 Prompt 驱动脚本，建立方法论锚定。</p>
+    <ul><li>环境安装与六步验收 <span class="badge completed">Completed</span> <a href="docs/w1-environment.html">查看 &#8599;</a> <a href="portfolio/week-01/setup.md" download>下载源文件</a></li><li>W1 环境说明 / venv 配置 <span class="badge completed">Completed</span> <a href="portfolio/week-01/W1-setup.md" download>下载源文件</a></li><li>Prompt 驱动检索脚本 <span class="badge completed">Completed</span> <a href="portfolio/week-01/rag_demo.py" download>下载源文件</a></li><li>最简版 AGENTS.md <span class="badge completed">Completed</span> <a href="docs/w1-agents.html">查看 &#8599;</a></li><li>依赖清单 requirements.txt <span class="badge completed">Completed</span> <a href="portfolio/week-01/requirements.txt" download>下载源文件</a></li><li>case-nlp 案例数据包（16MB，本地归档，未上传公开站） <span class="badge completed">Completed</span></li></ul>
+  </div>
+</div><div class="tl-item" data-status="completed">
+  <div class="tl-head">
+    <span class="tl-week">W2</span>
+    <span class="tl-title">文献检索 · 检索工具与策略</span>
+    <span class="tl-meta">文献智能 · 阶段成果一</span>
+    <span class="badge completed">Completed</span>
+  </div>
+  <div class="tl-body">
+    <p class="tl-summary">以 PRISMA 流程为骨架，用 opencode 开发 arXiv / OpenAlex / Scholar / WoS 多源检索脚本，并封装为可复用 Skill。</p>
+    <ul><li>多源检索脚本（4 源 + search_all） <span class="badge completed">Completed</span> <a href="docs/w2-search.html">查看 &#8599;</a> <a href="portfolio/week-02/01-检索脚本//">源文件目录</a></li><li>my-paper-search Skill（自设计工具①） <span class="badge completed">Completed</span> <a href="docs/tool-my-paper-search.html">查看 &#8599;</a> <a href="tools-stack/my-paper-search//">源文件目录</a></li><li>带留痕列 CSV（query/source/retrieved_at） <span class="badge completed">Completed</span> <a href="portfolio/week-02/02-留痕CSV//">源文件目录</a></li><li>三源对比表与初筛标注 <span class="badge completed">Completed</span> <a href="portfolio/week-02/05-对比表与初筛//">源文件目录</a></li><li>质检 · 改进记录（3 份报告） <span class="badge completed">Completed</span> <a href="portfolio/week-02/04-质检改进记录//">源文件目录</a></li><li>WoS Starter API Key 申请教程 <span class="badge completed">Completed</span> <a href="portfolio/week-02/WoS-api-key.md" download>下载源文件</a></li></ul>
+  </div>
+</div><div class="tl-item" data-status="completed">
+  <div class="tl-head">
+    <span class="tl-week">W3</span>
+    <span class="tl-title">文献综述 · RAG 知识库 + AI 综述</span>
+    <span class="tl-meta">文献智能 · 阶段成果一</span>
+    <span class="badge completed">Completed</span>
+  </div>
+  <div class="tl-body">
+    <p class="tl-summary">以 Zotero MCP 建立文献底座，手写最小 RAG，设计人在环路的 review-gen Skill，走完六阶段并留痕四个闸口。</p>
+    <ul><li>文献综述终稿（61 处连续编号引用） <span class="badge completed">Completed</span> <a href="docs/w3-review.html">查看 &#8599;</a> <a href="portfolio/week-03/03-综述产出/final/综述.md" download>下载源文件</a></li><li>引用核验报告 + 转换对照表 <span class="badge completed">Completed</span> <a href="docs/w3-citation.html">查看 &#8599;</a> <a href="portfolio/week-03/03-综述产出/final/引用对应核对报告.md" download>下载源文件</a></li><li>review-gen Skill（自设计工具②） <span class="badge completed">Completed</span> <a href="docs/tool-review-gen.html">查看 &#8599;</a> <a href="tools-stack/review-gen//">源文件目录</a></li><li>最小 RAG 演示脚本 <span class="badge completed">Completed</span> <a href="portfolio/week-01/rag_demo.py" download>下载源文件</a></li><li>闸口决策留痕 + 反思日志素材 <span class="badge completed">Completed</span> <a href="portfolio/week-03/03-综述产出/memory/decisions.md" download>下载源文件</a></li><li>阶段反思日志 <span class="badge completed">Completed</span> <a href="docs/w3-reflection.html">查看 &#8599;</a> <a href="portfolio/week-03/阶段反思日志.md" download>下载源文件</a></li><li>RAG 知识库说明 <span class="badge completed">Completed</span> <a href="docs/w3-rag.html">查看 &#8599;</a> <a href="portfolio/week-03/RAG知识库说明.md" download>下载源文件</a></li><li>Zotero MCP 直连实验留痕 <span class="badge completed">Completed</span> <a href="portfolio/week-03/Zotero直连实验留痕.md" download>下载源文件</a></li></ul>
+  </div>
+</div><div class="tl-item" data-status="completed">
+  <div class="tl-head">
+    <span class="tl-week">W4</span>
+    <span class="tl-title">研究空白分析 · Gap 多智能体</span>
+    <span class="tl-meta">选题与假设 · 阶段成果一</span>
+    <span class="badge completed">Completed</span>
+  </div>
+  <div class="tl-body">
+    <p class="tl-summary">1 主 + 4 子智能体沿「抽取→核验→侦察」链识别 Gap，末端闸口逐条裁决，形成带证据锚点的 20-gaps 定稿。</p>
+    <ul><li>Gap 证据表（12 正式 + 1 弱信号 + 4 淘汰） <span class="badge completed">Completed</span> <a href="docs/w4-gap.html">查看 &#8599;</a> <a href="portfolio/week-04/gap-analysis/20-gaps.md" download>下载源文件</a></li><li>gap-analysis 多智能体（5 角色，可运行版） <span class="badge completed">Completed</span> <a href="docs/tool-gap-analysis.html">查看 &#8599;</a> <a href="tools-stack/gap-analysis//">源文件目录</a></li><li>13 条裁决理由留痕 <span class="badge completed">Completed</span> <a href="portfolio/week-04/gap-analysis/memory/decisions.md" download>下载源文件</a></li><li>4 项讲义交付对照与验收 <span class="badge completed">Completed</span> <a href="portfolio/week-04/gap-analysis-交付说明.md" download>下载源文件</a></li><li>观察实验记录（反思日志素材） <span class="badge completed">Completed</span> <a href="portfolio/week-04/notes/gap-analysis-观察实验记录.md" download>下载源文件</a></li><li>研究问题陈述（含协变量结构） <span class="badge completed">Completed</span> <a href="docs/w4-question.html">查看 &#8599;</a> <a href="portfolio/week-04/研究问题陈述.md" download>下载源文件</a></li><li>假设候选清单（12 条候选） <span class="badge completed">Completed</span> <a href="docs/w4-hypotheses.html">查看 &#8599;</a> <a href="portfolio/week-04/假设候选清单.md" download>下载源文件</a></li><li>核验日志与人工修正点记录 <span class="badge completed">Completed</span> <a href="portfolio/week-04/核验日志与人工修正点.md" download>下载源文件</a></li></ul>
+  </div>
+</div><div class="tl-item" data-status="in_progress">
+  <div class="tl-head">
+    <span class="tl-week">W5</span>
+    <span class="tl-title">研究设计 · 方法审计配置</span>
+    <span class="tl-meta">研究设计 · 阶段成果一 25%</span>
+    <span class="badge in_progress">In Progress</span>
+  </div>
+  <div class="tl-body">
+    <p class="tl-summary">阶段成果一汇总提交节点。已具备检索列表、RAG、综述、Gap 分析、问题陈述；假设候选清单与研究设计方案待补。</p>
+    <ul><li>检索工具列表 / RAG 知识库 / 综述文稿 <span class="badge completed">Completed</span> <a href="portfolio/week-02//">源文件目录</a></li><li>Gap 多智能体分析（带证据锚点） <span class="badge completed">Completed</span> <a href="portfolio/week-04/gap-analysis/20-gaps.md" download>下载源文件</a></li><li>研究问题陈述 <span class="badge completed">Completed</span> <a href="docs/w4-question.html">查看 &#8599;</a> <a href="portfolio/week-04/gap-analysis/20-gaps.md" download>下载源文件</a></li><li>假设候选清单 <span class="badge completed">Completed</span> <a href="docs/w4-hypotheses.html">查看 &#8599;</a></li><li>研究设计方案 + 方法审计配置 v1 <span class="badge pending">Pending</span></li></ul>
+  </div>
+</div><div class="tl-item" data-status="pending">
+  <div class="tl-head">
+    <span class="tl-week">W6</span>
+    <span class="tl-title">数据集（三路径）+ 实证 StatsPAI</span>
+    <span class="tl-meta">研究实施 · 平时</span>
+    <span class="badge pending">Pending</span>
+  </div>
+  <div class="tl-body">
+    <p class="tl-summary">待补：数据集与来源路径说明、StatsPAI 实证代码与出版级表格、数据 Skill。</p>
+    <ul><li>数据集（含三路径来源说明） <span class="badge pending">Pending</span></li><li>实证结果（StatsPAI + 出版级表格） <span class="badge pending">Pending</span></li><li>数据 Skill <span class="badge pending">Pending</span></li></ul>
+  </div>
+</div><div class="tl-item" data-status="pending">
+  <div class="tl-head">
+    <span class="tl-week">W7</span>
+    <span class="tl-title">仿真 · Mesa + LLM 智能体</span>
+    <span class="tl-meta">研究实施 · 平时</span>
+    <span class="badge pending">Pending</span>
+  </div>
+  <div class="tl-body">
+    <p class="tl-summary">待补：Mesa 基线模型、Mesa-LLM 仿真结果、LLM 调用日志、验证报告与分析 Skill。</p>
+    <ul><li>Mesa 基线模型 + Mesa-LLM 仿真结果 <span class="badge pending">Pending</span></li><li>LLM 调用日志 + 验证报告 <span class="badge pending">Pending</span></li><li>分析 Skill + dsh 使用记录 <span class="badge pending">Pending</span></li></ul>
+  </div>
+</div><div class="tl-item" data-status="in_progress">
+  <div class="tl-head">
+    <span class="tl-week">W8</span>
+    <span class="tl-title">LangGraph 科研智能体 · 工具栈汇总</span>
+    <span class="tl-meta">写作集成 · 阶段成果二 15%</span>
+    <span class="badge in_progress">In Progress</span>
+  </div>
+  <div class="tl-body">
+    <p class="tl-summary">已有 3 个自设计工具（my-paper-search、review-gen、gap-analysis）；工具栈汇总文档与 LangGraph 系统待补。</p>
+    <ul><li>个人科研工具栈汇总（≥2 自设计工具） <span class="badge in_progress">In Progress</span> <a href="docs/tools-stack.html">查看 &#8599;</a> <a href="tools-stack//">源文件目录</a></li><li>自设计工具①：my-paper-search <span class="badge completed">Completed</span> <a href="docs/tool-my-paper-search.html">查看 &#8599;</a> <a href="tools-stack/my-paper-search//">源文件目录</a></li><li>自设计工具②：review-gen <span class="badge completed">Completed</span> <a href="docs/tool-review-gen.html">查看 &#8599;</a> <a href="tools-stack/review-gen//">源文件目录</a></li><li>附：gap-analysis 多智能体 <span class="badge completed">Completed</span> <a href="docs/tool-gap-analysis.html">查看 &#8599;</a> <a href="tools-stack/gap-analysis//">源文件目录</a></li><li>LangGraph 设计方案 / 运行记录 / interrupt 断点 <span class="badge pending">Pending</span></li></ul>
+  </div>
+</div><div class="tl-item" data-status="in_progress">
+  <div class="tl-head">
+    <span class="tl-week">W9</span>
+    <span class="tl-title">论文写作 · 起草 · 评审 · 修订 · 展示</span>
+    <span class="tl-meta">写作集成 · 期末 50%</span>
+    <span class="badge in_progress">In Progress</span>
+  </div>
+  <div class="tl-body">
+    <p class="tl-summary">已有综述终稿与引用核验；论文初稿/终稿、AI 使用声明、论文评审 Skill、反思报告与方法论重构图待补。</p>
+    <ul><li>综述终稿（现阶段替代稿） <span class="badge completed">Completed</span> <a href="docs/w3-review.html">查看 &#8599;</a> <a href="portfolio/week-04/review/final/综述终稿.md" download>下载源文件</a></li><li>引用核验报告 <span class="badge completed">Completed</span> <a href="docs/w3-citation.html">查看 &#8599;</a> <a href="portfolio/week-03/03-综述产出/final/引用对应核对报告.md" download>下载源文件</a></li><li>论文初稿 + 终稿（LaTeX+PDF） <span class="badge pending">Pending</span></li><li>AI 使用声明 + 复现包完整性清单 <span class="badge pending">Pending</span></li><li>论文评审 Skill + 模拟评审意见 <span class="badge pending">Pending</span></li><li>反思报告 + 个人 AI4S 方法论框架重构图 <span class="badge pending">Pending</span></li></ul>
+  </div>
+</div></div>
+</section><section id="milestone-1" class="container">
+  <div class="section-kicker">Milestone</div>
+  <h2 class="section-title">阶段成果一 · W5（25%）</h2>
+  <div class="ms-head">
+    <span class="ms-weight">25%</span>
+    <h3>研究选题与研究设计（含文献综述）</h3>
+    <span class="badge in_progress">In Progress</span>
+    <p class="ms-desc">覆盖检索工具列表、RAG 知识库、综述文稿、Gap 多智能体分析、研究问题陈述、假设候选清单、研究设计方案。当前已完成 6/7 项。</p>
+    <div class="progress"><span style="width:86%"></span></div>
+  </div>
+  <div class="card-grid"><div class="card">
+  <h3>检索工具列表</h3><p>4 源检索脚本 + 留痕 CSV + 三源对比表</p>
+  <div class="card-foot"><span class="badge completed">Completed</span><a class="more" href="docs/w2-search.html">查看 &#8599;</a></div>
+</div><div class="card">
+  <h3>RAG 知识库</h3><p>Zotero MCP + 最小 RAG 演示</p>
+  <div class="card-foot"><span class="badge completed">Completed</span><a class="more" href="docs/w3-rag.html">查看 &#8599;</a></div>
+</div><div class="card">
+  <h3>文献综述文稿</h3><p>六阶段 + 四闸口，61 处编号引用</p>
+  <div class="card-foot"><span class="badge completed">Completed</span><a class="more" href="docs/w3-review.html">查看 &#8599;</a></div>
+</div><div class="card">
+  <h3>Gap 多智能体分析</h3><p>带证据锚点，12 正式 Gap + 13 条裁决留痕</p>
+  <div class="card-foot"><span class="badge completed">Completed</span><a class="more" href="docs/w4-gap.html">查看 &#8599;</a></div>
+</div><div class="card">
+  <h3>研究问题陈述</h3><p>含 Gap 证据表与协变量结构</p>
+  <div class="card-foot"><span class="badge completed">Completed</span><a class="more" href="docs/w4-question.html">查看 &#8599;</a></div>
+</div><div class="card">
+  <h3>假设候选清单</h3><p>12 条候选，含反方批评与筛选建议</p>
+  <div class="card-foot"><span class="badge completed">Completed</span><a class="more" href="docs/w4-hypotheses.html">查看 &#8599;</a></div>
+</div><div class="card placeholder">
+  <h3>研究设计方案</h3><p>待更新（W5 补齐）</p><span class="badge pending">Pending</span>
+</div></div>
+</section><section id="milestone-2" class="container">
+  <div class="section-kicker">Milestone</div>
+  <h2 class="section-title">阶段成果二 · W8（15%）</h2>
+  <div class="ms-head">
+    <span class="ms-weight">15%</span>
+    <h3>个人科研工具栈汇总</h3>
+    <span class="badge in_progress">In Progress</span>
+    <p class="ms-desc">覆盖科研全流程的个人工具栈，至少 2 个自设计工具并给出仓库说明。当前已构建 3 个可运行工具，汇总文档与 LangGraph 系统待补。</p>
+    <div class="progress"><span style="width:40%"></span></div>
+  </div>
+  <div class="card-grid"><div class="card">
+  <h3>自设计工具① · my-paper-search</h3><p>多源检索 Skill，带留痕 CSV 与覆盖率对比</p>
+  <div class="card-foot"><span class="badge completed">Completed</span><a class="more" href="docs/tool-my-paper-search.html">查看 &#8599;</a></div>
+</div><div class="card">
+  <h3>自设计工具② · review-gen</h3><p>人在环路综述生成，四闸口 + 决策留痕</p>
+  <div class="card-foot"><span class="badge completed">Completed</span><a class="more" href="docs/tool-review-gen.html">查看 &#8599;</a></div>
+</div><div class="card">
+  <h3>附 · gap-analysis 多智能体</h3><p>1 主 + 4 子，六类型识别 + 三档核验</p>
+  <div class="card-foot"><span class="badge completed">Completed</span><a class="more" href="docs/tool-gap-analysis.html">查看 &#8599;</a></div>
+</div><div class="card">
+  <h3>工具栈架构汇总</h3><p>模块映射与依赖关系整理中</p>
+  <div class="card-foot"><span class="badge in_progress">In Progress</span><a class="more" href="docs/tools-stack.html">查看 &#8599;</a></div>
+</div><div class="card placeholder">
+  <h3>LangGraph 科研智能体</h3><p>待更新（W8 补齐）</p><span class="badge pending">Pending</span>
+</div></div>
+</section><section id="milestone-final" class="container">
+  <div class="section-kicker">Milestone</div>
+  <h2 class="section-title">期末科研报告 · W9（50%）</h2>
+  <div class="ms-head">
+    <span class="ms-weight">50%</span>
+    <h3>论文初稿 · 终稿 · 引用核验 · 声明 · 评审 · 反思</h3>
+    <span class="badge in_progress">In Progress</span>
+    <p class="ms-desc">论文初稿与终稿、引用核验报告、AI 使用声明、论文评审 Skill、工具栈仓库、反思报告（含个人 AI4S 方法论框架重构图）。</p>
+    <div class="progress"><span style="width:30%"></span></div>
+  </div>
+  <div class="card-grid"><div class="card placeholder">
+  <h3>论文初稿 / 终稿（LaTeX+PDF）</h3><p>待更新（现阶段以综述终稿替代展示）</p><span class="badge pending">Pending</span>
+</div><div class="card">
+  <h3>引用核验报告</h3><p>编号对应核对 + 转换对照表</p>
+  <div class="card-foot"><span class="badge completed">Completed</span><a class="more" href="docs/w3-citation.html">查看 &#8599;</a></div>
+</div><div class="card placeholder">
+  <h3>AI 使用声明</h3><p>待更新（对照 W1–W8 审计记录）</p><span class="badge pending">Pending</span>
+</div><div class="card placeholder">
+  <h3>论文评审 Skill</h3><p>待更新（五维模拟评审）</p><span class="badge pending">Pending</span>
+</div><div class="card">
+  <h3>工具栈仓库</h3><p>本站即展示仓库，GitHub Pages 部署中</p>
+  <div class="card-foot"><span class="badge in_progress">In Progress</span><a class="more" href="docs/tools-stack.html">查看 &#8599;</a></div>
+</div><div class="card">
+  <h3>反思报告 + 方法论重构图</h3><p>待更新（完整版 W9 补齐）</p>
+  <div class="card-foot"><span class="badge pending">Pending</span><a class="more" href="index.html#overview">查看 &#8599;</a></div>
+</div></div>
+</section><section id="tools" class="container">
+  <div class="section-kicker">Tool Stack</div>
+  <h2 class="section-title">个人 AI4S 工具栈 · 自设计工具库</h2>
+  <p class="section-desc">覆盖科研全流程的工具栈，含 3 个自设计工具（均附源码与架构说明）。详见 <a href="docs/tools-stack.html">工具栈架构汇总 &#8599;</a>。</p>
+  <div class="card-grid"><div class="card">
+  <h3>my-paper-search <span class="tl-meta">v1.2.0 · Skill</span></h3>
+  <p>多源文献检索 Skill：arXiv / OpenAlex / Google Scholar（占位）/ Web of Science，输出带 query / source / retrieved_at 留痕列的 CSV，并生成多源覆盖对比。</p>
+  <div class="card-foot"><span class="badge completed">Completed</span><a class="more" href="docs/tool-my-paper-search.html">架构说明 &#8599;</a></div>
+</div><div class="card">
+  <h3>review-gen <span class="tl-meta">v1.0 · Skill</span></h3>
+  <p>人在环路的综述生成 Skill。基于 LiRA 参考架构，把研究判断交还给用户，AI 只做机械执行；六阶段流程在四个闸口必停等人裁决。</p>
+  <div class="card-foot"><span class="badge completed">Completed</span><a class="more" href="docs/tool-review-gen.html">架构说明 &#8599;</a></div>
+</div><div class="card">
+  <h3>gap-analysis <span class="tl-meta">v1.0 · Multi-Agent</span></h3>
+  <p>研究空白识别多智能体系统：1 主编 + 4 子角色沿「抽取→核验→侦察」链运行，末端闸口硬停逐条裁决，产出带证据锚点的 Gap 证据表。</p>
+  <div class="card-foot"><span class="badge completed">Completed</span><a class="more" href="docs/tool-gap-analysis.html">架构说明 &#8599;</a></div>
+</div><div class="card placeholder">
+  <h3>＋ 你的下一个工具</h3><p>工具栈持续扩充中：W8 将补入 LangGraph 科研智能体系统。</p><span class="badge pending">Pending</span></div></div>
+</section>
+</main>
+<footer class="site-footer"><div class="container">
+  <span>人工智能大模型应用（AI for Social Science） · 2026 秋季 · 更新于 2026-12-09</span>
+  <span>本站为课程作业展示 · <a href="https://haichaozheng.github.io/ai4s-showcase/intro.html" target="_blank" rel="noopener">课程官方主页 &#8599;</a></span>
+</div></footer>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

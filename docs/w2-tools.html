@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="人工智能大模型应用 · AI for Social Science · 课程作业展示">
+<title>W2 · 文献检索工具列表 · AI4S 个人工具栈与科研产出</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+  <a class="brand" href="../index.html">AI4S Portfolio<small>AI FOR SOCIAL SCIENCE · 2026 FALL</small></a>
+  <nav class="nav" id="site-nav"><a href="../index.html#overview">研究概览</a><a href="../index.html#timeline">项目之旅</a><a href="../index.html#milestone-1">阶段成果一</a><a href="../index.html#milestone-2">阶段成果二</a><a href="../index.html#milestone-final">期末报告</a><a href="../index.html#tools">工具栈</a></nav>
+  <button class="menu-toggle theme-toggle" aria-label="展开导航" title="导航">&#9776;</button>
+  <button class="theme-toggle" aria-label="切换主题" title="切换深浅色">&#9790;</button>
+</div></header>
+<main class="doc" class="doc-shell">
+<div class="container">
+  <a class="back-link" href="../index.html">&#8592; 返回首页</a>
+  <div class="doc-crumb"><a href="../index.html">首页</a> / 阶段成果一 / 检索工具</div>
+  <h1 id="w2">W2 交付 · 文献检索工具列表</h1>
+<blockquote>
+<p>按官网 W2 交付要求整理：数据库 / API / 工具 / 检索式 / 纳入排除标准。
+素材来源：<code>week2/README.md</code>、<code>week2/05-对比表与初筛/</code>、<code>week2/01-检索脚本/</code>。</p>
+</blockquote>
+<h2 id="api">一、检索数据库与 API</h2>
+<table>
+<thead>
+<tr>
+<th>源</th>
+<th>认证方式</th>
+<th>返回格式</th>
+<th>每页上限</th>
+<th>限流</th>
+<th>覆盖特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>arXiv</td>
+<td>无需</td>
+<td>Atom XML</td>
+<td>≤100</td>
+<td>1 次/3 秒</td>
+<td>预印本，CS / 物理 / 量化</td>
+</tr>
+<tr>
+<td>OpenAlex</td>
+<td>无需（mailto 礼貌池）</td>
+<td>JSON</td>
+<td>≤200</td>
+<td>公平使用</td>
+<td>开放学术图谱，覆盖广、有被引</td>
+</tr>
+<tr>
+<td>Google Scholar（经 SerpAPI）</td>
+<td><code>api_key</code></td>
+<td>JSON</td>
+<td>≤20</td>
+<td>~100 次/月</td>
+<td>综合最广、含灰色文献、<strong>无摘要</strong></td>
+</tr>
+<tr>
+<td>Web of Science Starter</td>
+<td><code>X-ApiKey</code> 请求头</td>
+<td>JSON</td>
+<td>≤50</td>
+<td>1 次/秒、50 次/天</td>
+<td>SSCI/SCI 正式刊，有被引</td>
+</tr>
+</tbody>
+</table>
+<p>机构 Key 申请步骤见本目录 <code>WoS-api-key.md</code>。</p>
+<h2 id="_1">二、工具</h2>
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>my-paper-search</code> Skill（自设计工具①）</td>
+<td>多源检索统一入口，输出带留痕列 CSV</td>
+</tr>
+<tr>
+<td><code>search_all.py</code></td>
+<td>一次调用跑多源并汇总</td>
+</tr>
+<tr>
+<td><code>my_arxiv_search.py</code> / <code>my_openalex_search.py</code> / <code>my_scholar_search.py</code> / <code>my_wos_search.py</code></td>
+<td>单源检索脚本</td>
+</tr>
+<tr>
+<td>Zotero 桌面版 + Zotero MCP</td>
+<td>文献管理与语义检索底座（W3 起）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_2">三、检索式模板</h2>
+<p>采用「核心概念 × 同义词 × 英文对应词」矩阵，示例（本课题）：</p>
+<div class="codehilite"><pre><span></span><code>("股东出资加速到期" OR "出资加速到期" OR "加速到期")
+AND ("公司法第54条" OR "公司法 54条" OR "Article 54")
+AND ("不能清偿" OR "清偿能力" OR "insolvency")
+</code></pre></div>
+
+<p>每个检索词保留 <code>query</code> 原文，写入 CSV 留痕列。</p>
+<h2 id="_3">四、纳入 / 排除标准</h2>
+<p><strong>纳入</strong>
+- 主题直接涉及股东出资加速到期、非破产加速、请求权构造或清偿标准；
+- 期刊论文、学位论文或权威案例汇编；
+- 中文或英文，发表年份不限（经典文献保留）。</p>
+<p><strong>排除</strong>
+- 仅背景性提及、无实质论证（如仅谈认缴制沿革）；
+- 新闻报道、政策解读、非学术评论；
+- 重复发表或与池内文献内容高度重合。</p>
+<p><strong>人工闸口</strong>：AI 只做初筛并给出建议，<code>纳入/排除</code> 最终由人裁决（见 <code>week3作业综述/03-综述产出/memory/decisions.md</code> 的 G-纳入 记录）。</p>
+<h2 id="csv">五、留痕 CSV 字段</h2>
+<p><code>query</code> / <code>source</code> / <code>retrieved_at</code> 为必需三列，另含 <code>title</code> / <code>authors</code> / <code>year</code> / <code>doi</code> / <code>url</code>。产出见 <code>week2/02-留痕CSV/</code>。</p>
+<h2 id="_4">六、三源覆盖对比</h2>
+<p>详见 <code>week2/05-对比表与初筛/三源对比表.md</code> 与 <code>初筛标注说明.md</code>。</p>
+<hr />
+<p><em>整理时间：2026-12-09；依据官网 W2 交付要求与本机 W2 归档。</em></p>
+</div>
+</main>
+<footer class="site-footer"><div class="container">
+  <span>人工智能大模型应用（AI for Social Science） · 2026 秋季 · 更新于 2026-12-09</span>
+  <span>本站为课程作业展示 · <a href="https://haichaozheng.github.io/ai4s-showcase/intro.html" target="_blank" rel="noopener">课程官方主页 &#8599;</a></span>
+</div></footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

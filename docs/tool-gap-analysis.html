@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="人工智能大模型应用 · AI for Social Science · 课程作业展示">
+<title>附 · gap-analysis 多智能体 · AI4S 个人工具栈与科研产出</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+  <a class="brand" href="../index.html">AI4S Portfolio<small>AI FOR SOCIAL SCIENCE · 2026 FALL</small></a>
+  <nav class="nav" id="site-nav"><a href="../index.html#overview">研究概览</a><a href="../index.html#timeline">项目之旅</a><a href="../index.html#milestone-1">阶段成果一</a><a href="../index.html#milestone-2">阶段成果二</a><a href="../index.html#milestone-final">期末报告</a><a href="../index.html#tools">工具栈</a></nav>
+  <button class="menu-toggle theme-toggle" aria-label="展开导航" title="导航">&#9776;</button>
+  <button class="theme-toggle" aria-label="切换主题" title="切换深浅色">&#9790;</button>
+</div></header>
+<main class="doc" class="doc-shell">
+<div class="container">
+  <a class="back-link" href="../index.html">&#8592; 返回首页</a>
+  <div class="doc-crumb"><a href="../index.html">首页</a> / 工具栈 / 多智能体</div>
+  <h1 id="gap-analysis">gap-analysis 实验交付说明</h1>
+<blockquote>
+<p>对应 <code>gap-analysis-lab.md</code>「实验交付」章节的逐项对照。
+全部交付物已归档到 <code>week4/</code>，本文件是交付清单与验收索引。
+完成时间：2026-12-02；归档整理：2026-12-03。</p>
+</blockquote>
+<hr />
+<h2 id="_1">一、讲义交付清单逐项对照</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>讲义要求</th>
+<th>交付状态</th>
+<th>实际位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>.opencode/agents/gap-analysis/</code> 5 个角色文件（frontmatter + system prompt 完整版）</td>
+<td>✅ 完成</td>
+<td><code>.opencode/agents/gap-analysis/</code>（<strong>工作区根，不在 week4</strong>——OpenCode 必须从这里发现角色；不可移动）</td>
+</tr>
+<tr>
+<td>2</td>
+<td>试跑记录：至少 1 轮完整流程（抽取→核验→侦察→末端闸口），裁决已实练并留痕</td>
+<td>✅ 完成</td>
+<td><code>notes/gap-analysis-第1-3步-搭建角色.md</code>、<code>notes/gap-analysis-第4-5步-试跑与闸口.md</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>最终产出物：<code>gap-analysis/20-gaps.md</code> 定稿 + <code>decisions.md</code> 裁决理由</td>
+<td>✅ 完成</td>
+<td><code>gap-analysis/20-gaps.md</code>、<code>gap-analysis/memory/decisions.md</code>（13 条留痕）</td>
+</tr>
+<tr>
+<td>4</td>
+<td>观察与记录 4 条实验的结果笔记（反思日志素材）</td>
+<td>✅ 完成</td>
+<td><code>notes/gap-analysis-观察实验记录.md</code>（2 条实测 + 2 条如实标注状态）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一句话</strong>：讲义要求的 4 项全部齐备。</p>
+<hr />
+<h2 id="_2">二、交付物明细</h2>
+<h3 id="1-5">交付 1 · 5 个角色配置（可运行版）</h3>
+<div class="codehilite"><pre><span></span><code>.opencode/agents/gap-analysis/
+├── orchestrator.md      主编：编排识别链、守末端闸口（无 edit 权限）
+├── gap-extractor.md     抽取者：三层扫描、六类型标注（只读）
+├── gap-verifier.md      核验者：三档判定 + 最近邻对比（持检索权、无 edit）
+├── gap-scout.md         侦察者：四维结论 + MVR（只读）
+└── audit-scribe.md      记录者：唯一写权限，仅 week4/gap-analysis/**
+</code></pre></div>
+
+<ul>
+<li>讲义 V2 权限写法已转<strong>本机 V1</strong>（<code>permission:</code> 映射）——OpenCode 1.19.5 只认 V1；</li>
+<li>已用 <code>opencode agent list</code> + <code>opencode debug agent</code> 逐个核验：角色识别正确、权限边界正确；</li>
+<li>M&amp;K 六类型判定特征表<strong>内联在 extractor 的 prompt 里</strong>（agent 读不到课程仓库，讲义硬要求）。</li>
+</ul>
+<h3 id="2">交付 2 · 试跑记录</h3>
+<p><code>notes/gap-analysis-第1-3步-搭建角色.md</code>
+- 5 角色搭建过程、V2→V1 权限转换、M&amp;K 六类型内联、权限核验结果</p>
+<p><code>notes/gap-analysis-第4-5步-试跑与闸口.md</code>
+- 完整流程实录：三层扫描 → 30 候选 → verifier 三批 → 去重 C1–C14 → scout 两批 → 末端闸口硬停
+- 真实故障与处置：外部检索两次 300s 超时、前台 SIGTERM 两次 → 降级为池内最近邻对比 + 存疑升级人工，后台续跑 16 分钟走完
+- 你的 4 项裁决与落地记录（C1 接受 / C3+C4 合并 / C13 转纯规范 / C14 降弱信号）</p>
+<h3 id="3-w5">交付 3 · 最终产出物（W5 直接输入）</h3>
+<p><code>gap-analysis/20-gaps.md</code>（15 KB，已解除 DRAFT/LOCKED）
+- <strong>12 条正式 gap</strong>：C1、C2、C3（合并吸收原 C4）、C5–C13
+- <strong>1 条弱信号</strong>：C14
+- <strong>4 条淘汰</strong>：GAP-04/05/23/26
+- 每条含：六类型标注 / 锚点 / verifier 三档判定与最近邻差异 / scout 四维结论 / MVR / 贡献类型预判 / 人工裁决结论及理由</p>
+<p><code>gap-analysis/memory/decisions.md</code>（14 KB）
+- 13 条逐条裁决留痕（C3+C4 合并记一条），每条按模板写清"呈现了什么 / 我的决策 / 理由 / 下一步"
+- 记录者与被记录者分离：Scribe 只记录，不改 gap 内容</p>
+<h3 id="4">交付 4 · 观察实验记录</h3>
+<p><code>notes/gap-analysis-观察实验记录.md</code>
+- 实验 1（三档判定）：用"外部检索超时→降级池内"的真实场景间接印证档位对检索深度敏感；追问式重跑如实标注未做
+- 实验 2（权限对照）：如实标注未实跑（改运行版有风险），给出可复现操作与风险提示
+- 实验 3（两系统对照）：9 维度对照表已填——同一语料、两种方法论、两种产出
+- 实验 4（锚点抽查）：<strong>3/3 条实测通过</strong> + 扩展核验 26 个锚点全在池内 + 发现 verifier 主动剔除一处主题错位锚点（C10 的 L26）
+- 汇总：三道机器约束 + 一道人工复核 = 人在环路落到实处</p>
+<hr />
+<h2 id="_3">三、额外的自查与操作材料（讲义未硬性要求，一并交付）</h2>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>notes/gap-analysis-对照自查.md</code></td>
+<td>讲义 11 维度对照自查，11/11 全闭环</td>
+</tr>
+<tr>
+<td><code>notes/gap-analysis-操作卡.md</code></td>
+<td>怎么跑 gap 识别链的操作卡</td>
+</tr>
+<tr>
+<td><code>gap-analysis/PROGRESS.md</code></td>
+<td>流程状态：已定稿、闸口闭环</td>
+</tr>
+<tr>
+<td><code>gap-analysis/memory/run-log.md</code></td>
+<td>运行日志：含故障与降级处置全过程</td>
+</tr>
+<tr>
+<td><code>gap-analysis/memory/验证裁决清单-待裁决.md</code></td>
+<td>裁决材料存档（已完成裁决，保留供追溯）</td>
+</tr>
+<tr>
+<td><code>README.md</code></td>
+<td>整个 week4 的归档总索引</td>
+</tr>
+<tr>
+<td><code>小白操作手册.md</code></td>
+<td>覆盖两套系统的零基础上手指南</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_4">四、交接说明（讲义特别强调）</h2>
+<p>讲义原文提醒：</p>
+<blockquote>
+<p>系统产出的是<strong>经验证的 Gap 证据表</strong>；研究问题与假设的凝练生成归 W5 的 hypothesis-gen 系统；
+<strong>研究问题陈述的正式文本由你本人写</strong>——研究判断与学术表达不可委托给 AI。</p>
+</blockquote>
+<p>因此本次交付<strong>止于 <code>20-gaps.md</code></strong>，没有代你写研究问题陈述。
+12 条正式 gap 是 W5 hypothesis-gen 的直接输入；从 gap 到研究问题、再到假设，
+需要你本人完成研究判断与学术表达。</p>
+<hr />
+<h2 id="_5">五、验收自检（对着这份清单打勾）</h2>
+<ul>
+<li>[x] 5 个角色文件存在且能被 OpenCode 识别（<code>opencode agent list</code> 显示 gap-analysis/ 5 个）</li>
+<li>[x] 权限边界正确（<code>opencode debug agent</code> 逐个核验：编排者无 edit、核验/抽取/侦察只读、Scribe 唯一写）</li>
+<li>[x] 至少 1 轮完整试跑记录（抽取→核验→侦察→末端闸口）</li>
+<li>[x] 裁决已实练并留痕（13 条，decisions.md）</li>
+<li>[x] 20-gaps.md 定稿（12 正式 + 1 弱信号 + 4 淘汰）</li>
+<li>[x] 4 条观察实验记录（2 条实测 + 2 条如实标注状态）</li>
+<li>[x] 11 维度对照自查（11/11）</li>
+<li>[x] 锚点抽查（3/3 通过 + 26 个锚点全池内）</li>
+<li>[x] 全部文件归档到 week4（角色配置除外，须留在 <code>.opencode/agents/</code>）</li>
+</ul>
+</div>
+</main>
+<footer class="site-footer"><div class="container">
+  <span>人工智能大模型应用（AI for Social Science） · 2026 秋季 · 更新于 2026-12-09</span>
+  <span>本站为课程作业展示 · <a href="https://haichaozheng.github.io/ai4s-showcase/intro.html" target="_blank" rel="noopener">课程官方主页 &#8599;</a></span>
+</div></footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

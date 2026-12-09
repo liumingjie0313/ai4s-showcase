@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="人工智能大模型应用 · AI for Social Science · 课程作业展示">
+<title>W2 · 文献检索工具与策略 · AI4S 个人工具栈与科研产出</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+  <a class="brand" href="../index.html">AI4S Portfolio<small>AI FOR SOCIAL SCIENCE · 2026 FALL</small></a>
+  <nav class="nav" id="site-nav"><a href="../index.html#overview">研究概览</a><a href="../index.html#timeline">项目之旅</a><a href="../index.html#milestone-1">阶段成果一</a><a href="../index.html#milestone-2">阶段成果二</a><a href="../index.html#milestone-final">期末报告</a><a href="../index.html#tools">工具栈</a></nav>
+  <button class="menu-toggle theme-toggle" aria-label="展开导航" title="导航">&#9776;</button>
+  <button class="theme-toggle" aria-label="切换主题" title="切换深浅色">&#9790;</button>
+</div></header>
+<main class="doc" class="doc-shell">
+<div class="container">
+  <a class="back-link" href="../index.html">&#8592; 返回首页</a>
+  <div class="doc-crumb"><a href="../index.html">首页</a> / 项目之旅 / W2</div>
+  <h1 id="w2-skill">W2 交付整理包：检索脚本 + 个人检索 skill</h1>
+<blockquote>
+<p>本文件夹按两份实验讲义整理：<code>opencode-search-lab.md</code>（第2节·检索脚本）和 <code>skill-lab.md</code>（第3节·把脚本做成 skill）。
+本机已有完整的 W2 资产（在 <code>week11/</code>），本包把它们归拢成一份可直接查阅/提交的交付包。
+两份讲义原文见 <code>00-实验讲义/</code>；逐项交付状态见「四、交付清单核对」。</p>
+</blockquote>
+<hr />
+<h2 id="_1">一、两份文档梳理</h2>
+<h3 id="aopencode-search-labmd2-opencode">文档 A：<code>opencode-search-lab.md</code>（第2节 · 用 opencode 开发文献检索脚本）</h3>
+<p><strong>核心目标</strong>：学会「用 opencode + 官方 API 文档」写出能跑的检索脚本——<strong>脚本是载体，方法可迁移到任何 API</strong>。</p>
+<p><strong>贯穿全文的工作循环</strong>（AI 执行、人定标准）：</p>
+<div class="codehilite"><pre><span></span><code>① 查官方文档（endpoint、参数、认证、限流）
+② 把需求 + 文档要点写成 prompt 交给 opencode
+③ 运行脚本，看结果是否符合预期
+④ 不对 → 把报错原样贴回给 opencode → 改 → 再跑
+</code></pre></div>
+
+<p>关键习惯：<strong>把官方文档 URL 写进提示词</strong>，让 opencode 读了文档再写代码，不凭训练记忆。</p>
+<p><strong>三源总览</strong>（讲义原定）：</p>
+<table>
+<thead>
+<tr>
+<th>源</th>
+<th>认证</th>
+<th>每页上限</th>
+<th>免费限流</th>
+<th>返回</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>arXiv</td>
+<td>无需</td>
+<td>≤100</td>
+<td>1 次/3 秒</td>
+<td>Atom XML</td>
+<td>预印本（CS/物理/量化）</td>
+</tr>
+<tr>
+<td>Google Scholar（经 SerpAPI）</td>
+<td><code>api_key</code></td>
+<td>≤20</td>
+<td>~100 次/月</td>
+<td>JSON</td>
+<td>综合最广、有被引、含灰色文献、<strong>无摘要</strong></td>
+</tr>
+<tr>
+<td>Web of Science（Starter）</td>
+<td><code>X-ApiKey</code> 请求头</td>
+<td>≤50</td>
+<td>1 次/秒、50 次/天</td>
+<td>JSON</td>
+<td>SSCI/SCI 正式刊、有被引</td>
+</tr>
+</tbody>
+</table>
+<p>读文档永远先找四样：<strong>接口地址、必填参数、认证方式、限流规则</strong>。</p>
+<p><strong>两个微实验</strong>：① arXiv 最小调用（打印前 5 条标题，含超时 30s、重试 3 次退避）；② 换源到 GS 与 WoS，结果写带 <code>query/source/retrieved_at</code> 留痕列的 CSV，对比三源覆盖差异。</p>
+<p><strong>讲义交付物（对接 W2）</strong>：① 三个可运行脚本；② 三份带留痕列 CSV（合计 ≥20 篇不重复）；③ 一张三源对比表。</p>
+<h3 id="bskill-labmd3-skill">文档 B：<code>skill-lab.md</code>（第3节 · 把检索脚本做成 skill）</h3>
+<p><strong>核心目标</strong>：把一次性脚本升级成<strong>可复用 skill</strong>——学会「为什么需要 skill、skill 怎么构成、怎么从头构建、怎么质检改进」。</p>
+<p><strong>形态演进</strong>：一次性脚本（沉底遗忘）→ 参数化脚本（只有你会用）→ <strong>skill</strong>（说一句「帮我检索文献」自动触发，跨项目复用）。skill 把方法论固化成资产。</p>
+<p><strong>skill 结构</strong>：<code>SKILL.md</code>（必填：frontmatter 元信息 + 正文） + <code>scripts/</code>（可执行脚本）。
+- <strong><code>description</code> 是触发的唯一杠杆</strong>：写清使用场景、触发关键词、明确不做什么；正文不影响触发。
+- 边界写进 skill 本身：「人定纳入排除标准，本 skill 只检索与去重」。</p>
+<p><strong>四步构建</strong>：定边界 → 起草 SKILL.md（人改触发词）→ 收编脚本 → 实测。工具用 <code>skill-creator</code>。
+<strong>质检闭环</strong>（像论文送审）：<code>skill-quality-reviewer</code> 体检 → <code>skill-improver</code> 按报告改进 → 同座互测 3 组说法（至少触发 2 次）。
+<strong>用 skill 干活</strong>：人先定纳入排除标准，AI 按标准对 CSV 逐条标注「拟纳入/拟排除/待定」，人抽查 10 条——不同意率高就改标准而不是手改结果。</p>
+<p><strong>讲义交付物</strong>：① 个人检索 skill <code>.opencode/skills/my-paper-search/</code>（SKILL.md + scripts/，含一轮质检改进记录）；② 三源对比表；③ 标注了拟纳入/拟排除/待定的文献库 CSV。</p>
+<hr />
+<h2 id="_2">二、本机相关内容检查结果（都有）</h2>
+<table>
+<thead>
+<tr>
+<th>讲义要求</th>
+<th>本机资产</th>
+<th>原始位置</th>
+<th>完整度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>三个可运行脚本</td>
+<td>my_arxiv / my_wos（两版）+ my_scholar（占位）+ my_openalex + search_all + _common</td>
+<td><code>week11/</code> 及 <code>week11/.opencode/skills/my-paper-search/scripts/</code></td>
+<td>✅ 有（详见下方差异说明）</td>
+</tr>
+<tr>
+<td>带留痕列 CSV</td>
+<td>2 份：<code>acceleration_capital_contribution_results.csv</code>（30 条）、<code>company_law_papers.csv</code>（10 条），列含 query/source/retrieved_at</td>
+<td><code>week11/</code></td>
+<td>✅ 有（合计 40 行）</td>
+</tr>
+<tr>
+<td>个人检索 skill</td>
+<td><code>my-paper-search/</code>（SKILL.md v1.2.0 + scripts/ + references/ + examples/）</td>
+<td><code>week11/.opencode/skills/my-paper-search/</code></td>
+<td>✅ 完整</td>
+</tr>
+<tr>
+<td>一轮质检改进记录</td>
+<td>初评 74(C) → 改进计划 → 更新报告 → 复评 94.5(A) 共 4 份</td>
+<td><code>week11/</code></td>
+<td>✅ 完整（改进全落实）</td>
+</tr>
+<tr>
+<td>三源对比表</td>
+<td>无独立成文的文件；本机数据可整理出「两源对比」（arXiv/Scholar 无真实命中数据）</td>
+<td>—</td>
+<td>⚠️ 见 <code>05-对比表与初筛/</code></td>
+</tr>
+<tr>
+<td>标注了拟纳入/排除的文献库 CSV</td>
+<td>无现成标注版（讲义第5节的初筛步骤产物）</td>
+<td>—</td>
+<td>⚠️ 见 <code>05-对比表与初筛/</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>环境参考</strong>：<code>venv-setup.md</code>（W2 虚拟环境）、<code>W1-setup.md</code>（W1 Python/Cursor/opencode 安装）已放入 <code>06-环境参考/</code>。</p>
+<hr />
+<h2 id="_3">三、文件夹结构</h2>
+<div class="codehilite"><pre><span></span><code>week2/
+├── README.md                       ← 本文件：文档梳理 + 交付核对
+├── 00-实验讲义/
+│   ├── opencode-search-lab.md      ← 文档 A 原文
+│   └── skill-lab.md                ← 文档 B 原文
+├── 01-检索脚本/                    ← 脚本最终版（skill 收编后）
+│   ├── my_arxiv_search.py / my_scholar_search.py / my_wos_search.py
+│   ├── my_openalex_search.py / search_all.py / _common.py
+│   └── 早期版/                     ← 微实验第2节的原始脚本（未收编版）
+├── 02-留痕CSV/                     ← 2 份带留痕列 CSV + skill 样例
+├── 03-检索skill/my-paper-search/   ← 个人检索 skill 完整目录
+│   ├── SKILL.md / scripts/ / references/ / examples/
+├── 04-质检改进记录/                ← 初评 + 改进计划 + 更新报告 + 复评
+├── 05-对比表与初筛/                ← 三源对比表 + 初筛标注说明
+└── 06-环境参考/                    ← venv-setup + W1 setup
+</code></pre></div>
+
+<hr />
+<h2 id="_4">四、交付清单核对（两份讲义的「实验交付」节）</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>讲义要求</th>
+<th>本包位置</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>三个可运行脚本（arxiv/scholar/wos）</td>
+<td><code>01-检索脚本/</code></td>
+<td>✅ 有（scholar 为占位实现；实际用 openalex 替代，见下）</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>三份带留痕列 CSV（≥20 篇不重复）</td>
+<td><code>02-留痕CSV/</code></td>
+<td>✅ 有 2 份共 40 行（openalex+wos；无 arxiv/scholar 独立 CSV）</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>一张三源对比表</td>
+<td><code>05-对比表与初筛/三源对比表.md</code></td>
+<td>⚠️ 讲义三源框架 + 本机两源真实数据；缺 arxiv/scholar 实测</td>
+</tr>
+<tr>
+<td>B1</td>
+<td>个人检索 skill（含一轮质检改进记录）</td>
+<td><code>03-检索skill/</code> + <code>04-质检改进记录/</code></td>
+<td>✅ 完整（74→94.5，改进全落实）</td>
+</tr>
+<tr>
+<td>B2</td>
+<td>三源对比表（第3节实测数据）</td>
+<td>同 A3</td>
+<td>⚠️ 同上</td>
+</tr>
+<tr>
+<td>B3</td>
+<td>标注拟纳入/拟排除/待定的文献库 CSV</td>
+<td><code>05-对比表与初筛/初筛标注说明.md</code></td>
+<td>⚠️ 无现成标注版，已给出标注方案与待办</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_5">五、必须知道的两点差异（诚实说明）</h2>
+<ol>
+<li><strong>源不同</strong>：讲义原定 arXiv / Google Scholar(SerpAPI) / Web of Science <strong>三源</strong>；本机实际做的是 <strong>OpenAlex / Web of Science 两源</strong>——<code>my_scholar_search.py</code> 是占位实现（选中时打印提示并跳过），没有真实 SerpAPI key，<code>my_arxiv_search.py</code> 有脚本但 CSV 里没有 arxiv 命中数据。这是本机相对讲义的偏差，提交/答辩时应如实说明；三源对比表按讲义框架给出，真实数据只填了两源。</li>
+<li><strong>CSV 数量</strong>：讲义要求三份 CSV；本机只有两份（<code>acceleration_capital_contribution_results.csv</code> 30 条、<code>company_law_papers.csv</code> 10 条），合计 40 行、去重后约 38 条，满足「≥20 篇不重复」但源覆盖不全。</li>
+</ol>
+<blockquote>
+<p>本包为<strong>整理副本</strong>，未改动 <code>week11/</code> 等原始目录；原始资产仍在原位置，可回溯。</p>
+</blockquote>
+</div>
+</main>
+<footer class="site-footer"><div class="container">
+  <span>人工智能大模型应用（AI for Social Science） · 2026 秋季 · 更新于 2026-12-09</span>
+  <span>本站为课程作业展示 · <a href="https://haichaozheng.github.io/ai4s-showcase/intro.html" target="_blank" rel="noopener">课程官方主页 &#8599;</a></span>
+</div></footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

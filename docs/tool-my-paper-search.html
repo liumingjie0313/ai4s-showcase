@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="人工智能大模型应用 · AI for Social Science · 课程作业展示">
+<title>工具① · my-paper-search · AI4S 个人工具栈与科研产出</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+  <a class="brand" href="../index.html">AI4S Portfolio<small>AI FOR SOCIAL SCIENCE · 2026 FALL</small></a>
+  <nav class="nav" id="site-nav"><a href="../index.html#overview">研究概览</a><a href="../index.html#timeline">项目之旅</a><a href="../index.html#milestone-1">阶段成果一</a><a href="../index.html#milestone-2">阶段成果二</a><a href="../index.html#milestone-final">期末报告</a><a href="../index.html#tools">工具栈</a></nav>
+  <button class="menu-toggle theme-toggle" aria-label="展开导航" title="导航">&#9776;</button>
+  <button class="theme-toggle" aria-label="切换主题" title="切换深浅色">&#9790;</button>
+</div></header>
+<main class="doc" class="doc-shell">
+<div class="container">
+  <a class="back-link" href="../index.html">&#8592; 返回首页</a>
+  <div class="doc-crumb"><a href="../index.html">首页</a> / 工具栈 / 自设计工具</div>
+  <hr />
+<p>name: my-paper-search
+description: 本技能应在用户检索文献、查论文、做多源检索（arXiv、OpenAlex、Google Scholar 占位、Web of Science）、生成带 query/source/retrieved_at 留痕列的文献清单 CSV 或比较多源覆盖时使用；触发词：检索文献、查论文、多源检索、my-paper-search、跨库检索、覆盖率对比、OpenAlex。不用于知网/CNKI、Zotero 导入或替用户决定纳入排除标准。
+version: 1.2.0</p>
+<hr />
+<h1 id="my-paper-search">my-paper-search</h1>
+<h2 id="_1">范围</h2>
+<p>执行多源文献检索并生成可追溯的留痕 CSV：</p>
+<ul>
+<li>检索 arXiv、OpenAlex、Google Scholar（占位）、Web of Science</li>
+<li>输出含 <code>query</code>、<code>source</code>、<code>retrieved_at</code> 三列留痕信息的 CSV</li>
+<li>生成多源覆盖对比统计</li>
+</ul>
+<p>不要做：</p>
+<ul>
+<li>检索知网/CNKI</li>
+<li>导入或管理 Zotero 文献</li>
+<li>替用户决定纳入/排除标准：覆盖对比只报告事实，纳入排除由人决定</li>
+</ul>
+<h2 id="_2">快速开始</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 仅使用 WOS 源前需要设置密钥</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">WOS_API_KEY</span><span class="o">=</span>&lt;WOS密钥&gt;
+
+<span class="c1"># 多源检索，输出留痕 CSV</span>
+python<span class="w"> </span>scripts/search_all.py<span class="w"> </span>--query<span class="w"> </span><span class="s2">"large language model"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--sources<span class="w"> </span>arxiv,openalex,wos<span class="w"> </span>--from-year<span class="w"> </span><span class="m">2023</span><span class="w"> </span>--limit<span class="w"> </span><span class="m">25</span><span class="w"> </span>--out<span class="w"> </span>results.csv
+</code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>说明</th>
+<th>默认</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--query</code></td>
+<td>检索词（必填）</td>
+<td>无</td>
+</tr>
+<tr>
+<td><code>--sources</code></td>
+<td>逗号分隔：<code>arxiv,openalex,scholar,wos</code></td>
+<td><code>arxiv,openalex,scholar,wos</code></td>
+</tr>
+<tr>
+<td><code>--from-year</code></td>
+<td>起始年份；arXiv 客户端过滤，WOS 生成 <code>PY=起始年-当前年</code>，OpenAlex 生成 <code>from_publication_date</code></td>
+<td>不过滤</td>
+</tr>
+<tr>
+<td><code>--limit</code></td>
+<td>每个数据源最多取多少条</td>
+<td>25</td>
+</tr>
+<tr>
+<td><code>--out</code></td>
+<td>CSV 输出路径</td>
+<td><code>papers_&lt;时间戳&gt;.csv</code></td>
+</tr>
+</tbody>
+</table>
+<p>单独运行某个源：<code>python scripts/my_arxiv_search.py</code>、<code>python scripts/my_openalex_search.py</code>、<code>python scripts/my_wos_search.py</code>、<code>python scripts/my_scholar_search.py</code>（占位，参数同上）。</p>
+<h2 id="_3">输出与留痕</h2>
+<p>保证每行带 <code>query</code>、<code>source</code>、<code>retrieved_at</code>；结果列含 <code>title</code>、<code>year</code>、<code>venue</code>、<code>doi</code>、<code>arxiv_id</code>、<code>citations</code>。同一论文被多个源命中时保留多行，每源一行，不去重；新一轮检索写入新文件，不覆盖旧文件。</p>
+<p>修改 CSV 结构或解释覆盖结果前，先读 <code>references/output-schema.md</code>。</p>
+<h2 id="_4">多源覆盖对比</h2>
+<p>按 DOI（缺失时回退规范化标题）统计各源独有与重叠论文，只报告统计事实，不判断论文质量。匹配算法见 <code>references/output-schema.md</code>。</p>
+<h2 id="_5">工作流程</h2>
+<ol>
+<li>确认检索词、年份范围、数据源与每源条数，缺省时使用快速开始中的默认值</li>
+<li>选定输出文件名并运行 <code>scripts/search_all.py</code>，记录 CSV 路径</li>
+<li>校验 CSV：行数、三列留痕是否完整、DOI 是否小写</li>
+<li>汇报各源条数与覆盖对比结果，把纳入/排除决定留给用户</li>
+<li>需要扩大检索时调整检索词、年份或数据源重跑，新一轮写入新 CSV</li>
+</ol>
+<h2 id="_6">参考资料</h2>
+<ul>
+<li><code>references/source-parameters.md</code> — 各源端点、参数映射、限速与重试；调试请求参数时读</li>
+<li><code>references/output-schema.md</code> — CSV 字段规范与覆盖匹配算法；改输出或解释对比时读</li>
+<li><code>references/troubleshooting.md</code> — 429/401/DNS/SSL/占位源排障；遇到失败时读</li>
+<li><code>examples/sample-output.csv</code> — 留痕 CSV 样例</li>
+</ul>
+<h2 id="_7">依赖与环境</h2>
+<p>使用 Python 3.8+；arXiv、OpenAlex 与 WOS 部分仅用标准库。WOS 源要求环境变量 <code>WOS_API_KEY</code>；OpenAlex 无需密钥即可访问（可选 <code>OPENALEX_API_KEY</code> 获得独立每日额度）；scholar 源为占位，选中时打印提示并跳过，不影响其他源。各源细节见 <code>references/source-parameters.md</code>。</p>
+</div>
+</main>
+<footer class="site-footer"><div class="container">
+  <span>人工智能大模型应用（AI for Social Science） · 2026 秋季 · 更新于 2026-12-09</span>
+  <span>本站为课程作业展示 · <a href="https://haichaozheng.github.io/ai4s-showcase/intro.html" target="_blank" rel="noopener">课程官方主页 &#8599;</a></span>
+</div></footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

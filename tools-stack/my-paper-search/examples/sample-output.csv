@@ -1,0 +1,5 @@
+query,source,retrieved_at,title,year,venue,doi,arxiv_id,citations
+large language model,arxiv,2026-11-18T14:20:00+08:00,Learning From Failure: Integrating Negative Examples when Fine-tuning Large Language Models as Agents,2024,arXiv,10.48550/arxiv.2402.11651,2402.11651v2,
+large language model,wos,2026-11-18T14:38:04+08:00,Uncover This Tech Term: Large Vision-Language Models in Radiology,2026,KOREAN JOURNAL OF RADIOLOGY,10.3348/kjr.2025.1813,,1
+large language model,wos,2026-11-18T14:38:04+08:00,CMLLM: A novel cross-modal large language model for wind power forecasting,2025,ENERGY CONVERSION AND MANAGEMENT,10.1016/j.enconman.2025.119673,,49
+large language model,openalex,2026-11-18T15:02:00+08:00,A Survey of Large Language Models,2026,Frontiers of Computer Science,10.1007/s11704-026-60308-3,,8718

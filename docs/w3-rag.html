@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="人工智能大模型应用 · AI for Social Science · 课程作业展示">
+<title>W3 · RAG 知识库说明 · AI4S 个人工具栈与科研产出</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+  <a class="brand" href="../index.html">AI4S Portfolio<small>AI FOR SOCIAL SCIENCE · 2026 FALL</small></a>
+  <nav class="nav" id="site-nav"><a href="../index.html#overview">研究概览</a><a href="../index.html#timeline">项目之旅</a><a href="../index.html#milestone-1">阶段成果一</a><a href="../index.html#milestone-2">阶段成果二</a><a href="../index.html#milestone-final">期末报告</a><a href="../index.html#tools">工具栈</a></nav>
+  <button class="menu-toggle theme-toggle" aria-label="展开导航" title="导航">&#9776;</button>
+  <button class="theme-toggle" aria-label="切换主题" title="切换深浅色">&#9790;</button>
+</div></header>
+<main class="doc" class="doc-shell">
+<div class="container">
+  <a class="back-link" href="../index.html">&#8592; 返回首页</a>
+  <div class="doc-crumb"><a href="../index.html">首页</a> / 阶段成果一 / RAG</div>
+  <h1 id="w3-rag">W3 交付 · RAG 知识库说明</h1>
+<blockquote>
+<p>依据官网 W3 交付要求（RAG 知识库）；素材来源：<code>RAG-lab.md</code>（课程讲义，本目录）、<code>rag_demo.py</code>、<code>week3作业综述/05-环境配置/</code>、<code>decisions.md</code>。</p>
+</blockquote>
+<h2 id="_1">一、知识库组成</h2>
+<table>
+<thead>
+<tr>
+<th>层级</th>
+<th>内容</th>
+<th>位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文献底座</td>
+<td>Zotero 文献库（55 篇全文，含最终 28 篇纳入）</td>
+<td><code>~/Zotero/</code>（个人资料库，不入站）</td>
+</tr>
+<tr>
+<td>向量索引</td>
+<td><code>BAAI/bge-small-zh-v1.5</code> 中文嵌入，<code>update-db --fulltext --force-rebuild</code> 建立</td>
+<td>Zotero MCP 本地索引</td>
+</tr>
+<tr>
+<td>语义检索</td>
+<td><code>zotero_semantic_search</code>，自然语言查询返回相关段落 + Matched Passage</td>
+<td>Zotero MCP</td>
+</tr>
+<tr>
+<td>最小 RAG</td>
+<td>教学演示：<code>rag_demo.py</code> + Chroma 本地库，5 篇示例文档 → 相似度 Top-3</td>
+<td><code>portfolio/week-01/rag_demo.py</code></td>
+</tr>
+<tr>
+<td>工具脚本</td>
+<td>关键词检索、语义检索、全文提取、引用编号转换</td>
+<td><code>week3作业综述/04-工具脚本/</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="_2">二、配置要点</h2>
+<p><code>week3作业综述/05-环境配置/opencode.jsonc-当前（中文模型）</code> 关键项：</p>
+<div class="codehilite"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"mcp"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"zotero"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"local"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"&lt;venv&gt;/bin/zotero-mcp"</span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"environment"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"ZOTERO_LOCAL"</span><span class="p">:</span><span class="w"> </span><span class="s2">"true"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"ZOTERO_EMBEDDING_MODEL"</span><span class="p">:</span><span class="w"> </span><span class="s2">"BAAI/bge-small-zh-v1.5"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"HF_HUB_OFFLINE"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<blockquote>
+<p>注：展示站公开版本隐去本地绝对路径；原配置保留在 <code>week3作业综述/05-环境配置/</code> 且已被 <code>.gitignore</code> 排除。</p>
+</blockquote>
+<h2 id="_3">三、检索方式对照</h2>
+<table>
+<thead>
+<tr>
+<th>方式</th>
+<th>命中</th>
+<th>质量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zotero 关键词检索</td>
+<td>字面匹配，8 词去重得 21 篇</td>
+<td>漏掉用词不同的相关文献</td>
+</tr>
+<tr>
+<td>英文模型语义检索</td>
+<td>补充 10 篇，7 相关 / 3 跑题</td>
+<td>中文全文 <code>[UNK]</code> 失真</td>
+</tr>
+<tr>
+<td>中文模型语义检索</td>
+<td>前 7 条全对题，相关度 0.78–0.84</td>
+<td>完整可读中文段落</td>
+</tr>
+</tbody>
+</table>
+<h2 id="rag">四、RAG 在综述中的作用</h2>
+<ol>
+<li><strong>检索即用</strong>：不再依赖「读完记住」，而是从文献库按需检索相关段落。</li>
+<li><strong>证据锚定</strong>：每个判断可回溯到具体文献与段落（L 编号锚点）。</li>
+<li><strong>人工闸口</strong>：检索结果经 G-纳入 裁决后才进入文献池；语义检索结果不自动纳入。</li>
+</ol>
+<h2 id="_4">五、复现步骤</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 1. 建依赖（项目根 .venv）</span>
+.venv/bin/pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>portfolio/week-01/requirements.txt
+
+<span class="c1"># 2. 配置 Zotero MCP（见上，模型用 bge-small-zh-v1.5）</span>
+
+<span class="c1"># 3. 建索引</span>
+.venv/bin/zotero-mcp<span class="w"> </span>update-db<span class="w"> </span>--fulltext<span class="w"> </span>--force-rebuild
+
+<span class="c1"># 4. 跑最小 RAG 演示</span>
+.venv/bin/python<span class="w"> </span>rag_demo.py
+</code></pre></div>
+
+<h2 id="_5">六、未纳入内容</h2>
+<ul>
+<li>模型权重包 <code>models--sentence-transformers--all-MiniLM-L6-v2.zip</code>（80MB，环境依赖，已 gitignore）。</li>
+<li>Zotero 文献库本体与全文缓存（个人资料库，不公开）。</li>
+</ul>
+<hr />
+<p><em>整理时间：2026-12-09。</em></p>
+</div>
+</main>
+<footer class="site-footer"><div class="container">
+  <span>人工智能大模型应用（AI for Social Science） · 2026 秋季 · 更新于 2026-12-09</span>
+  <span>本站为课程作业展示 · <a href="https://haichaozheng.github.io/ai4s-showcase/intro.html" target="_blank" rel="noopener">课程官方主页 &#8599;</a></span>
+</div></footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

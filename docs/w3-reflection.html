@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="人工智能大模型应用 · AI for Social Science · 课程作业展示">
+<title>W3 · 阶段反思日志 · AI4S 个人工具栈与科研产出</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+  <a class="brand" href="../index.html">AI4S Portfolio<small>AI FOR SOCIAL SCIENCE · 2026 FALL</small></a>
+  <nav class="nav" id="site-nav"><a href="../index.html#overview">研究概览</a><a href="../index.html#timeline">项目之旅</a><a href="../index.html#milestone-1">阶段成果一</a><a href="../index.html#milestone-2">阶段成果二</a><a href="../index.html#milestone-final">期末报告</a><a href="../index.html#tools">工具栈</a></nav>
+  <button class="menu-toggle theme-toggle" aria-label="展开导航" title="导航">&#9776;</button>
+  <button class="theme-toggle" aria-label="切换主题" title="切换深浅色">&#9790;</button>
+</div></header>
+<main class="doc" class="doc-shell">
+<div class="container">
+  <a class="back-link" href="../index.html">&#8592; 返回首页</a>
+  <div class="doc-crumb"><a href="../index.html">首页</a> / 阶段成果一 / 反思</div>
+  <h1 id="w3">W3 阶段反思日志 · 人在环路的综述生成</h1>
+<blockquote>
+<p>依据官网 W3 交付要求（文献综述 = RAG 知识库 + 综述文稿 + 阶段反思日志）。
+素材来源：<code>week3作业综述/03-综述产出/memory/decisions.md</code>（四个闸口的真实裁决留痕）、<code>PROGRESS.md</code>。
+反思围绕两个主题：<strong>AI 辅助综述流程中的人工判断点</strong> / <strong>闸口设计取舍（对照 LiRA 的偏离度）</strong>。</p>
+</blockquote>
+<h2 id="_1">一、人工判断点：哪些环节必须人做</h2>
+<p>按 <code>decisions.md</code> 的实际执行，六阶段中被明确划为「人判断」的有四处：</p>
+<ol>
+<li><strong>G-纳入</strong>：检索词是否有效、背景文献去留、语义新增文献是否纳入。</li>
+<li>实录：用户裁决保留 L06 / L17 / L21 三篇偏背景文献，纳入语义新增 7 篇、剔除 3 篇跑题文献，最终 28 纳入 / 3 剔除。</li>
+<li>
+<p>判断要点：LiRA 全自动路线会按相关度阈值自动砍掉背景文献，导致综述只剩高频观点、丢失论点对立。保留 L17（否定期限利益）这样的对立观点，才能在「制度正当性」一节写出真正的学术争论。</p>
+</li>
+<li>
+<p><strong>G-大纲</strong>：按争议还是按文献排队组织。</p>
+</li>
+<li>实录：用户裁决「按争议分」，四节主线 A→B→C→D（该不该加速 → 什么条件才够 → 钱给谁 → 怎么实现），每节保留正反方。</li>
+<li>
+<p>判断要点：文献排队式组织会让综述变成流水账；按争议组织才能呈现学术对话结构。这是研究判断，不能交给 AI。</p>
+</li>
+<li>
+<p><strong>G-引用</strong>：引用是否真正支持结论。</p>
+</li>
+<li>实录：T1 / T2 / T3 各抽查 3 条调原文核对通过；T4 经用户授权放行。</li>
+<li>
+<p>判断要点：AI 生成的引用可能「看似相关、实则错位」，必须抽查原文。</p>
+</li>
+<li>
+<p><strong>G-终审</strong>：终稿是否合格。</p>
+</li>
+<li>实录：Reviewer 按 Snyder 四准则打分 17/20，用户接受并附条件「先转编号 + 全篇引用核对」。</li>
+<li>判断要点：分数是 AI 的判断，是否接受是人的判断。</li>
+</ol>
+<p><strong>结论</strong>：机械转换（格式化、润色、按模板提取）可自动；涉及研究判断（信什么、怎么组织、引用是否成立、终稿是否合格）必须人做。这一纪律在本周得到验证。</p>
+<h2 id="lira">二、闸口设计取舍：对照 LiRA 的偏离度</h2>
+<table>
+<thead>
+<tr>
+<th>LiRA 原设计</th>
+<th>本工具栈设计</th>
+<th>偏离性质</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>相关度阈值自动剔除</td>
+<td>G-纳入 人裁决去留</td>
+<td><strong>特性</strong>：保留论点对立与制度语境</td>
+</tr>
+<tr>
+<td>自动生成大纲</td>
+<td>G-大纲 人裁决组织逻辑</td>
+<td><strong>特性</strong>：按争议组织而非文献排队</td>
+</tr>
+<tr>
+<td>自动核验引用</td>
+<td>G-引用 人抽查原文</td>
+<td><strong>特性</strong>：防止引用错位</td>
+</tr>
+<tr>
+<td>自动判定终稿</td>
+<td>G-终审 人裁决接受</td>
+<td><strong>特性</strong>：研究质量由人负责</td>
+</tr>
+</tbody>
+</table>
+<p>偏离 LiRA 的四处，均是把研究判断从 AI 手中收回交还给人——这是本工具栈相对全自动路线的<strong>核心方法论立场</strong>，不是缺陷。</p>
+<h2 id="_2">三、工具链排障的教训</h2>
+<p><code>decisions.md</code> 记录了语义索引失败与修复：
+- 症状：<code>update-db</code> 后 <code>db-status</code> 显示 Document count: 0。
+- 根因：① 配置用英文模型 <code>default</code>，走海外 CDN 下载 ONNX 卡住；② venv 未装 <code>sentence-transformers</code>。
+- 修复：换 <code>all-MiniLM-L6-v2</code> + 清华镜像装包 + 复用本地 90MB 权重 → 离线加载成功；后因中文 <code>[UNK]</code> 失真，经 G-纳入 裁决换 <code>BAAI/bge-small-zh-v1.5</code> 重建索引（55 篇，0 错误）。
+- 质量对照：英文模型 3/10 跑题、中文乱码；中文模型前 7 条全对题。</p>
+<p><strong>反思</strong>：这一步是「工具链排障」不是研究判断，AI 直接执行、无需闸口——正好印证「机械转换可自动」的边界划分。</p>
+<h2 id="_3">四、可迁移的方法论要点</h2>
+<ol>
+<li>闸口不在多，在<strong>卡在真正的判断点</strong>上。</li>
+<li>每次裁决留痕（呈现 / 决策 / 理由 / 下一步），既是可审计证据，也是反思日志素材。</li>
+<li>工具选型（如嵌入模型）看似技术，实则影响研究质量——需纳入闸口或至少留下裁决记录。</li>
+<li>人在环路不是「人做所有事」，而是「人在关键处做判断、AI 在其余处做执行」。</li>
+</ol>
+<hr />
+<p><em>整理时间：2026-12-09；依据真实留痕整理，未补写未发生的裁决。</em></p>
+</div>
+</main>
+<footer class="site-footer"><div class="container">
+  <span>人工智能大模型应用（AI for Social Science） · 2026 秋季 · 更新于 2026-12-09</span>
+  <span>本站为课程作业展示 · <a href="https://haichaozheng.github.io/ai4s-showcase/intro.html" target="_blank" rel="noopener">课程官方主页 &#8599;</a></span>
+</div></footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>
