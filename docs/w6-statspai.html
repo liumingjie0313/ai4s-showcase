@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="人工智能大模型应用 · AI for Social Science · 课程作业展示 · 刘明杰（学号 226030105008）">
+<meta name="author" content="刘明杰">
+<title>W6 · StatsPAI 接入 opencode 实证 · 刘明杰 · AI4S 个人工具栈与科研产出</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+  <a class="brand" href="../index.html">刘明杰 · AI4S Portfolio<small>226030105008 · AI FOR SOCIAL SCIENCE · 2026 FALL</small></a>
+  <nav class="nav" id="site-nav"><a href="../index.html#overview">研究概览</a><a href="../index.html#timeline">项目之旅</a><a href="../index.html#milestone-1">阶段成果一</a><a href="../index.html#milestone-2">阶段成果二</a><a href="../index.html#milestone-final">期末报告</a><a href="../index.html#tools">工具栈</a></nav>
+  <button class="menu-toggle theme-toggle" aria-label="展开导航" title="导航">&#9776;</button>
+  <button class="theme-toggle" aria-label="切换主题" title="切换深浅色">&#9790;</button>
+</div></header>
+<main class="doc" class="doc-shell">
+<div class="container">
+<a class="back-link" href="../index.html">&#8592; 返回首页</a>
+<div class="doc-crumb"><a href="../index.html">首页</a> / 项目之旅 / W6 实证</div>
+<h1>W6 · 把 StatsPAI 接入 opencode：安装、MCP 注册、agent 实证分析</h1>
+<blockquote>
+<p>完成时间：2026-12-16｜环境：macOS · Python 3.13.12 · statspai 1.53.0 · opencode 1.19.5
+本实验是"AI agent 获得真实工具能力"的完整闭环：安装计量库 → 注册 MCP 让 agent 直接调用估计器 → 经典数据锚定验证 → 审计链路 → 出版级表格导出。全部交付物见 <a href="https://github.com/liumingjie0313/ai4s-showcase/tree/main/week6" target="_blank" rel="noopener">仓库 week6/ 目录 &#8599;</a>。</p>
+</blockquote>
+<hr />
+
+<h2 id="1">1 · 环境适配与安装</h2>
+<p>实验讲义原文基于 Windows，本机为 macOS，逐项适配：虚拟环境沿用项目 <code>.venv</code>（Python 3.13.12，符合要求），安装 <code>statspai 1.53.0</code>（讲义基准实测于 1.48.0）；MCP 配置写入 <code>week6/opencode.jsonc</code>，命令用解释器绝对路径，Windows 路径转义的坑在 macOS 不存在。</p>
+<table>
+<thead><tr><th>讲义 / MCP 工具名（1.48）</th><th>本机 Python 路径 A（1.53）</th></tr></thead>
+<tbody>
+<tr><td><code>load_data</code></td><td><code>sp.load_dataset</code></td></tr>
+<tr><td><code>describe_data</code></td><td><code>sp.describe</code> / <code>sp.sumstats</code></td></tr>
+<tr><td><code>tools.statspai.ivreg</code></td><td><code>sp.ivreg</code></td></tr>
+<tr><td><code>tools.statspai.audit_result</code></td><td><code>sp.audit(result=...)</code></td></tr>
+<tr><td><code>regtable</code> 导出</td><td><code>sp.regtable(..., output="word")</code></td></tr>
+</tbody>
+</table>
+<p><strong>为什么注册 MCP 要用解释器绝对路径</strong>：客户端若用裸命令会沿 <code>PATH</code> 找到任意环境的 StatsPAI（可能是别的项目旧版）；绝对路径钉死"运行的就是刚装的这个"。</p>
+
+<h2 id="2">2 · MCP 注册验证</h2>
+<p>在 <code>week6/</code> 目录执行 <code>opencode mcp list</code>，得到 <code>&#10003; statspai connected</code>（见 <a href="https://github.com/liumingjie0313/ai4s-showcase/blob/main/week6/output/opencode-mcp-list.txt" target="_blank" rel="noopener">验证输出 &#8599;</a>）。</p>
+<p>两条等价路径：<strong>路径 A</strong> agent 写 <code>sp.ivreg(...)</code> 代码并执行，适合复杂自定义；<strong>路径 B</strong> MCP 工具调用 <code>tools.statspai.ivreg</code>，输出结构化、带 provenance 与审计链路。本实验用路径 A 产出数值，同时把路径 B 的 MCP 配置就绪。</p>
+
+<h2 id="3">3 · 数据画像（先描述、再估计）</h2>
+<p>建模前先 <code>load_dataset("card_1995")</code> + <code>describe</code>，不让 agent 直接上估计器。数据画像：3,010 行 × 9 列、<code>simulated=False</code>（真实 Card 1995 NLSYM 抽取）、9 列缺失全为 0；lwage 均值 6.26（还原约 $5.24/小时，1976 年价），educ 均值 13.3 年，exper 均值 8.86 年。</p>
+<h3>nearc4 分组对比（IV 相关性直觉）</h3>
+<table>
+<thead><tr><th>组</th><th style="text-align:right;">n</th><th style="text-align:right;">educ 均值</th><th style="text-align:right;">lwage 均值</th><th style="text-align:right;">exper 均值</th><th style="text-align:right;">black 占比</th></tr></thead>
+<tbody>
+<tr><td>nearc4=1（家住 4 年制大学附近）</td><td style="text-align:right;">2053</td><td style="text-align:right;">13.53</td><td style="text-align:right;">6.31</td><td style="text-align:right;">8.68</td><td style="text-align:right;">21.2%</td></tr>
+<tr><td>nearc4=0</td><td style="text-align:right;">957</td><td style="text-align:right;">12.70</td><td style="text-align:right;">6.16</td><td style="text-align:right;">9.23</td><td style="text-align:right;">28.0%</td></tr>
+<tr><td><strong>差</strong></td><td style="text-align:right;">—</td><td style="text-align:right;"><strong>+0.83 年</strong></td><td style="text-align:right;">+0.16</td><td style="text-align:right;">−0.55</td><td style="text-align:right;">−6.8pp</td></tr>
+</tbody>
+</table>
+<p><strong>三个会影响建模的发现</strong>：① 相关性成立（educ 差 +0.83 年，呼应第一阶段 F=16.7）；② 两组在 black/exper 上也不平衡 → 工具变量可能非"随机分配"，是排除性约束的核心威胁；③ lwage 取对数、显式控制 expersq（经验回报非线性）。</p>
+
+<h2 id="4">4 · 2SLS 锚定验证与基准核实</h2>
+<p>模型：<code>lwage ~ (educ ~ nearc4) + exper + expersq + black + south + smsa</code>。以 nearc4 为 educ 的工具变量。实测与讲义基准逐位吻合：</p>
+<table>
+<thead><tr><th>指标</th><th style="text-align:right;">本机实测（1.53.0）</th><th style="text-align:right;">讲义基准（1.48.0）</th><th style="text-align:right;">核实</th></tr></thead>
+<tbody>
+<tr><td>educ 系数</td><td style="text-align:right;">0.132289</td><td style="text-align:right;">0.1323</td><td style="text-align:right;">&#10003;</td></tr>
+<tr><td>SE</td><td style="text-align:right;">0.049233</td><td style="text-align:right;">0.0492</td><td style="text-align:right;">&#10003;</td></tr>
+<tr><td>95% CI</td><td style="text-align:right;">[0.0358, 0.2288]</td><td style="text-align:right;">[0.0358, 0.228]</td><td style="text-align:right;">&#10003;</td></tr>
+<tr><td>第一阶段 F (nearc4)</td><td style="text-align:right;">16.7176</td><td style="text-align:right;">16.72</td><td style="text-align:right;">&#10003;</td></tr>
+<tr><td>N</td><td style="text-align:right;">3,010</td><td style="text-align:right;">3,010</td><td style="text-align:right;">&#10003;</td></tr>
+</tbody>
+</table>
+<p><strong>agent 报出 0.1323 后的两种独立核实手段</strong>：① 换估计器交叉验证 —— <code>sp.iv(..., method='2sls')</code> 与 <code>sp.ivreg(...)</code> 对同一公式应给出同一系数；② 复现 + 手算第一阶段 —— 查 <code>diagnostics['First-stage F']</code> 并用分组均值差（+0.83 年）与 F 方向核对，配合 provenance/replay 重跑全流程。</p>
+<p>方法要点：<strong>内生性</strong>指解释变量与误差项相关（educ 的取值由能力、家境等模型外力量决定，这些力量同时决定工资，OLS 因而有偏）；2SLS 用只通过 educ 影响工资的外生变量 z（nearc4）重造干净的 <code>educ&#770;</code> 再回归。IV 两条件：<strong>相关性</strong>（可检验，F=16.7 &gt; 10）与<strong>排除性</strong>（不可统计检验，只能靠 Card 的设计论证）。识别的是 LATE（对"住得近才多读书"的 compliers），且强相关与排除性常常此消彼长。</p>
+
+<h2 id="5">5 · 审计链路：从"跑出数"到"审稿人姿态"</h2>
+<p>IV 拟合后不是终点，而是链式审计的起点。第一次 <code>sp.audit(m)</code>：</p>
+<div class="codehilite"><pre><span></span><code>Reviewer audit: IV-2SLS [iv]
+1 of 2 applicable checks satisfied (passed 1, failed 0, missing 1; 1 n/a)
+
+  passed  weak_instrument     value 16.72 vs threshold 10
+  n/a     overid_test         just-identified; no restriction to test
+  missing anderson_rubin_ci   run sp.anderson_rubin_ci
+</code></pre></div>
+<p>结构化 summary：<code>passed=1, missing=1, not_applicable=1, n_total=2</code>。<strong>not_applicable</strong>（overid，恰好识别，带 reason）不计入分母；<strong>missing/not_run</strong>（AR，该跑还没跑）是审稿人会期待的证据。补跑 Anderson-Rubin 弱工具稳健推断得 95% CI <strong>[0.0384, 0.2612]</strong>（与常规 CI 同号且不含 0），再以 <code>evidence={"anderson_rubin":...}</code> 复审，2/2 适用检查全部通过。</p>
+<p>诚实解读：weak_instrument <em>passed</em> 是"未能拒绝原假设"，不是"工具一定强"；恰好识别时排除性完全无法统计检验，可信度全押在论证上——这部分不可委托给 AI。</p>
+
+<h2 id="6">6 · 出版级表格导出</h2>
+<p>同一脚本内 fit 后立即 <code>sp.regtable(m, output='word')</code> 导出 Word，并先输出 Markdown 预览确认。系数表（节选）：educ 0.132***、exper 0.107***、expersq −0.00228***、black −0.131**、south −0.105***、smsa 0.131***；First-stage F 16.72，N 3,010，R² 0.225。见 <a href="https://github.com/liumingjie0313/ai4s-showcase/blob/main/week6/output/card1995-regtable.md" target="_blank" rel="noopener">完整表格 &#8599;</a>。</p>
+
+<h2 id="7">7 · 交付物</h2>
+<ul>
+<li>安装版本与 MCP 注册：<code>week6/opencode.jsonc</code> + <code>output/opencode-mcp-list.txt</code></li>
+<li>全流程脚本：<code>week6/scripts/card1995-analysis.py</code>（画像/2SLS/审计/AR/导出，可复现）</li>
+<li>数据画像与审计记录：<code>week6/notes/data-profile.md</code>、<code>week6/notes/audit-notes.md</code></li>
+<li>结构化结果与出版级表格：<code>output/card1995-results.json</code>、<code>card1995-regtable.md</code>、<code>card1995-regtable.docx</code></li>
+</ul>
+<p>软件引用：Wang, B. &amp; Rozelle, S. (2026). <em>StatsPAI: A Unified, Agent-Native Python Toolkit for Causal Inference and Applied Econometrics.</em> JOSS, 11(125), 10604. <a href="https://doi.org/10.21105/joss.10604" target="_blank" rel="noopener">DOI &#8599;</a>（本次使用版本 1.53.0）。</p>
+</div>
+</main>
+<footer class="site-footer"><div class="container">
+  <span><strong>刘明杰</strong> · 学号 226030105008 · 人工智能大模型应用（AI for Social Science） · 2026 秋季 · 更新于 2026-12-16</span>
+  <span>本站为课程作业展示 · <a href="https://haichaozheng.github.io/ai4s-showcase/intro.html" target="_blank" rel="noopener">课程官方主页 &#8599;</a></span>
+</div></footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>
