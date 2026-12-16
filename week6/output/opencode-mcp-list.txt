@@ -1,0 +1,16 @@
+[0m
+┌  MCP Servers
+│
+●  ✗ zotero [90mfailed
+│      ENOENT: no such file or directory, posix_spawn '/Users/liumingjie/.venv/bin/zotero-mcp'
+│      [90m/Users/liumingjie/.venv/bin/zotero-mcp
+│
+●  ✓ statspai [90mconnected
+│      [90m/Users/liumingjie/Desktop/研究生/大模型应用/.venv/bin/python -m statspai.agent.mcp_server
+│
+└  2 server(s)
+
+
+[验证说明] 2026-12-16 在 week6 目录执行 `opencode mcp list`。
+statspai 状态: connected ✓ （command 指向本实验 .venv 的 python，-m statspai.agent.mcp_server）。
+zotero 为全局既有服务器，因路径不存在而 failed，与本实验无关，未作改动。

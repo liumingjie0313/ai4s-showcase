@@ -1,0 +1,435 @@
+{
+  "meta": {
+    "statspai_version": "1.53.0",
+    "python": "3.13.12",
+    "formula": "lwage ~ (educ ~ nearc4) + exper + expersq + black + south + smsa",
+    "instrument": "nearc4",
+    "controls": [
+      "exper",
+      "expersq",
+      "black",
+      "south",
+      "smsa"
+    ]
+  },
+  "data_profile": {
+    "n_rows": 3010,
+    "n_cols": 9,
+    "simulated": false,
+    "paper": "Card, D. (1995). Using Geographic Variation in College Proximity to Estimate the Return to Schooling.",
+    "sha256": "",
+    "total_missing": 0,
+    "columns": [
+      "lwage",
+      "educ",
+      "exper",
+      "expersq",
+      "black",
+      "south",
+      "smsa",
+      "nearc4",
+      "nearc2"
+    ],
+    "describe": [
+      {
+        "variable": "lwage",
+        "type": "float64",
+        "n": 3010,
+        "n_missing": 0,
+        "label": "",
+        "value_labels": ""
+      },
+      {
+        "variable": "educ",
+        "type": "int64",
+        "n": 3010,
+        "n_missing": 0,
+        "label": "",
+        "value_labels": ""
+      },
+      {
+        "variable": "exper",
+        "type": "int64",
+        "n": 3010,
+        "n_missing": 0,
+        "label": "",
+        "value_labels": ""
+      },
+      {
+        "variable": "expersq",
+        "type": "int64",
+        "n": 3010,
+        "n_missing": 0,
+        "label": "",
+        "value_labels": ""
+      },
+      {
+        "variable": "black",
+        "type": "int64",
+        "n": 3010,
+        "n_missing": 0,
+        "label": "",
+        "value_labels": ""
+      },
+      {
+        "variable": "south",
+        "type": "int64",
+        "n": 3010,
+        "n_missing": 0,
+        "label": "",
+        "value_labels": ""
+      },
+      {
+        "variable": "smsa",
+        "type": "int64",
+        "n": 3010,
+        "n_missing": 0,
+        "label": "",
+        "value_labels": ""
+      },
+      {
+        "variable": "nearc4",
+        "type": "int64",
+        "n": 3010,
+        "n_missing": 0,
+        "label": "",
+        "value_labels": ""
+      },
+      {
+        "variable": "nearc2",
+        "type": "int64",
+        "n": 3010,
+        "n_missing": 0,
+        "label": "",
+        "value_labels": ""
+      }
+    ],
+    "sumstats": {
+      "lwage": {
+        "N": "3010",
+        "Mean": "6.26",
+        "Std. Dev.": "0.444",
+        "Min": "4.61",
+        "P25": "5.98",
+        "Median": "6.29",
+        "P75": "6.56",
+        "Max": "7.78"
+      },
+      "educ": {
+        "N": "3010",
+        "Mean": "13.3",
+        "Std. Dev.": "2.68",
+        "Min": "1.00",
+        "P25": "12.0",
+        "Median": "13.0",
+        "P75": "16.0",
+        "Max": "18.0"
+      },
+      "exper": {
+        "N": "3010",
+        "Mean": "8.86",
+        "Std. Dev.": "4.14",
+        "Min": "0.000",
+        "P25": "6.00",
+        "Median": "8.00",
+        "P75": "11.0",
+        "Max": "23.0"
+      },
+      "expersq": {
+        "N": "3010",
+        "Mean": "95.6",
+        "Std. Dev.": "84.6",
+        "Min": "0.000",
+        "P25": "36.0",
+        "Median": "64.0",
+        "P75": "121",
+        "Max": "529"
+      },
+      "black": {
+        "N": "3010",
+        "Mean": "0.234",
+        "Std. Dev.": "0.423",
+        "Min": "0.000",
+        "P25": "0.000",
+        "Median": "0.000",
+        "P75": "0.000",
+        "Max": "1.00"
+      },
+      "south": {
+        "N": "3010",
+        "Mean": "0.404",
+        "Std. Dev.": "0.491",
+        "Min": "0.000",
+        "P25": "0.000",
+        "Median": "0.000",
+        "P75": "1.00",
+        "Max": "1.00"
+      },
+      "smsa": {
+        "N": "3010",
+        "Mean": "0.713",
+        "Std. Dev.": "0.452",
+        "Min": "0.000",
+        "P25": "0.000",
+        "Median": "1.00",
+        "P75": "1.00",
+        "Max": "1.00"
+      },
+      "nearc4": {
+        "N": "3010",
+        "Mean": "0.682",
+        "Std. Dev.": "0.466",
+        "Min": "0.000",
+        "P25": "0.000",
+        "Median": "1.00",
+        "P75": "1.00",
+        "Max": "1.00"
+      },
+      "nearc2": {
+        "N": "3010",
+        "Mean": "0.441",
+        "Std. Dev.": "0.497",
+        "Min": "0.000",
+        "P25": "0.000",
+        "Median": "0.000",
+        "P75": "1.00",
+        "Max": "1.00"
+      }
+    }
+  },
+  "group_contrast": {
+    "nearc4_1": {
+      "n": 2053.0,
+      "educ_mean": 13.527,
+      "lwage_mean": 6.3114,
+      "exper_mean": 8.6819,
+      "black_share": 0.2119
+    },
+    "nearc4_0": {
+      "n": 957.0,
+      "educ_mean": 12.698,
+      "lwage_mean": 6.1555,
+      "exper_mean": 9.2299,
+      "black_share": 0.28
+    },
+    "diff": {
+      "n": 1096,
+      "educ_mean": 0.829,
+      "lwage_mean": 0.1559,
+      "exper_mean": -0.548,
+      "black_share": -0.0681
+    }
+  },
+  "estimate": {
+    "educ_coef": 0.132289,
+    "educ_se": 0.049233,
+    "ci_low": 0.035755,
+    "ci_high": 0.228823,
+    "t_stat": 2.687,
+    "first_stage_f": 16.7176,
+    "N": 3010
+  },
+  "benchmark_check": {
+    "baseline": {
+      "educ_coef": 0.1323,
+      "educ_se": 0.0492,
+      "ci_low": 0.0358,
+      "ci_high": 0.228,
+      "first_stage_f": 16.72,
+      "N": 3010
+    },
+    "checks": {
+      "educ_coef": true,
+      "educ_se": true,
+      "ci_low": true,
+      "ci_high": true,
+      "first_stage_f": true,
+      "N": true
+    },
+    "all_pass": true
+  },
+  "coef_table": [
+    {
+      "term": "Intercept",
+      "estimate": 3.7527813414,
+      "std_error": 0.8293408779,
+      "statistic": 4.5250167227,
+      "p_value": 6.2735e-06,
+      "conf_low": 2.1266476781,
+      "conf_high": 5.3789150047
+    },
+    {
+      "term": "educ",
+      "estimate": 0.13228884,
+      "std_error": 0.0492332361,
+      "statistic": 2.6869824213,
+      "p_value": 0.0072498131,
+      "conf_low": 0.0357545623,
+      "conf_high": 0.2288231177
+    },
+    {
+      "term": "exper",
+      "estimate": 0.1074979857,
+      "std_error": 0.021300608,
+      "statistic": 5.0467097432,
+      "p_value": 4.763e-07,
+      "conf_low": 0.0657327278,
+      "conf_high": 0.1492632436
+    },
+    {
+      "term": "expersq",
+      "estimate": -0.002284072,
+      "std_error": 0.0003341328,
+      "statistic": -6.8358212688,
+      "p_value": 0.0,
+      "conf_low": -0.0029392242,
+      "conf_high": -0.0016289197
+    },
+    {
+      "term": "black",
+      "estimate": -0.1308018942,
+      "std_error": 0.0528723053,
+      "statistic": -2.4739207669,
+      "p_value": 0.0134188286,
+      "conf_low": -0.2344714923,
+      "conf_high": -0.027132296
+    },
+    {
+      "term": "south",
+      "estimate": -0.1049005336,
+      "std_error": 0.0230731036,
+      "statistic": -4.5464422703,
+      "p_value": 5.6718e-06,
+      "conf_low": -0.1501412199,
+      "conf_high": -0.0596598473
+    },
+    {
+      "term": "smsa",
+      "estimate": 0.1313236629,
+      "std_error": 0.0301298351,
+      "statistic": 4.3585921495,
+      "p_value": 1.35295e-05,
+      "conf_low": 0.0722464601,
+      "conf_high": 0.1904008656
+    }
+  ],
+  "audit": {
+    "method": "IV-2SLS",
+    "method_family": "iv",
+    "verdict": {
+      "action": "report_adjusted",
+      "estimate": 0.13228884000029517,
+      "ci": [
+        0.03839860076676398,
+        0.2611836536338573
+      ],
+      "ci_method": "anderson_rubin",
+      "reason": "first-stage F = 16.7 is below 104.7: the Wald interval with the 1.96 critical value under-covers (Lee, McCrary, Moreira and Porter 2022)."
+    },
+    "checks": [
+      {
+        "name": "weak_instrument",
+        "question": "Does the first-stage F clear the F > 10 rule-of-thumb screen for weak instruments?",
+        "status": "passed",
+        "severity": "info",
+        "importance": "high",
+        "value": 16.71759143645195,
+        "threshold": 10.0,
+        "suggest_function": null,
+        "rationale": "Staiger-Stock (1997) / Stock-Yogo (2005): below F≈10 the 2SLS sampling distribution is far from normal. F > 10 is an empirical screen, not a test of instrument validity (exclusion cannot be tested in a just-identified model) and not a guarantee against weak-IV distortion; pair it with weak-IV-robust inference."
+      },
+      {
+        "name": "overid_test",
+        "question": "Is the over-identification (Hansen J / Sargan) test passed?",
+        "status": "not_applicable",
+        "severity": "info",
+        "importance": "medium",
+        "value": null,
+        "threshold": 0.05,
+        "suggest_function": null,
+        "rationale": "With more excluded instruments than endogenous regressors, a J test rejection is evidence that at least one instrument is invalid. A just-identified model has no over-identifying restriction, so the test does not exist there.",
+        "reason": "just-identified; no restriction to test"
+      },
+      {
+        "name": "anderson_rubin_ci",
+        "question": "Has weak-IV-robust inference been computed?",
+        "status": "missing",
+        "severity": "info",
+        "importance": "medium",
+        "value": null,
+        "threshold": null,
+        "suggest_function": "sp.anderson_rubin_ci",
+        "rationale": "Anderson-Rubin CIs are valid even under weak instruments — the safe inference to pair with 2SLS."
+      }
+    ],
+    "summary": {
+      "passed": 1,
+      "failed": 0,
+      "missing": 1,
+      "not_applicable": 1,
+      "n_total": 2
+    },
+    "coverage": 0.5
+  },
+  "audit_details": {
+    "summary": {
+      "passed": 1,
+      "failed": 0,
+      "missing": 1,
+      "not_applicable": 1,
+      "n_total": 2
+    },
+    "checks": [
+      {
+        "name": "weak_instrument",
+        "question": "Does the first-stage F clear the F > 10 rule-of-thumb screen for weak instruments?",
+        "status": "passed",
+        "severity": "info",
+        "importance": "high",
+        "value": 16.71759143645195,
+        "threshold": 10.0,
+        "suggest_function": null,
+        "rationale": "Staiger-Stock (1997) / Stock-Yogo (2005): below F≈10 the 2SLS sampling distribution is far from normal. F > 10 is an empirical screen, not a test of instrument validity (exclusion cannot be tested in a just-identified model) and not a guarantee against weak-IV distortion; pair it with weak-IV-robust inference."
+      },
+      {
+        "name": "overid_test",
+        "question": "Is the over-identification (Hansen J / Sargan) test passed?",
+        "status": "not_applicable",
+        "severity": "info",
+        "importance": "medium",
+        "value": null,
+        "threshold": 0.05,
+        "suggest_function": null,
+        "rationale": "With more excluded instruments than endogenous regressors, a J test rejection is evidence that at least one instrument is invalid. A just-identified model has no over-identifying restriction, so the test does not exist there.",
+        "reason": "just-identified; no restriction to test"
+      },
+      {
+        "name": "anderson_rubin_ci",
+        "question": "Has weak-IV-robust inference been computed?",
+        "status": "missing",
+        "severity": "info",
+        "importance": "medium",
+        "value": null,
+        "threshold": null,
+        "suggest_function": "sp.anderson_rubin_ci",
+        "rationale": "Anderson-Rubin CIs are valid even under weak instruments — the safe inference to pair with 2SLS."
+      }
+    ]
+  },
+  "anderson_rubin": {
+    "intervals": [
+      [
+        0.03839860076676163,
+        0.2611836536338491
+      ]
+    ],
+    "lower": 0.03839860076676163,
+    "upper": 0.2611836536338491
+  },
+  "audit_after_ar": "Reviewer audit: IV-2SLS [iv]\n2 of 2 applicable checks satisfied (passed 2, failed 0, missing 0; 1 n/a)\n\n  passed  weak_instrument         value 16.72 vs threshold 10\n  n/a     overid_test             just-identified; no restriction to test\n  passed  anderson_rubin_ci       value {'has_run': True} vs threshold -\n\nMissing checks are evidence a reviewer will expect, not errors.\nn/a checks do not exist for this fit and are not counted.",
+  "export": {
+    "status": "docx via sp.regtable(output='word') -> card1995-regtable.docx",
+    "docx_exists": true,
+    "docx_bytes": 37350
+  }
+}
