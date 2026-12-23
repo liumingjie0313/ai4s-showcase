@@ -29,10 +29,10 @@
     <div class="hero-meta">
       <span class="pill">&#9679; 研究问题：在「不能清偿」标准尚未体系化、请求权构造存在对立的背景下，如何建立可操作、可核验的加速到期规则解释方案？</span>
       <span class="pill">&#9679; 工具栈覆盖 5 大科研模块</span>
-      <span class="pill">&#9679; W1–W6 已完成</span>
+      <span class="pill">&#9679; W1–W7 已完成</span>
     </div>
     <div class="hero-stats">
-      <div class="stat"><span class="stat-num">5<small>/9</small></span><span class="stat-label">周次完成</span></div>
+      <div class="stat"><span class="stat-num">7<small>/9</small></span><span class="stat-label">周次完成</span></div>
       <div class="stat"><span class="stat-num">100<small>%</small></span><span class="stat-label">阶段成果一</span></div>
       <div class="stat"><span class="stat-num">3</span><span class="stat-label">自设计工具</span></div>
       <div class="stat"><span class="stat-num">5</span><span class="stat-label">科研模块</span></div>
@@ -54,10 +54,10 @@
   <div class="fw-weeks">W5</div>
   <h4>研究设计</h4>
   <ul class="fw-nodes"><li>假设候选</li><li>方法审计</li><li>方案定稿</li><li>待补</li></ul>
-</div><div class="fw-col" data-status="pending">
+</div><div class="fw-col" data-status="completed">
   <div class="fw-weeks">W6–W7</div>
   <h4>研究实施</h4>
-  <ul class="fw-nodes"><li>数据三路径</li><li>StatsPAI</li><li>Mesa 仿真</li><li>待补</li></ul>
+  <ul class="fw-nodes"><li>数据三路径</li><li>StatsPAI 实证</li><li>dsh 插件实验</li><li>谢林模型仿真</li></ul>
 </div><div class="fw-col" data-status="in_progress">
   <div class="fw-weeks">W8–W9</div>
   <h4>写作与集成</h4>
@@ -133,18 +133,18 @@
   </div>
   <div class="tl-body">
     <p class="tl-summary">把 StatsPAI 接入 opencode 的完整闭环：安装计量库 → 注册 MCP → Card (1995) IV 锚定验证 → 审稿级审计链路 → 出版级表格导出。实测与讲义基准逐位吻合。</p>
-    <ul><li>安装 + MCP 注册与连接验证 <span class="badge completed">Completed</span> <a href="docs/w6-statspai.html">查看 &#8599;</a> <a href="https://github.com/liumingjie0313/ai4s-showcase/tree/main/week6" target="_blank" rel="noopener">源文件目录 &#8599;</a></li><li>Card 1995 实证 + 基准核实（coef 0.1323 / F 16.7） <span class="badge completed">Completed</span> <a href="week6/output/card1995-regtable.md" download>下载表格</a></li><li>审稿级审计链路（weak IV / overid / Anderson-Rubin） <span class="badge completed">Completed</span> <a href="docs/w6-statspai.html#5">查看 &#8599;</a></li><li>出版级表格（Word + Markdown） <span class="badge completed">Completed</span> <a href="week6/output/card1995-regtable.docx" download>下载 Word</a></li><li>数据画像 + 全流程可复现脚本 <span class="badge completed">Completed</span> <a href="week6/README.md" download>下载说明</a></li></ul>
+    <ul><li>安装 + MCP 注册与连接验证 <span class="badge completed">Completed</span> <a href="docs/w6-statspai.html">查看 &#8599;</a> <a href="https://github.com/liumingjie0313/ai4s-showcase/tree/main/week6" target="_blank" rel="noopener">源文件目录 &#8599;</a></li><li>Card 1995 实证 + 基准核实（coef 0.1323 / F 16.7） <span class="badge completed">Completed</span> <a href="week6/output/card1995-regtable.md" download>下载源文件</a></li><li>审稿级审计链路（weak IV / overid / Anderson-Rubin） <span class="badge completed">Completed</span> <a href="docs/w6-statspai.html#5">查看 &#8599;</a></li><li>出版级表格（Word + Markdown） <span class="badge completed">Completed</span> <a href="week6/output/card1995-regtable.docx" download>下载源文件</a></li><li>数据画像 + 全流程可复现脚本 <span class="badge completed">Completed</span> <a href="week6/README.md" download>下载源文件</a></li></ul>
   </div>
-</div><div class="tl-item" data-status="pending">
+</div><div class="tl-item" data-status="completed">
   <div class="tl-head">
     <span class="tl-week">W7</span>
-    <span class="tl-title">仿真 · Mesa + LLM 智能体</span>
+    <span class="tl-title">dsh 插件实验与谢林模型仿真</span>
     <span class="tl-meta">研究实施 · 平时</span>
-    <span class="badge pending">Pending</span>
+    <span class="badge completed">Completed</span>
   </div>
   <div class="tl-body">
-    <p class="tl-summary">待补：Mesa 基线模型、Mesa-LLM 仿真结果、LLM 调用日志、验证报告与分析 Skill。</p>
-    <ul><li>Mesa 基线模型 + Mesa-LLM 仿真结果 <span class="badge pending">Pending</span></li><li>LLM 调用日志 + 验证报告 <span class="badge pending">Pending</span></li><li>分析 Skill + dsh 使用记录 <span class="badge pending">Pending</span></li></ul>
+    <p class="tl-summary">dsh 入门 → 插件安装 → 运行篇实验：4 个插件真实安装/验收/卸载，独裁者 A/B 与整段会话轨迹审计，谢林模型 E1–E5 实测并与教师基准交叉互证。</p>
+    <ul><li>W7 实验报告（dsh 入门 + 插件安装 + 谢林运行篇） <span class="badge completed">Completed</span> <a href="docs/w7-dsh.html">查看 &#8599;</a> <a href="week7/README.md" download>下载源文件</a></li><li>独裁者 A/B 采样数据（同会话 vs 独立上下文） <span class="badge completed">Completed</span> <a href="week7/data/dictator-ab.json" download>下载源文件</a></li><li>谢林模型 E1–E5 实测结果与基准核对 <span class="badge completed">Completed</span> <a href="week7/data/schelling-results.json" download>下载源文件</a></li><li>插件安装/卸载证据（4 包 applied → 全部卸载） <span class="badge completed">Completed</span> <a href="week7/data/installation-evidence.json" download>下载源文件</a></li><li>当前窗口 Trajectory 审计摘要 <span class="badge completed">Completed</span> <a href="week7/data/trajectory-summary.json" download>下载源文件</a></li><li>复现脚本（run-schelling-experiments / audit-session） <span class="badge completed">Completed</span> <a href="https://github.com/liumingjie0313/ai4s-showcase/tree/main/week7/scripts" target="_blank" rel="noopener">源文件目录 &#8599;</a></li><li>教师预制包 dsh-segregation-demo（7 文件，未改源码） <span class="badge completed">Completed</span> <a href="https://github.com/liumingjie0313/ai4s-showcase/tree/main/week7/dsh-segregation-demo" target="_blank" rel="noopener">源文件目录 &#8599;</a></li></ul>
   </div>
 </div><div class="tl-item" data-status="in_progress">
   <div class="tl-head">
@@ -273,7 +273,7 @@
 </section>
 </main>
 <footer class="site-footer"><div class="container">
-  <span><strong>刘明杰</strong> · 学号 226030105008 · 人工智能大模型应用（AI for Social Science） · 2026 秋季 · 更新于 2026-12-09</span>
+  <span><strong>刘明杰</strong> · 学号 226030105008 · 人工智能大模型应用（AI for Social Science） · 2026 秋季 · 更新于 2026-12-23</span>
   <span>本站为课程作业展示 · <a href="https://haichaozheng.github.io/ai4s-showcase/intro.html" target="_blank" rel="noopener">课程官方主页 &#8599;</a></span>
 </div></footer>
 <script src="assets/js/main.js"></script>

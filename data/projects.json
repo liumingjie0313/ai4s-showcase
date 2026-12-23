@@ -9,7 +9,7 @@
     "name": "刘明杰",
     "studentId": "226030105008"
   },
-    "updated": "2026-12-09",
+    "updated": "2026-12-23",
     "courseIntro": "https://haichaozheng.github.io/ai4s-showcase/intro.html",
     "nav": [
       {
@@ -84,12 +84,12 @@
         {
           "name": "研究实施",
           "weeks": "W6–W7",
-          "status": "pending",
+          "status": "completed",
           "nodes": [
             "数据三路径",
-            "StatsPAI",
-            "Mesa 仿真",
-            "待补"
+            "StatsPAI 实证",
+            "dsh 插件实验",
+            "谢林模型仿真"
           ]
         },
         {
@@ -372,23 +372,35 @@
       "title": "数据集（三路径）+ 实证 StatsPAI",
       "module": "研究实施",
       "milestone": "平时",
-      "status": "pending",
-      "summary": "待补：数据集与来源路径说明、StatsPAI 实证代码与出版级表格、数据 Skill。",
+      "status": "completed",
+      "summary": "把 StatsPAI 接入 opencode 的完整闭环：安装计量库 → 注册 MCP → Card (1995) IV 锚定验证 → 审稿级审计链路 → 出版级表格导出。实测与讲义基准逐位吻合。",
       "deliverables": [
         {
-          "name": "数据集（含三路径来源说明）",
-          "status": "pending",
-          "path": null
+          "name": "安装 + MCP 注册与连接验证",
+          "status": "completed",
+          "path": "week6",
+          "page": "docs/w6-statspai.html"
         },
         {
-          "name": "实证结果（StatsPAI + 出版级表格）",
-          "status": "pending",
-          "path": null
+          "name": "Card 1995 实证 + 基准核实（coef 0.1323 / F 16.7）",
+          "status": "completed",
+          "path": "week6/output/card1995-regtable.md"
         },
         {
-          "name": "数据 Skill",
-          "status": "pending",
-          "path": null
+          "name": "审稿级审计链路（weak IV / overid / Anderson-Rubin）",
+          "status": "completed",
+          "path": null,
+          "page": "docs/w6-statspai.html#5"
+        },
+        {
+          "name": "出版级表格（Word + Markdown）",
+          "status": "completed",
+          "path": "week6/output/card1995-regtable.docx"
+        },
+        {
+          "name": "数据画像 + 全流程可复现脚本",
+          "status": "completed",
+          "path": "week6/README.md"
         }
       ]
     },
@@ -396,26 +408,47 @@
       "id": "w7",
       "week": 7,
       "short": "W7",
-      "title": "仿真 · Mesa + LLM 智能体",
+      "title": "dsh 插件实验与谢林模型仿真",
       "module": "研究实施",
       "milestone": "平时",
-      "status": "pending",
-      "summary": "待补：Mesa 基线模型、Mesa-LLM 仿真结果、LLM 调用日志、验证报告与分析 Skill。",
+      "status": "completed",
+      "summary": "dsh 入门 → 插件安装 → 运行篇实验：4 个插件真实安装/验收/卸载，独裁者 A/B 与整段会话轨迹审计，谢林模型 E1–E5 实测并与教师基准交叉互证。",
       "deliverables": [
         {
-          "name": "Mesa 基线模型 + Mesa-LLM 仿真结果",
-          "status": "pending",
-          "path": null
+          "name": "W7 实验报告（dsh 入门 + 插件安装 + 谢林运行篇）",
+          "status": "completed",
+          "path": "week7/README.md",
+          "page": "docs/w7-dsh.html"
         },
         {
-          "name": "LLM 调用日志 + 验证报告",
-          "status": "pending",
-          "path": null
+          "name": "独裁者 A/B 采样数据（同会话 vs 独立上下文）",
+          "status": "completed",
+          "path": "week7/data/dictator-ab.json"
         },
         {
-          "name": "分析 Skill + dsh 使用记录",
-          "status": "pending",
-          "path": null
+          "name": "谢林模型 E1–E5 实测结果与基准核对",
+          "status": "completed",
+          "path": "week7/data/schelling-results.json"
+        },
+        {
+          "name": "插件安装/卸载证据（4 包 applied → 全部卸载）",
+          "status": "completed",
+          "path": "week7/data/installation-evidence.json"
+        },
+        {
+          "name": "当前窗口 Trajectory 审计摘要",
+          "status": "completed",
+          "path": "week7/data/trajectory-summary.json"
+        },
+        {
+          "name": "复现脚本（run-schelling-experiments / audit-session）",
+          "status": "completed",
+          "path": "week7/scripts"
+        },
+        {
+          "name": "教师预制包 dsh-segregation-demo（7 文件，未改源码）",
+          "status": "completed",
+          "path": "week7/dsh-segregation-demo"
         }
       ]
     },
@@ -811,10 +844,10 @@
       "crumb": "阶段成果一 / 多智能体"
     },
     {
-      "file": "w5-audit",
-      "title": "W5 · 观察与审计记录",
-      "source": "portfolio/week-05/notes/观察与审计记录.md",
-      "crumb": "阶段成果一 / 审计"
+      "file": "w7-dsh",
+      "title": "W7 · dsh 插件与谢林模型仿真",
+      "source": "week7/README.md",
+      "crumb": "项目之旅 / W7"
     }
   ]
 }

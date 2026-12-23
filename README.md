@@ -5,7 +5,7 @@
 > **在线地址**：https://liumingjie0313.github.io/ai4s-showcase/
 > **源码仓库**：https://github.com/liumingjie0313/ai4s-showcase
 
-> **当前进度**：W1–W5 已全部补齐并归档（2026-12-09），**阶段成果一（W5，25%）已达 100%**；W6–W9 以占位卡片呈现，随作业推进增量更新。全程未删除或修改任何原始作业文件——归档均为复制。补全项含从课程官网下载的 3 份附件、基于本机留痕整理的 9 份正式交付件，以及 W5 的 proposal-gen 多智能体开题实验（21 假设 + 31 场 Elo + 四档文献表）。
+> **当前进度**：W1–W7 已完成并归档（2026-12-23），**阶段成果一（W5，25%）已达 100%**；W6 为 StatsPAI 实证实验（docs/w6-statspai.html），W7 为 dsh 插件实验与谢林模型仿真（docs/w7-dsh.html，源文件 week7/）；W8–W9 随作业推进增量更新。全程未删除或修改任何原始作业文件——归档均为复制。
 
 ---
 
@@ -17,6 +17,7 @@
 ├── assets/
 │   ├── css/style.css          # 学术风样式 · 浅/深色双主题
 │   └── js/main.js             # 主题切换 · 导航 · 时间轴交互
+├── week7/                     # W7 dsh 插件实验与谢林模型仿真（README + data + scripts + 教师预制包）
 ├── docs/                      # 成果独立子页面（由 build.py 自动生成）
 │   ├── w1-environment.html    # W1 环境搭建
 │   ├── w2-search.html         # W2 检索工具
@@ -121,4 +122,4 @@ python3 -m venv .venv
 
 ---
 
-*最后更新：2026-12-09*
+*最后更新：2026-12-23*

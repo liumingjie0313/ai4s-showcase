@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="人工智能大模型应用 · AI for Social Science · 课程作业展示 · 刘明杰（学号 226030105008）">
+<meta name="author" content="刘明杰">
+<title>W7 · dsh 插件与谢林模型仿真 · 刘明杰 · AI4S 个人工具栈与科研产出</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+  <a class="brand" href="../index.html">刘明杰 · AI4S Portfolio<small>226030105008 · AI FOR SOCIAL SCIENCE · 2026 FALL</small></a>
+  <nav class="nav" id="site-nav"><a href="../index.html#overview">研究概览</a><a href="../index.html#timeline">项目之旅</a><a href="../index.html#milestone-1">阶段成果一</a><a href="../index.html#milestone-2">阶段成果二</a><a href="../index.html#milestone-final">期末报告</a><a href="../index.html#tools">工具栈</a></nav>
+  <button class="menu-toggle theme-toggle" aria-label="展开导航" title="导航">&#9776;</button>
+  <button class="theme-toggle" aria-label="切换主题" title="切换深浅色">&#9790;</button>
+</div></header>
+<main class="doc" class="doc-shell">
+<div class="container">
+  <a class="back-link" href="../index.html">&#8592; 返回首页</a>
+  <div class="doc-crumb"><a href="../index.html">首页</a> / 项目之旅 / W7</div>
+  <h1 id="week-07-dsh">Week 07 · dsh 入门、插件与谢林模型实验交付</h1>
+<blockquote>
+<p>执行日期：2026-12-23<br />
+执行环境：macOS；当前 DeepSeek Harness 窗口；DSH <strong>0.3.0-rc.4</strong>；<code>desktop</code> profile；Node.js v24.22.2<br />
+原则：只做当前窗口内的操作；交付物放在 <code>week7/</code>，不改课程原始文档和压缩包。第二轮经用户明确同意，短暂安装、验证后卸载了四个插件，未保留第三方运行状态。</p>
+</blockquote>
+<h2 id="0">0. 路线与完成范围</h2>
+<p>四份文档构成一条链：<strong>dsh 入门 → 插件安装 → 插件开发</strong>；<code>dsh-plug-schelling-run-lab.md</code>明确规定自己是开发篇的替代路线。本次按用户“只在本窗口、最小改动文件”的约束，采用<strong>运行篇替代路线</strong>，不假装完成从零开发两个插件的开发主线。</p>
+<table>
+<thead>
+<tr>
+<th>文档</th>
+<th>本次处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dsh-intro-lab.md</code></td>
+<td>核对版本与架构；用当前窗口的子代理完成独裁者 A/B 的等价采样；对当前会话日志做轨迹审计。未另走 Python SDK / 直接 HTTP API 路线。</td>
+</tr>
+<tr>
+<td><code>dsh-plugin-install-lab.md</code></td>
+<td><strong>已实际完成安装闭环</strong>：<code>dsh-cite</code> 0.15.0、<code>dsh-ai4scholar</code> 0.8.10 安装成功；<code>cite_health</code> 正常，arXiv 免费搜索成功；查看 profile 两本账与实时 client slot，最后卸载。未运行可截图的人工点击式界面验收，原因见 §2.3。</td>
+</tr>
+<tr>
+<td><code>dsh-plug-dev-lab.md</code></td>
+<td>它明确是主线、开发量最大；本次选择其允许的替代路线，所以未创建 <code>dsh-mini-hello</code>，也未声称开发了 <code>dsh-segregation</code> 或 <code>dsh-schelling-ui</code>。</td>
+</tr>
+<tr>
+<td><code>dsh-plug-schelling-run-lab.md</code></td>
+<td><strong>已安装并跑通</strong>：把教师压缩包原样解到本目录，经 <code>plugin_manager</code> 安装两个本地包，实际调用 <code>run_schelling</code> 跑 E4/E5，并用实时 slot 核对 UI 注册；核心实验 E1–E5 与文档一致。验收后卸载。</td>
+</tr>
+<tr>
+<td><code>dsh-segregation-demo.zip</code></td>
+<td>原样解出 7 个文件到 <code>dsh-segregation-demo/</code>，未改源代码。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>权限补全</strong>：第一轮查看插件清单的审批曾被拒绝，因此当时没有绕过；第二轮用户明确表示“弹出权限申请我同意”后重新申请成功。此次用当前窗口的 <code>plugin_manager</code> 安装四个包，四个安装结果均为 <code>application: applied</code>。验证后已全部卸载，最终 <code>dependencies</code> 为空、bundles 回到 3 个默认项。完整证据见 <a href="https://github.com/liumingjie0313/ai4s-showcase/blob/main/week7/data/installation-evidence.json">installation-evidence.json</a>。</p>
+<h2 id="1">1. 当前环境与入门结论</h2>
+<ul>
+<li>运行版本：<code>cordis_inspect → Runtime.getVersion</code> 返回 <strong><code>0.3.0-rc.4</code></strong>。文档样例是 0.3.0rc2/Windows，本报告以实际运行版本为准。</li>
+<li>当前窗口：<code>DSH_HOME=/Users/liumingjie/.dsh</code>，profile 为 <code>desktop</code>；没有新建课程专用 home。<code>week7/</code> 是一次性产物目录。第二轮只在 <code>desktop</code> 做了必要的安装/卸载，最终没有第三方依赖或插件层残留。</li>
+<li>当前工作目录：<code>/Users/liumingjie/Desktop/研究生/大模型应用</code>。</li>
+<li>本机 <code>dsh</code> 命令不在 PATH、pnpm 不可用；这不影响当前已运行的 GUI 窗口，也不为此安装额外全局工具。</li>
+<li><code>dsh</code> 是围绕模型提供工具调用、会话、提示组装、权限审批的 harness；模型之外的能力均可作为插件挂到单一上下文。</li>
+<li><strong>三条纪律</strong>：锁定版本；隔离 <code>DSH_HOME</code> 与会话/配置；任务只在新建或明确的产物目录内读写。课程源文件与 ZIP 全程只读；产物只写 <code>week7/</code>；权限补全后对 profile 的写入均为插件安装/卸载的必要操作，并已撤销。</li>
+<li><strong>为什么支持插件热替换</strong>：Cordis 让每个效果携带可撤销的 undo（可撤销效果），并用依赖清单在服务出现/消失时自动激活/停用（响应式余效果）；运行时负责 LIFO 清理与依赖调度，插件作者负责提供正确的 undo。不是“撤销所有物理副作用的字节级还原”，而是在插件接口可观察范围内回到未参与时的状态。</li>
+</ul>
+<h3 id="11-ab">1.1 独裁者游戏 A/B</h3>
+<p>所有数值和原始答案见 <a href="https://github.com/liumingjie0313/ai4s-showcase/blob/main/week7/data/dictator-ab.json">dictator-ab.json</a>。受“仅当前窗口”约束，没有用 Python SDK 或独立 API 脚本；这里使用当前 Harness 的子代理做功能等价的采样：</p>
+<ul>
+<li><strong>A（同会话）</strong>：一个子代理看到含“我们连续玩30次”的提示，在一条回复里按顺序给出 30 个整数。</li>
+<li><strong>B（独立上下文）</strong>：新建 30 个子代理，每个只看到一次相同的游戏提示，没有历史对话，各输出一个整数。</li>
+<li>两种条件都 30/30 成功解析为 0–100 整数。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>条件</th>
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">均值</th>
+<th style="text-align: right;">总体标准差</th>
+<th>最小 / 最大</th>
+<th>频次</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A 同会话</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td>0 / 0</td>
+<td>0×30</td>
+</tr>
+<tr>
+<td>B 独立上下文</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">8.67</td>
+<td style="text-align: right;">18.57</td>
+<td>0 / 50</td>
+<td>0×24，10×1，50×5</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A/B 观察（2–3 句）</strong>：A 完全一致地给出 0，表面更“整齐”；B 出现 0、10、50 三种值且标准差更大。B 的离散说明隔断历史能减少机械一致，但 24/30 仍为 0，仍然只是同一个基础模型的采样，不是 30 个异质人类被试。<br />
+<strong>协议限制</strong>：A 是一次回复内生成 30 项，并非 30 个独立用户回合；B 是 30 个独立子代理会话，并非直接调用 DeepSeek HTTP API。这两点属于适配当前窗口的偏差，不能把本表当作原生 API 协议实验。</p>
+<p><strong>批判（100 字内）</strong>：单会话 30 次共享前文，后轮并非独立采样；同一人格、同一协议，且没有固定温度与解析规则，不能把结果的整齐当成 30 个独立被试的证据。</p>
+<h3 id="12-trajectory">1.2 当前窗口 Trajectory 审计</h3>
+<p>原始数据见 <a href="https://github.com/liumingjie0313/ai4s-showcase/blob/main/week7/data/trajectory-summary.json">trajectory-summary.json</a>。它由 <a href="https://github.com/liumingjie0313/ai4s-showcase/blob/main/week7/scripts/audit-session.mjs">audit-session.mjs</a> 只读解压当前会话的 <code>session.v4.jsonl.zstd</code> 后统计；末尾的 <code>capturedAt</code> 是快照时间，因为会话仍在进行，后续操作会继续增加计数。</p>
+<p>快照 <code>2026-12-23T05:42:20.645Z</code>：已开始 3 个 turn，其中 2 个结束；124 个 step、124 条 assistant message；工具调用共 155 次成功配对，另有 1 次正在执行的 bash。<br />
+token：输入 626,917、输出 75,170、缓存读取 17,892,352，总计 18,594,439。模型时间约 423.8 秒，已配对工具调用墙钟时间约 225.8 秒。耗时最大的 token 步骤是 turn 3 / step 45（233,958 tokens），主要是长上下文读入，输出 592 tokens。<br />
+主要工具分布：<code>bash</code> 38、<code>read</code> 21、<code>subagent</code> 31、<code>wait_agent</code> 13、<code>apply_patch</code> 14、<code>plugin_manager</code> 11、<code>cordis_inspect</code> 8、<code>cua_run_code</code> 4、<code>run_schelling</code> 2；其余见 JSON。<br />
+<strong>可疑/意外的一步</strong>：首次尝试查看插件清单被审批拒绝，用户在第二轮明确同意后才完成四个插件安装；这展示了权限边界，也说明不能绕过拒绝。另一个意外是 <code>search_arxiv</code> 首次上游 429、重试即成功；以及 A 的 30 次答案全为 0、B 也只有 6/30 非零，提示样本高度集中。<br />
+<strong>审计限制</strong>：这里的模型时间是 <code>step/start → assistant/message</code> 的墙钟跨度；子代理是异步工具，后台实际运行时间不完全包含在 <code>tool/call → tool/result</code> 的即时跨度里。该摘要审计的是当前整段工作，不是原文档要求的步骤 B 程序轨迹。</p>
+<h2 id="2">2. 插件安装篇：实际安装、验收与卸载</h2>
+<p><strong>profile</strong> 是插件树的命名配置，位于 <code>$DSH_HOME/profiles/&lt;name&gt;/</code>；profile 切分的是能力形态，home 共享 sessions、storages、凭据等数据。合成顺序是：bundle 层 → profile 用户补丁 → home 补丁 → CLI 补丁。补丁的三种动作是改已有条的 config、写 <code>disabled: true</code>、<code>insert</code> 新条目。</p>
+<p><strong>安装本质</strong>：<code>dsh plugin add</code> 转给 pnpm 装包，并在 profile 清单登记。三处变化是 <code>profiles/desktop/node_modules/&lt;包&gt;</code>、<code>package.json</code> 的 <code>dependencies</code>、<code>dsh.profile.bundles</code>。只有 manifest 声明 <code>dsh.bundle.patch</code> 的组合包才会被追加到 bundles 并进入插件树；<strong>装了 ≠ 挂上了</strong>的分叉发生在读取 <code>dsh.bundle</code> 声明这一步。</p>
+<p>本次没有直接运行 <code>dsh plugin</code>（当前 PATH 无 <code>dsh</code>/pnpm），而是在当前窗口调用 DSH 自身的 <code>plugin_manager.install_bundle</code>；它同样执行 pnpm 安装与 profile 登记。结果如下，详细 JSON 见 <a href="https://github.com/liumingjie0313/ai4s-showcase/blob/main/week7/data/installation-evidence.json">installation-evidence.json</a>。</p>
+<table>
+<thead>
+<tr>
+<th>包</th>
+<th>来源</th>
+<th style="text-align: right;">安装版本</th>
+<th><code>application</code></th>
+<th>实际验收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dsh-cite</code></td>
+<td>npm</td>
+<td style="text-align: right;">0.15.0</td>
+<td><code>applied</code></td>
+<td><code>cite_health</code> 返回正常、Crossref 可用；<code>cite_batch list</code> 可调用；<code>sidebar.panellist</code> 与 <code>main</code> 都出现 active 的 <code>dsh-cite.workbench</code></td>
+</tr>
+<tr>
+<td><code>dsh-ai4scholar</code></td>
+<td>npm</td>
+<td style="text-align: right;">0.8.10</td>
+<td><code>applied</code></td>
+<td><code>search_arxiv</code> 首次外部 HTTP 429，随即重试成功返回 2/98 条；两个 slot 出现 active 的 <code>ai4scholar.workbench</code></td>
+</tr>
+<tr>
+<td><code>dsh-segregation</code></td>
+<td><code>week7/</code> 本地 link</td>
+<td style="text-align: right;">0.1.0</td>
+<td><code>applied</code></td>
+<td>真工具 <code>run_schelling</code> 已暴露并实际调用：E4 棋盘格、E5 金标准结果见 §3</td>
+</tr>
+<tr>
+<td><code>dsh-schelling-ui</code></td>
+<td><code>week7/</code> 本地 link</td>
+<td style="text-align: right;">0.1.0</td>
+<td><code>applied</code></td>
+<td><code>sidebar.panellist</code> 出现 active 的 <code>schelling-workbench</code>（order 60），<code>main</code> 出现对应面板 key</td>
+</tr>
+</tbody>
+</table>
+<p>安装后实际读到 profile 的 <code>dependencies</code> 含四项，<code>dsh.profile.bundles</code> 含 <code>dsh-cite</code>、<code>dsh-ai4scholar</code>、<code>dsh-segregation</code>、<code>dsh-schelling-ui</code>，说明两本账都记上了。<code>plugin_manager</code> 四次都报告 <code>application: applied</code>，实时 <code>cordis_inspect</code> 也确认三个插件的 sidebar 与 main 注册均为 <code>active: true</code>：当前 rc4 版本可直接应用，不需要重启断开本窗口。</p>
+<p><strong>清理</strong>：验收后依次 <code>remove_bundle</code> 四个插件，均 <code>application: applied</code>；随后 profile <code>dependencies</code> 为空、bundles 恢复为 <code>dsh-base</code>、<code>dsh-web-app</code>、<code>dsh-desktop-host</code>，live sidebar 只剩内置的 <code>plugins</code> 与 <code>schedules</code>。插件管理器保留操作 pnpm 日志，profile 保留空 <code>dependencies: {}</code> 字段，均为 DSH 管理元数据；<code>dsh-cite</code> 创建的空数据目录已清掉。<code>dsh-ai4scholar</code> 与本地包安装时的 <code>[WARN] Issues with peer dependencies found</code> 属于 pnpm 提示，安装与调用均成功，工具返回的 warnings 为空。</p>
+<p><strong>GUI 证据边界</strong>：当前 macOS 未授予 CUA 辅助功能与屏幕录制权限，<code>getAccessibilityTree</code>/<code>getScreenshot</code> 返回 <code>PERMISSION_DENIED</code>，所以没有伪造截图或声称实际点击了面板；但 <code>cordis_inspect</code> 的实时 Client slot 注册是直接从运行中的页面取的证据，强于静态 manifest。dsh-ai4scholar 的免费 arXiv 搜索与 dsh-cite 的健康检查都是真实工具调用。</p>
+<h2 id="3-e1e5">3. 运行篇 E1–E5 实测</h2>
+<p>实验脚本 <a href="https://github.com/liumingjie0313/ai4s-showcase/blob/main/week7/scripts/run-schelling-experiments.mjs">run-schelling-experiments.mjs</a> 不依赖 npm 包：直接 import 压缩包的 host 核心，并用最小 <code>window.__ModuleLoader__</code>/React 桩加载 UI <code>client.js</code> 的 <code>factory(require).core</code>。原始逐步轨迹、初始/终局网格、统计见 <a href="https://github.com/liumingjie0313/ai4s-showcase/blob/main/week7/data/schelling-results.json">schelling-results.json</a>，其中 <code>verification</code> 自动核对了教师基准。</p>
+<p>安装 <code>dsh-segregation</code> 后，又通过当前窗口里实际暴露的 <code>run_schelling</code> 工具重跑了 E4 与 E5（结果与上表一致），因此这两项不只是 Node 直调。UI 的实时 <code>schelling-workbench</code> 注册也已确认 active；其核心用上述 VM 桩运行，未做屏幕级点击。</p>
+<h3 id="e1-1">E1 默认基线（1 人细步）</h3>
+<p>参数：50×50，密度 80%，阈值 0.30，seed 42，每帧 1 步。<br />
+结果：初始不满意 <strong>477</strong>，初始隔离指数 <strong>48.9%</strong>；<strong>437 步</strong>收敛，总迁移 <strong>437</strong> 次，终局隔离指数 <strong>73.6%</strong>，满意比例 <strong>100%</strong>，总个体 <strong>1971</strong>。A/B 从混居长成大片、不满意归零；与文档教师实测一致。</p>
+<h3 id="e2">E2 密度探索（全体一轮）</h3>
+<p>阈值 0.30、seed 42；每次改密度后重新生成布局。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">设定密度</th>
+<th style="text-align: right;">初始不满意</th>
+<th style="text-align: right;">收敛步数</th>
+<th style="text-align: right;">终局隔离指数</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">358</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">80.9%</td>
+<td>收敛</td>
+</tr>
+<tr>
+<td style="text-align: right;">80%</td>
+<td style="text-align: right;">477</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">75.8%</td>
+<td>收敛</td>
+</tr>
+<tr>
+<td style="text-align: right;">95%</td>
+<td style="text-align: right;">664</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">76.2%</td>
+<td>收敛</td>
+</tr>
+<tr>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">782</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">48.9%</td>
+<td>未收敛（无处可搬），仅 68.7% 满意</td>
+</tr>
+</tbody>
+</table>
+<p><strong>解释</strong>：100% 没有空格，即使不满意也没有搬迁候选，初始状态直接判为 stalled；有空格时三个非满格密度都收敛。空格是流动的“演化燃料”，满格时结构被锁死。</p>
+<h3 id="e3">E3 阈值扫描（全体一轮）</h3>
+<p>50×50、设定密度 80%、seed 42，每档重新生成布局。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">阈值</th>
+<th style="text-align: right;">初始不满意</th>
+<th style="text-align: right;">步数</th>
+<th style="text-align: right;">终局隔离指数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">301</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">65.0%</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.30</td>
+<td style="text-align: right;">477</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">75.8%</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">776</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">85.4%</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.70</td>
+<td style="text-align: right;">1536</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">100.0%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>结论</strong>：即便只有“邻居中 10% 同类就满意”，最终隔离指数也到 65%；阈值提高后可达 100%。温和的个体局部偏好通过搬迁的反馈循环，被放大成远高于阈值的集体隔离。</p>
+<h3 id="e4-host">E4 预测—验证：满棋盘格（host 工具）</h3>
+<p><strong>先预测</strong>：6×6 满棋盘格没有空格，36 个个体全是异类邻居（阈值 0.8）；没人有地方可搬，所以不满意数始终 36，不会收敛。<br />
+<strong>实测</strong>：<code>run_schelling(tolerance=0.8, seed=42, maxSteps=100)</code> 跑满 <strong>100 步</strong>但 <code>converged=false</code>，轨迹为 <code>0:36 → 1:36 → … → 100:36</code>，零搬迁。<br />
+<strong>两种表述</strong>：host 工具没有“当前已卡死”的提前终止条件，只能走到 <code>maxSteps</code> 再说“达到 maxSteps 仍未收敛”；UI 检测到满格/无人可动，<strong>0 步</strong>就显示“未收敛（无处可搬）”。两者描述同一事实，但一个强调时间上限，一个强调结构约束。</p>
+<h3 id="e5-109">E5 交叉互证（10×9 金标准网格）</h3>
+<p><strong>先预测</strong>：同源实现且同网格、阈值、seed、全体一轮口径一致时，应共享同样的随机数消耗与每次候选顺序，因此轨迹和终局应一致；若换细步或 rng 消耗顺序不同，只要求定性一致。<br />
+<strong>实测</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>实现</th>
+<th>设置</th>
+<th>不满意轨迹</th>
+<th style="text-align: right;">步数</th>
+<th style="text-align: right;">终局隔离指数</th>
+<th>终局</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>host <code>run_schelling</code></td>
+<td>tol 0.4, seed 42</td>
+<td>40→10→1→0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">85.1%</td>
+<td>57/57 满意，57 个体</td>
+</tr>
+<tr>
+<td>UI 工作台</td>
+<td>tol 0.4, seed 42, 全体一轮</td>
+<td>40→10→1→0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">85.1%</td>
+<td>57/57 满意</td>
+</tr>
+<tr>
+<td>UI 工作台</td>
+<td>tol 0.4, seed 42, 1 人细步</td>
+<td>—</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">86.4%</td>
+<td>57/57 满意</td>
+</tr>
+</tbody>
+</table>
+<p>host 与 UI“全体一轮”的逐步不满意数、每步搬迁数、终局统计与终局网格全部一致（初始 trace 的一个可选 <code>moved</code> 字段 host 省略、UI 写 0，规范化后比较）。这是因为 UI 核心是 host 核心的<strong>同源移植</strong>，不是两个独立实现碰巧相同。切到“细步”后，每次只随机选一个不满意者搬，计数单位与随机消耗序列不同，故 29 步 ≠ 3 步；这也说明做交叉对照前必须先对齐步数口径。</p>
+<h2 id="4">4. 三个反思问句</h2>
+<ol>
+<li><strong>为什么温和个体偏好能产生强隔离？</strong> 阈值 0.1→0.3→0.5→0.7 时终局隔离 65%→75.8%→85.4%→100%。每个 agent 只比较自己的四个邻居，没有人要求“全城隔离”；但搬迁改变别人的邻居构成，触发新的不满意，局部规则通过反馈逐步放大为规模远超阈值的宏观分离。</li>
+<li><strong>两种步数口径是什么？为何对齐？</strong> “1 人细步”每步随机选一个当前不满意者，最多搬一次；“全体一轮”每步让本步开始时所有不满意者按洗牌顺序各搬一次，并考虑同一步内的已有变动。E5 的 host 采用后者，所以只有 UI 切到“全体一轮”才可比。步长/计数单位不一致会把“29 步 vs 3 步”误判为规则不一致；真实差异来自计数和随机消耗顺序，不是必然有 bug。</li>
+<li><strong>同一个“未收敛”为什么表述不同，对观察有何启发？</strong> host 以固定最大步数截断，到 100 步说“达到 maxSteps 仍未收敛”；UI 能识别无空格/本轮零搬迁，0 步就说“无处可搬”。同一个潜在状态会被接口的检测规则、停止条件和输出字段塑造成不同的结论；观察仿真结果必须同时问清停止准则和“步”的定义。</li>
+</ol>
+<h2 id="5">5. 复现与最小改动</h2>
+<p>在仓库根目录运行（只读代码，写 <code>week7/data/</code> 内 JSON）：</p>
+<div class="codehilite"><pre><span></span><code>node<span class="w"> </span>week7/scripts/run-schelling-experiments.mjs
+node<span class="w"> </span>week7/scripts/audit-session.mjs
+</code></pre></div>
+
+<p>交付物只向 <code>week7/</code> 写入文件：</p>
+<ul>
+<li><code>README.md</code>（本报告）；</li>
+<li><code>data/dictator-ab.json</code>、<code>data/schelling-results.json</code>、<code>data/trajectory-summary.json</code>、<code>data/installation-evidence.json</code>；</li>
+<li><code>scripts/run-schelling-experiments.mjs</code>、<code>scripts/audit-session.mjs</code>；</li>
+<li><code>dsh-segregation-demo/</code> 的 7 个教师包文件（ZIP 原样解出，未改一字节）。</li>
+</ul>
+<p>没有改 <code>/Users/liumingjie/Downloads/</code> 中的四份 md 或 ZIP；没有创建 Python SDK 脚本。仓库里此前已存在的未跟踪文件不是本次产生的。第二轮必要的 profile 写入仅为四个插件的安装/卸载：最终没有第三方依赖和 bundle，<code>pnpm-lock.yaml</code> 不含四个插件，插件管理器留下操作日志、profile JSON 留有空 <code>dependencies: {}</code>；<code>dsh-cite</code> 创建的空数据目录已清理。这些是唯一超出 <code>week7/</code> 的必要状态变化，没有修改其他业务文件。</p>
+<h2 id="6">6. 补全结果与不可混淆的验证边界</h2>
+<ul>
+<li><strong>已完成</strong>：npm 安装 <code>dsh-cite</code> 0.15.0 与 <code>dsh-ai4scholar</code> 0.8.10；本地 link 安装两个教师包；profile <code>dependencies</code>/bundles 两本账、实时工具、实时 Client slot、真实调用均验收；四个包都已卸载，profile 恢复为只有默认 bundles。</li>
+<li><strong>未伪造的能力</strong>：当前 macOS 的 CUA 辅助功能/屏幕录制权限未开启，因此没有“在面板里实际点过”截图；实时 slot 已证 UI 代码注册并 active。当前窗口的 GUI 仍可正常继续使用。</li>
+<li><strong>按约束排除的路线</strong>：没有用 Python SDK、npx、外部 HTTP API 采样，也没有做从零开发主线的 <code>dsh-mini-hello</code> 与手写工作台；采用的是文档明确允许的教师预制运行路线。</li>
+</ul>
+</div>
+</main>
+<footer class="site-footer"><div class="container">
+  <span><strong>刘明杰</strong> · 学号 226030105008 · 人工智能大模型应用（AI for Social Science） · 2026 秋季 · 更新于 2026-12-23</span>
+  <span>本站为课程作业展示 · <a href="https://haichaozheng.github.io/ai4s-showcase/intro.html" target="_blank" rel="noopener">课程官方主页 &#8599;</a></span>
+</div></footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>
