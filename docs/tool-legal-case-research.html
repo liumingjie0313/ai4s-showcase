@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="人工智能大模型应用 · AI for Social Science · 课程作业展示 · 刘明杰（学号 226030105008）">
+<meta name="author" content="刘明杰">
+<title>legal-case-research · 类案检索与核验 · 刘明杰 · AI4S 个人工具栈与科研产出</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+  <a class="brand" href="../index.html">刘明杰 · AI4S Portfolio<small>226030105008 · AI FOR SOCIAL SCIENCE · 2026 FALL</small></a>
+  <nav class="nav" id="site-nav"><a href="../index.html#overview">研究概览</a><a href="../index.html#timeline">项目之旅</a><a href="../index.html#milestone-1">阶段成果一</a><a href="../index.html#milestone-2">阶段成果二</a><a href="../index.html#milestone-final">期末报告</a><a href="../index.html#tools">工具栈</a></nav>
+  <button class="menu-toggle theme-toggle" aria-label="展开导航" title="导航">&#9776;</button>
+  <button class="theme-toggle" aria-label="切换主题" title="切换深浅色">&#9790;</button>
+</div></header>
+<main class="doc" class="doc-shell">
+<div class="container">
+  <a class="back-link" href="../index.html">&#8592; 返回首页</a>
+  <div class="doc-crumb"><a href="../index.html">首页</a> / 工具栈 / 法学研究</div>
+  <h1 id="_1">法律类案检索与案例知识管理系统</h1>
+<p>跨平台法律类案检索 Agent Skill，支持 WorkBuddy、OpenCode、Codex 三平台。</p>
+<h2 id="_2">功能</h2>
+<ul>
+<li>案件材料读取与案情分析</li>
+<li>争议焦点提炼与用户确认</li>
+<li>四层递进类案检索</li>
+<li>案例真实性与来源核验</li>
+<li>专业数据库预算审批与全文处理</li>
+<li>裁判原文摘录</li>
+<li>正式 Word 报告生成</li>
+<li>长期案例知识库归档</li>
+</ul>
+<h2 id="_3">目录结构</h2>
+<div class="codehilite"><pre><span></span><code>legal-case-research/
+├── SKILL.md              # 主 Skill 文件
+├── references/           # 参考文档（按需加载）
+│   ├── workflow.md       # 详细工作流
+│   ├── search_rules.md   # 四层检索规则
+│   ├── verification.md   # 真实性核验标准
+│   ├── approval.md       # 审批流程规则
+│   ├── excerpt_rules.md  # 原文摘录规则
+│   ├── workspace.md      # 案件工作区说明
+│   ├── scripts_guide.md  # 脚本使用指南
+│   ├── word_report.md    # Word 报告规范
+│   └── archive.md        # 归档规则
+├── scripts/              # Python 脚本
+├── templates/            # 模板文件
+├── schemas/              # JSON Schema
+│   ├── case_state.json
+│   ├── case_record.json
+│   ├── search_log.json
+│   └── db_approval.json
+├── tests/                # 测试
+└── README.md
+</code></pre></div>
+
+<h2 id="_4">安装</h2>
+<h3 id="workbuddy">WorkBuddy</h3>
+<ol>
+<li>将本目录复制到 <code>~/.workbuddy/skills/legal-case-research/</code>（用户级）
+   或项目的 <code>.workbuddy/skills/legal-case-research/</code>（项目级）</li>
+<li>安装 Python 依赖：<code>pip install -r requirements.txt</code></li>
+<li>在 WorkBuddy 中确认 Skill 已加载</li>
+</ol>
+<h3 id="opencode-codex">OpenCode / Codex</h3>
+<p>参见 <code>../platform-adapters/</code> 下的适配说明。</p>
+<h2 id="_5">依赖</h2>
+<ul>
+<li>Python 3.8+</li>
+<li>python-docx</li>
+<li>openpyxl</li>
+<li>jsonschema</li>
+<li>pyyaml</li>
+</ul>
+<p>安装：<code>pip install -r requirements.txt</code></p>
+<h2 id="_6">使用</h2>
+<ol>
+<li>将案件材料放入案件工作区 <code>01_原始案情材料/</code></li>
+<li>告知 Agent 开始法律类案检索</li>
+<li>按工作流逐步执行，关键节点需用户确认</li>
+</ol>
+<h2 id="_7">有限自主模式</h2>
+<ul>
+<li>AI 自主完成：材料读取、案情分析、公开检索、候选筛选、原文摘录</li>
+<li>用户确认：争议焦点、检索方向、案例选择、数据库操作、Word 生成、归档</li>
+</ul>
+<h2 id="_8">版本</h2>
+<p>见 <code>../VERSION</code></p>
+</div>
+</main>
+<footer class="site-footer"><div class="container">
+  <span><strong>刘明杰</strong> · 学号 226030105008 · 人工智能大模型应用（AI for Social Science） · 2026 秋季 · 更新于 2026-12-23</span>
+  <span>本站为课程作业展示 · <a href="https://haichaozheng.github.io/ai4s-showcase/intro.html" target="_blank" rel="noopener">课程官方主页 &#8599;</a></span>
+</div></footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

@@ -21,7 +21,7 @@
   <div class="doc-crumb"><a href="../index.html">首页</a> / 工具栈汇总</div>
   <h1>个人科研工具栈汇总</h1>
   <blockquote><strong>阶段成果二（W8，15%）</strong>：覆盖文献检索、综述、空缺识别、假设构建、方法设计等环节的个人工具栈，其中至少 2 个为自设计工具。</blockquote>
-  <p>当前已构建 <strong>3 个自设计工具</strong>，覆盖文献智能与选题两大模块。工具栈遵循统一原则：<strong>人判断、AI 执行</strong>；关键闸口人工裁决；全过程留痕可审计。</p>
+  <p>当前已公开 <strong>10 个自设计工具</strong>，覆盖文献检索、综述、研究空缺、仿真、期限管理、案件梳理、类案检索、法律文书和财税法学习。工具栈遵循统一原则：<strong>人判断、AI 执行</strong>；关键闸口人工裁决；全过程留痕可审计。</p>
   <div style="margin:28px 0;padding:20px;background:var(--surface);border:1px solid var(--border);border-radius:10px">
   <h2 style="margin-top:0">my-paper-search <span class="tl-meta">文献智能 · 检索 · W2 · v1.2.0</span></h2>
   <p>多源文献检索 Skill：arXiv / OpenAlex / Google Scholar（占位）/ Web of Science，输出带 query / source / retrieved_at 留痕列的 CSV，并生成多源覆盖对比。</p>
@@ -40,6 +40,48 @@
   <p><strong>源码路径：</strong><code>tools-stack/gap-analysis/</code></p>
   <ol class="arch-list"><li>orchestrator：编排识别链、守末端闸口（无 edit 权限）</li><li>gap-extractor：三层扫描 + M&K 六类型标注（只读）</li><li>gap-verifier：三档判定 + 最近邻差异对比</li><li>gap-scout：四维结论 + MVR；audit-scribe：唯一写权限</li></ol>
   <p><a href="tool-gap-analysis.html">查看完整说明 &#8599;</a></p>
+</div><div style="margin:28px 0;padding:20px;background:var(--surface);border:1px solid var(--border);border-radius:10px">
+  <h2 style="margin-top:0">CaseDeadlineReminder <span class="tl-meta">法律实务 · 期限管理 · 课外 · v1.5</span></h2>
+  <p>从 PDF、DOCX 和图片中提取日期，按规则推演期限，并提供本地提醒、原文预览、邮件留痕和备份恢复。</p>
+  <p><strong>源码路径：</strong><code>tools-stack/case-deadline-reminder/</code></p>
+  <ol class="arch-list"><li>材料层：PDF / Word / 图片文本提取与本地 OCR</li><li>推演层：日期抽取、可编辑规则和节假日顺延提示</li><li>提醒层：托盘常驻、强提醒队列和可选邮件</li><li>安全层：本地数据库、脱敏备份和失败自动降级</li></ol>
+  <p><a href="tool-case-deadline-reminder.html">查看完整说明 &#8599;</a></p>
+</div><div style="margin:28px 0;padding:20px;background:var(--surface);border:1px solid var(--border);border-radius:10px">
+  <h2 style="margin-top:0">标书制作 Skill <span class="tl-meta">法律实务 · 文档工程 · 课外 · v1.0</span></h2>
+  <p>将招标文件、Word 模板、历史材料和本次项目事实按角色绑定，生成 source map、结构化计划、可编辑 DOCX 和质量门禁。</p>
+  <p><strong>源码路径：</strong><code>tools-stack/bid-writer-skill/</code></p>
+  <ol class="arch-list"><li>绑定层：显式声明模板、要求、历史材料和输出角色</li><li>证据层：source map 与原位留空符坐标</li><li>生成层：bid_plan.yaml 驱动的 DOCX 组装</li><li>质量层：事实来源、防串稿、待确认项和合规复核</li></ol>
+  <p><a href="tool-bid-writer-skill.html">查看完整说明 &#8599;</a></p>
+</div><div style="margin:28px 0;padding:20px;background:var(--surface);border:1px solid var(--border);border-radius:10px">
+  <h2 style="margin-top:0">案件梳理工作平台 <span class="tl-meta">法律研究 · 证据整理 · 课外 · v1.0</span></h2>
+  <p>把混合证据安全复制到案件目录，完成增量清洗、时间线、病灶侦查，并生成可离线打开的单文件 HTML 工作台。</p>
+  <p><strong>源码路径：</strong><code>tools-stack/case-review-platform/</code></p>
+  <ol class="arch-list"><li>归档层：只读源文件、哈希去重和同名冲突另存</li><li>清洗层：多格式文本与时间线增量处理</li><li>侦查层：规则与可选模型识别时间、金额和事实冲突</li><li>交付层：离线 HTML、人工标记和可回指原始证据</li></ol>
+  <p><a href="tool-case-review-platform.html">查看完整说明 &#8599;</a></p>
+</div><div style="margin:28px 0;padding:20px;background:var(--surface);border:1px solid var(--border);border-radius:10px">
+  <h2 style="margin-top:0">legal-case-research <span class="tl-meta">法学研究 · 类案检索 · 课外 · v1.0</span></h2>
+  <p>从案情材料提炼争议焦点，执行分层类案检索、真实性核验、原文摘录、Word 报告和长期案例知识管理。</p>
+  <p><strong>源码路径：</strong><code>tools-stack/legal-case-research/</code></p>
+  <ol class="arch-list"><li>输入层：案情材料与人工确认的争议焦点</li><li>检索层：公开检索、付费库审批和候选筛选</li><li>核验层：来源、案号、裁判原文与摘录边界</li><li>归档层：结构化案件记录、日志和长期知识条目</li></ol>
+  <p><a href="tool-legal-case-research.html">查看完整说明 &#8599;</a></p>
+</div><div style="margin:28px 0;padding:20px;background:var(--surface);border:1px solid var(--border);border-radius:10px">
+  <h2 style="margin-top:0">lawyer-letter-skill <span class="tl-meta">法律实务 · 争议文书 · 课外 · v1.0</span></h2>
+  <p>按案件初始化、材料解析、事实与证据、法律分析、金额核验、策略、生成、质检和归档十阶段完成商事律师函。</p>
+  <p><strong>源码路径：</strong><code>tools-stack/lawyer-letter-skill/</code></p>
+  <ol class="arch-list"><li>事实层：来源标记、证明程度和案件隔离</li><li>计算层：Python Decimal 独立金额核验</li><li>策略层：先确认发函目标、权利边界和风险</li><li>文书层：人工确认后生成 DOCX 并独立质检</li></ol>
+  <p><a href="tool-lawyer-letter-skill.html">查看完整说明 &#8599;</a></p>
+</div><div style="margin:28px 0;padding:20px;background:var(--surface);border:1px solid var(--border);border-radius:10px">
+  <h2 style="margin-top:0">财税法实战学习工作台 <span class="tl-meta">法学学习 · 知识管理 · 课外 · v2.0</span></h2>
+  <p>以理论、争议与非诉、知识图谱组织财税法讲义，支持离线阅读、四色高亮、自测和本地学习留痕。</p>
+  <p><strong>源码路径：</strong><code>tools-stack/tax-law-study/</code></p>
+  <ol class="arch-list"><li>内容层：四板块、十六模块与权威来源分级</li><li>交互层：目录、知识图谱、自测与复述</li><li>学习层：浏览器本地高亮、进度与 JSON 备份</li><li>构建层：JSON 数据源生成离线 bundle</li></ol>
+  <p><a href="tool-tax-law-study.html">查看完整说明 &#8599;</a></p>
+</div><div style="margin:28px 0;padding:20px;background:var(--surface);border:1px solid var(--border);border-radius:10px">
+  <h2 style="margin-top:0">legal-academic-paper <span class="tl-meta">法学研究 · 论文写作 · 课外 · v1.0</span></h2>
+  <p>面向中国法学论文，区分法源、裁判、学理与事实，先建立来源台账和论证边界，再进行写作、引证核验与模拟评审。</p>
+  <p><strong>源码路径：</strong><code>tools-stack/legal-academic-paper/</code></p>
+  <ol class="arch-list"><li>问题层：研究对象、法域、时间和贡献边界</li><li>来源层：规范性文件、案例、学理与事实台账</li><li>论证层：问题、规范、分歧、论证、反例、结论</li><li>审查层：主张与来源一致、不可推出部分和引注</li></ol>
+  <p><a href="tool-legal-academic-paper.html">查看完整说明 &#8599;</a></p>
 </div>
   <h2>待补模块</h2>
   <ul>

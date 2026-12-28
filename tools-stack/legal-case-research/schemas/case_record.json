@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://legal-research.local/schemas/case_record.json",
+  "title": "案例数据记录",
+  "description": "案例知识库中的单条案例记录，用于归档和索引",
+  "type": "object",
+  "required": [
+    "案例编号",
+    "案名",
+    "法院",
+    "案号",
+    "日期",
+    "领域",
+    "争议焦点",
+    "关键词",
+    "参考价值",
+    "核验状态",
+    "来源链接"
+  ],
+  "properties": {
+    "案例编号": {
+      "type": "string",
+      "description": "全局唯一编号，格式：领域-C序号，如 公司法-C001",
+      "pattern": "^(公司法|合同法|金融商事|侵权法|民事诉讼|其他)-C\\d{3,}$"
+    },
+    "案名": {
+      "type": "string",
+      "description": "案件名称",
+      "minLength": 1
+    },
+    "法院": {
+      "type": "string",
+      "description": "审理法院",
+      "minLength": 1
+    },
+    "案号": {
+      "type": "string",
+      "description": "案号",
+      "minLength": 1
+    },
+    "日期": {
+      "type": "string",
+      "description": "裁判日期，格式 YYYY-MM-DD 或 YYYY-MM-DD/YYYY-MM-DD",
+      "minLength": 1
+    },
+    "领域": {
+      "type": "string",
+      "description": "法律领域",
+      "enum": ["公司法", "合同法", "金融商事", "侵权法", "民事诉讼", "其他"]
+    },
+    "争议焦点": {
+      "type": "array",
+      "description": "争议焦点列表",
+      "items": {"type": "string"},
+      "minItems": 1
+    },
+    "关键词": {
+      "type": "array",
+      "description": "检索关键词",
+      "items": {"type": "string"}
+    },
+    "裁判规则": {
+      "type": "string",
+      "description": "法院确立的裁判规则概括"
+    },
+    "参考价值": {
+      "type": "string",
+      "description": "对本案的参考价值",
+      "enum": ["直接裁判依据型", "事实参照型", "法律解释型", "论证方法型", "反向参考型"]
+    },
+    "原文位置": {
+      "type": "string",
+      "description": "裁判原文位置标注（页码、段落）"
+    },
+    "来源链接": {
+      "type": "string",
+      "description": "原始来源链接"
+    },
+    "文件路径": {
+      "type": "string",
+      "description": "全文文件在知识库中的相对路径"
+    },
+    "核验状态": {
+      "type": "string",
+      "description": "真实性核验状态",
+      "enum": ["已核验", "部分核验", "待核验", "无法核验"]
+    },
+    "关联案件": {
+      "type": "array",
+      "description": "引用此案例的案件列表",
+      "items": {"type": "string"}
+    },
+    "法院观点概括": {
+      "type": "string",
+      "description": "法院观点概括"
+    },
+    "裁判原文摘录": {
+      "type": "string",
+      "description": "对应裁判原文摘录"
+    },
+    "基本事实": {
+      "type": "string",
+      "description": "基本案件事实概括"
+    },
+    "规范依据": {
+      "type": "array",
+      "description": "引用的法律条文、司法解释",
+      "items": {"type": "string"}
+    },
+    "入库时间": {
+      "type": "string",
+      "format": "date-time",
+      "description": "归档入库时间"
+    }
+  },
+  "additionalProperties": false
+}

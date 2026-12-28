@@ -1,0 +1,117 @@
+schema_version: 1
+output: ../04_交付/投标文件-草稿.docx
+
+document:
+  title: 某某项目诉讼全流程代理
+  doc_kind: 投 标 文 件
+  copy_label: （副本）
+  bidder: 示例律师事务所
+  representative: ""
+  date: 2026年12月18日
+
+style:
+  fonts:
+    body_east_asia: 宋体
+    body_latin: Times New Roman
+    body_size_pt: 12
+    heading_east_asia: 黑体
+    heading_latin: Times New Roman
+    heading_sizes_pt:
+      "1": 18
+      "2": 15
+      "3": 13
+    table_size_pt: 10.5
+
+toc:
+  enabled: true
+  levels: 2
+  title: 目录
+  placeholder: 打开文档后更新目录
+
+footer:
+  enabled: true
+  prefix: ""
+  suffix: ""
+
+sections:
+  - level: 1
+    title: 一、投标函及投标函附录
+    page_break_before: true
+    blocks:
+      - type: subheading
+        text: （一）投标函
+        level: 2
+      - type: paragraph
+        text: 致：某某采购人
+        align: left
+      - type: paragraph
+        text: 我方已认真研究招标文件，愿以人民币{{待确认:最终报价大小写}}的投标报价承接本项目。
+        first_line_indent_chars: 2
+        source_refs: ["requirements_01:T5R1C1"]
+      - type: paragraph
+        runs:
+          - text: "投标人："
+            bold: true
+          - text: 示例律师事务所
+        align: right
+      - type: paragraph
+        text: 2026年12月18日
+        align: right
+
+  - level: 1
+    title: 二、项目服务团队配置
+    page_break_before: true
+    blocks:
+      - type: paragraph
+        text: 本项目拟派团队如下：
+        first_line_indent_chars: 2
+      - type: table
+        headers: [序号, 项目角色, 姓名, 职务]
+        rows:
+          - ["1", "项目负责人", "李宝山", "合伙人"]
+          - ["2", "主办律师", "崔梅楠", "资深律师"]
+        widths_cm: [1.5, 4.0, 3.2, 4.0]
+        first_col_bold: true
+        source_refs: ["bid_points_02:T0R1C1"]
+      - type: resume
+        names: [李宝山, 崔梅楠]
+        page_break_between: true
+
+  - level: 1
+    title: 三、资格审查资料
+    page_break_before: true
+    blocks:
+      - type: subheading
+        text: （一）律师事务所执业许可证
+        level: 2
+      - type: images
+        items:
+          - asset_id: firm_practice_license_main
+            width_cm: 15.5
+            align: center
+            caption: 律师事务所执业许可证
+
+  - level: 1
+    title: 四、项目实施方案
+    page_break_before: true
+    blocks:
+      - type: subheading
+        text: （一）项目理解认识与重难点
+        level: 2
+      - type: paragraph
+        text: 本所将围绕请求权基础、证据链、财产保全和执行回款设计全流程方案。
+        first_line_indent_chars: 2
+      - type: subheading
+        text: （二）服务内容
+        level: 2
+      - type: paragraph
+        text: 服务范围以本次招标文件及澄清答疑为准；未确认事项使用“待确认”标记。
+        first_line_indent_chars: 2
+
+  - level: 1
+    title: 五、其他材料
+    page_break_before: true
+    blocks:
+      - type: paragraph
+        text: 本所将按招标文件要求提交廉洁、保密、利益冲突检索与回避承诺等材料。
+        first_line_indent_chars: 2

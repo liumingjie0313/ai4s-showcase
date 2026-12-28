@@ -34,7 +34,7 @@
     <div class="hero-stats">
       <div class="stat"><span class="stat-num">7<small>/9</small></span><span class="stat-label">周次完成</span></div>
       <div class="stat"><span class="stat-num">100<small>%</small></span><span class="stat-label">阶段成果一</span></div>
-      <div class="stat"><span class="stat-num">3</span><span class="stat-label">自设计工具</span></div>
+      <div class="stat"><span class="stat-num">10</span><span class="stat-label">自设计工具</span></div>
       <div class="stat"><span class="stat-num">5</span><span class="stat-label">科研模块</span></div>
     </div>
   </div>
@@ -208,8 +208,8 @@
     <span class="ms-weight">15%</span>
     <h3>个人科研工具栈汇总</h3>
     <span class="badge in_progress">In Progress</span>
-    <p class="ms-desc">覆盖科研全流程的个人工具栈，至少 2 个自设计工具并给出仓库说明。当前已构建 3 个可运行工具，汇总文档与 LangGraph 系统待补。</p>
-    <div class="progress"><span style="width:40%"></span></div>
+    <p class="ms-desc">覆盖文献检索、综述、研究设计、仿真、法律实务与知识管理的个人工具栈。当前已公开 10 个自设计工具，LangGraph 系统仍待补。</p>
+    <div class="progress"><span style="width:80%"></span></div>
   </div>
   <div class="card-grid"><div class="card">
   <h3>自设计工具① · my-paper-search</h3><p>多源检索 Skill，带留痕 CSV 与覆盖率对比</p>
@@ -221,8 +221,11 @@
   <h3>附 · gap-analysis 多智能体</h3><p>1 主 + 4 子，六类型识别 + 三档核验</p>
   <div class="card-foot"><span class="badge completed">Completed</span><a class="more" href="docs/tool-gap-analysis.html">查看 &#8599;</a></div>
 </div><div class="card">
-  <h3>工具栈架构汇总</h3><p>模块映射与依赖关系整理中</p>
-  <div class="card-foot"><span class="badge in_progress">In Progress</span><a class="more" href="docs/tools-stack.html">查看 &#8599;</a></div>
+  <h3>工具栈架构汇总</h3><p>10 个自设计工具的模块映射、公开源码与架构说明</p>
+  <div class="card-foot"><span class="badge completed">Completed</span><a class="more" href="docs/tools-stack.html">查看 &#8599;</a></div>
+</div><div class="card">
+  <h3>公开个人 AI 工具包</h3><p>7 项法律、文档与知识工作台完成脱敏并进入仓库</p>
+  <div class="card-foot"><span class="badge completed">Completed</span><a class="more" href="docs/personal-ai-tools.html">查看 &#8599;</a></div>
 </div><div class="card placeholder">
   <h3>LangGraph 科研智能体</h3><p>待更新（W8 补齐）</p><span class="badge pending">Pending</span>
 </div></div>
@@ -246,8 +249,11 @@
 </div><div class="card placeholder">
   <h3>论文评审 Skill</h3><p>待更新（五维模拟评审）</p><span class="badge pending">Pending</span>
 </div><div class="card">
-  <h3>工具栈仓库</h3><p>本站即展示仓库，GitHub Pages 部署中</p>
-  <div class="card-foot"><span class="badge in_progress">In Progress</span><a class="more" href="docs/tools-stack.html">查看 &#8599;</a></div>
+  <h3>工具栈仓库</h3><p>课程工具与 7 项脱敏个人工具均已公开，GitHub Pages 同步</p>
+  <div class="card-foot"><span class="badge completed">Completed</span><a class="more" href="docs/tools-stack.html">查看 &#8599;</a></div>
+</div><div class="card">
+  <h3>AI 工具作业报告</h3><p>Markdown、打印友好 HTML 与 16 页 PDF 已生成</p>
+  <div class="card-foot"><span class="badge completed">Completed</span><a class="more" href="portfolio/ai-tools-report/index.html">查看 &#8599;</a></div>
 </div><div class="card">
   <h3>反思报告 + 方法论重构图</h3><p>待更新（完整版 W9 补齐）</p>
   <div class="card-foot"><span class="badge pending">Pending</span><a class="more" href="index.html#overview">查看 &#8599;</a></div>
@@ -255,7 +261,7 @@
 </section><section id="tools" class="container">
   <div class="section-kicker">Tool Stack</div>
   <h2 class="section-title">个人 AI4S 工具栈 · 自设计工具库</h2>
-  <p class="section-desc">覆盖科研全流程的工具栈，含 3 个自设计工具（均附源码与架构说明）。详见 <a href="docs/tools-stack.html">工具栈架构汇总 &#8599;</a>。</p>
+  <p class="section-desc">覆盖科研、仿真与法律研究流程的工具栈，含 10 个自设计工具（均附源码或公开说明）。详见 <a href="docs/tools-stack.html">工具栈架构汇总 &#8599;</a>。</p>
   <div class="card-grid"><div class="card">
   <h3>my-paper-search <span class="tl-meta">v1.2.0 · Skill</span></h3>
   <p>多源文献检索 Skill：arXiv / OpenAlex / Google Scholar（占位）/ Web of Science，输出带 query / source / retrieved_at 留痕列的 CSV，并生成多源覆盖对比。</p>
@@ -268,6 +274,34 @@
   <h3>gap-analysis <span class="tl-meta">v1.0 · Multi-Agent</span></h3>
   <p>研究空白识别多智能体系统：1 主编 + 4 子角色沿「抽取→核验→侦察」链运行，末端闸口硬停逐条裁决，产出带证据锚点的 Gap 证据表。</p>
   <div class="card-foot"><span class="badge completed">Completed</span><a class="more" href="docs/tool-gap-analysis.html">架构说明 &#8599;</a></div>
+</div><div class="card">
+  <h3>CaseDeadlineReminder <span class="tl-meta">v1.5 · Desktop App</span></h3>
+  <p>从 PDF、DOCX 和图片中提取日期，按规则推演期限，并提供本地提醒、原文预览、邮件留痕和备份恢复。</p>
+  <div class="card-foot"><span class="badge completed">Completed</span><a class="more" href="docs/tool-case-deadline-reminder.html">架构说明 &#8599;</a></div>
+</div><div class="card">
+  <h3>标书制作 Skill <span class="tl-meta">v1.0 · Skill</span></h3>
+  <p>将招标文件、Word 模板、历史材料和本次项目事实按角色绑定，生成 source map、结构化计划、可编辑 DOCX 和质量门禁。</p>
+  <div class="card-foot"><span class="badge completed">Completed</span><a class="more" href="docs/tool-bid-writer-skill.html">架构说明 &#8599;</a></div>
+</div><div class="card">
+  <h3>案件梳理工作平台 <span class="tl-meta">v1.0 · Skill + Python</span></h3>
+  <p>把混合证据安全复制到案件目录，完成增量清洗、时间线、病灶侦查，并生成可离线打开的单文件 HTML 工作台。</p>
+  <div class="card-foot"><span class="badge completed">Completed</span><a class="more" href="docs/tool-case-review-platform.html">架构说明 &#8599;</a></div>
+</div><div class="card">
+  <h3>legal-case-research <span class="tl-meta">v1.0 · Skill</span></h3>
+  <p>从案情材料提炼争议焦点，执行分层类案检索、真实性核验、原文摘录、Word 报告和长期案例知识管理。</p>
+  <div class="card-foot"><span class="badge completed">Completed</span><a class="more" href="docs/tool-legal-case-research.html">架构说明 &#8599;</a></div>
+</div><div class="card">
+  <h3>lawyer-letter-skill <span class="tl-meta">v1.0 · Skill</span></h3>
+  <p>按案件初始化、材料解析、事实与证据、法律分析、金额核验、策略、生成、质检和归档十阶段完成商事律师函。</p>
+  <div class="card-foot"><span class="badge completed">Completed</span><a class="more" href="docs/tool-lawyer-letter-skill.html">架构说明 &#8599;</a></div>
+</div><div class="card">
+  <h3>财税法实战学习工作台 <span class="tl-meta">v2.0 · Static Web App</span></h3>
+  <p>以理论、争议与非诉、知识图谱组织财税法讲义，支持离线阅读、四色高亮、自测和本地学习留痕。</p>
+  <div class="card-foot"><span class="badge completed">Completed</span><a class="more" href="docs/tool-tax-law-study.html">架构说明 &#8599;</a></div>
+</div><div class="card">
+  <h3>legal-academic-paper <span class="tl-meta">v1.0 · Skill</span></h3>
+  <p>面向中国法学论文，区分法源、裁判、学理与事实，先建立来源台账和论证边界，再进行写作、引证核验与模拟评审。</p>
+  <div class="card-foot"><span class="badge completed">Completed</span><a class="more" href="docs/tool-legal-academic-paper.html">架构说明 &#8599;</a></div>
 </div><div class="card placeholder">
   <h3>＋ 你的下一个工具</h3><p>工具栈持续扩充中：W8 将补入 LangGraph 科研智能体系统。</p><span class="badge pending">Pending</span></div></div>
 </section>

@@ -599,9 +599,9 @@
       "week": "W8",
       "weight": "15%",
       "status": "in_progress",
-      "progress": 40,
+      "progress": 80,
       "title": "个人科研工具栈汇总",
-      "desc": "覆盖科研全流程的个人工具栈，至少 2 个自设计工具并给出仓库说明。当前已构建 3 个可运行工具，汇总文档与 LangGraph 系统待补。",
+      "desc": "覆盖文献检索、综述、研究设计、仿真、法律实务与知识管理的个人工具栈。当前已公开 10 个自设计工具，LangGraph 系统仍待补。",
       "cards": [
         {
           "title": "自设计工具① · my-paper-search",
@@ -623,9 +623,15 @@
         },
         {
           "title": "工具栈架构汇总",
-          "status": "in_progress",
-          "note": "模块映射与依赖关系整理中",
+          "status": "completed",
+          "note": "10 个自设计工具的模块映射、公开源码与架构说明",
           "page": "docs/tools-stack.html"
+        },
+        {
+          "title": "公开个人 AI 工具包",
+          "status": "completed",
+          "note": "7 项法律、文档与知识工作台完成脱敏并进入仓库",
+          "page": "docs/personal-ai-tools.html"
         },
         {
           "title": "LangGraph 科研智能体",
@@ -671,9 +677,15 @@
         },
         {
           "title": "工具栈仓库",
-          "status": "in_progress",
-          "note": "本站即展示仓库，GitHub Pages 部署中",
+          "status": "completed",
+          "note": "课程工具与 7 项脱敏个人工具均已公开，GitHub Pages 同步",
           "page": "docs/tools-stack.html"
+        },
+        {
+          "title": "AI 工具作业报告",
+          "status": "completed",
+          "note": "Markdown、打印友好 HTML 与 16 页 PDF 已生成",
+          "page": "portfolio/ai-tools-report/index.html"
         },
         {
           "title": "反思报告 + 方法论重构图",
@@ -738,6 +750,132 @@
       ],
       "path": "tools-stack/gap-analysis/",
       "page": "docs/tool-gap-analysis.html"
+    },
+    {
+      "id": "case-deadline-reminder",
+      "name": "CaseDeadlineReminder",
+      "version": "1.5",
+      "type": "Desktop App",
+      "module": "法律实务 · 期限管理",
+      "status": "completed",
+      "week": "课外",
+      "desc": "从 PDF、DOCX 和图片中提取日期，按规则推演期限，并提供本地提醒、原文预览、邮件留痕和备份恢复。",
+      "arch": [
+        "材料层：PDF / Word / 图片文本提取与本地 OCR",
+        "推演层：日期抽取、可编辑规则和节假日顺延提示",
+        "提醒层：托盘常驻、强提醒队列和可选邮件",
+        "安全层：本地数据库、脱敏备份和失败自动降级"
+      ],
+      "path": "tools-stack/case-deadline-reminder/",
+      "page": "docs/tool-case-deadline-reminder.html"
+    },
+    {
+      "id": "bid-writer-skill",
+      "name": "标书制作 Skill",
+      "version": "1.0",
+      "type": "Skill",
+      "module": "法律实务 · 文档工程",
+      "status": "completed",
+      "week": "课外",
+      "desc": "将招标文件、Word 模板、历史材料和本次项目事实按角色绑定，生成 source map、结构化计划、可编辑 DOCX 和质量门禁。",
+      "arch": [
+        "绑定层：显式声明模板、要求、历史材料和输出角色",
+        "证据层：source map 与原位留空符坐标",
+        "生成层：bid_plan.yaml 驱动的 DOCX 组装",
+        "质量层：事实来源、防串稿、待确认项和合规复核"
+      ],
+      "path": "tools-stack/bid-writer-skill/",
+      "page": "docs/tool-bid-writer-skill.html"
+    },
+    {
+      "id": "case-review-platform",
+      "name": "案件梳理工作平台",
+      "version": "1.0",
+      "type": "Skill + Python",
+      "module": "法律研究 · 证据整理",
+      "status": "completed",
+      "week": "课外",
+      "desc": "把混合证据安全复制到案件目录，完成增量清洗、时间线、病灶侦查，并生成可离线打开的单文件 HTML 工作台。",
+      "arch": [
+        "归档层：只读源文件、哈希去重和同名冲突另存",
+        "清洗层：多格式文本与时间线增量处理",
+        "侦查层：规则与可选模型识别时间、金额和事实冲突",
+        "交付层：离线 HTML、人工标记和可回指原始证据"
+      ],
+      "path": "tools-stack/case-review-platform/",
+      "page": "docs/tool-case-review-platform.html"
+    },
+    {
+      "id": "legal-case-research",
+      "name": "legal-case-research",
+      "version": "1.0",
+      "type": "Skill",
+      "module": "法学研究 · 类案检索",
+      "status": "completed",
+      "week": "课外",
+      "desc": "从案情材料提炼争议焦点，执行分层类案检索、真实性核验、原文摘录、Word 报告和长期案例知识管理。",
+      "arch": [
+        "输入层：案情材料与人工确认的争议焦点",
+        "检索层：公开检索、付费库审批和候选筛选",
+        "核验层：来源、案号、裁判原文与摘录边界",
+        "归档层：结构化案件记录、日志和长期知识条目"
+      ],
+      "path": "tools-stack/legal-case-research/",
+      "page": "docs/tool-legal-case-research.html"
+    },
+    {
+      "id": "lawyer-letter-skill",
+      "name": "lawyer-letter-skill",
+      "version": "1.0",
+      "type": "Skill",
+      "module": "法律实务 · 争议文书",
+      "status": "completed",
+      "week": "课外",
+      "desc": "按案件初始化、材料解析、事实与证据、法律分析、金额核验、策略、生成、质检和归档十阶段完成商事律师函。",
+      "arch": [
+        "事实层：来源标记、证明程度和案件隔离",
+        "计算层：Python Decimal 独立金额核验",
+        "策略层：先确认发函目标、权利边界和风险",
+        "文书层：人工确认后生成 DOCX 并独立质检"
+      ],
+      "path": "tools-stack/lawyer-letter-skill/",
+      "page": "docs/tool-lawyer-letter-skill.html"
+    },
+    {
+      "id": "tax-law-study",
+      "name": "财税法实战学习工作台",
+      "version": "2.0",
+      "type": "Static Web App",
+      "module": "法学学习 · 知识管理",
+      "status": "completed",
+      "week": "课外",
+      "desc": "以理论、争议与非诉、知识图谱组织财税法讲义，支持离线阅读、四色高亮、自测和本地学习留痕。",
+      "arch": [
+        "内容层：四板块、十六模块与权威来源分级",
+        "交互层：目录、知识图谱、自测与复述",
+        "学习层：浏览器本地高亮、进度与 JSON 备份",
+        "构建层：JSON 数据源生成离线 bundle"
+      ],
+      "path": "tools-stack/tax-law-study/",
+      "page": "docs/tool-tax-law-study.html"
+    },
+    {
+      "id": "legal-academic-paper",
+      "name": "legal-academic-paper",
+      "version": "1.0",
+      "type": "Skill",
+      "module": "法学研究 · 论文写作",
+      "status": "completed",
+      "week": "课外",
+      "desc": "面向中国法学论文，区分法源、裁判、学理与事实，先建立来源台账和论证边界，再进行写作、引证核验与模拟评审。",
+      "arch": [
+        "问题层：研究对象、法域、时间和贡献边界",
+        "来源层：规范性文件、案例、学理与事实台账",
+        "论证层：问题、规范、分歧、论证、反例、结论",
+        "审查层：主张与来源一致、不可推出部分和引注"
+      ],
+      "path": "tools-stack/legal-academic-paper/",
+      "page": "docs/tool-legal-academic-paper.html"
     }
   ],
   "pages": [
@@ -848,6 +986,54 @@
       "title": "W7 · dsh 插件与谢林模型仿真",
       "source": "week7/README.md",
       "crumb": "项目之旅 / W7"
+    },
+    {
+      "file": "personal-ai-tools",
+      "title": "公开个人 AI 工具包 · 脱敏说明",
+      "source": "tools-stack/README.md",
+      "crumb": "工具栈 / 个人工具"
+    },
+    {
+      "file": "tool-case-deadline-reminder",
+      "title": "CaseDeadlineReminder · 案件期限提醒",
+      "source": "tools-stack/case-deadline-reminder/README.md",
+      "crumb": "工具栈 / 法律实务"
+    },
+    {
+      "file": "tool-bid-writer-skill",
+      "title": "标书制作 Skill · 可审计文档工程",
+      "source": "tools-stack/bid-writer-skill/README.md",
+      "crumb": "工具栈 / 法律实务"
+    },
+    {
+      "file": "tool-case-review-platform",
+      "title": "案件梳理工作平台 · 离线证据工作台",
+      "source": "tools-stack/case-review-platform/README.md",
+      "crumb": "工具栈 / 法律研究"
+    },
+    {
+      "file": "tool-legal-case-research",
+      "title": "legal-case-research · 类案检索与核验",
+      "source": "tools-stack/legal-case-research/README.md",
+      "crumb": "工具栈 / 法学研究"
+    },
+    {
+      "file": "tool-lawyer-letter-skill",
+      "title": "lawyer-letter-skill · 商事律师函工作流",
+      "source": "tools-stack/lawyer-letter-skill/README.md",
+      "crumb": "工具栈 / 法律实务"
+    },
+    {
+      "file": "tool-tax-law-study",
+      "title": "财税法实战学习工作台 · 离线知识树",
+      "source": "tools-stack/tax-law-study/README.md",
+      "crumb": "工具栈 / 法学学习"
+    },
+    {
+      "file": "tool-legal-academic-paper",
+      "title": "legal-academic-paper · 中国法学论文工作流",
+      "source": "tools-stack/legal-academic-paper/README.md",
+      "crumb": "工具栈 / 法学研究"
     }
   ]
 }

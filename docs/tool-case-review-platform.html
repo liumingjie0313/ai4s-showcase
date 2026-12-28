@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="人工智能大模型应用 · AI for Social Science · 课程作业展示 · 刘明杰（学号 226030105008）">
+<meta name="author" content="刘明杰">
+<title>案件梳理工作平台 · 离线证据工作台 · 刘明杰 · AI4S 个人工具栈与科研产出</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+  <a class="brand" href="../index.html">刘明杰 · AI4S Portfolio<small>226030105008 · AI FOR SOCIAL SCIENCE · 2026 FALL</small></a>
+  <nav class="nav" id="site-nav"><a href="../index.html#overview">研究概览</a><a href="../index.html#timeline">项目之旅</a><a href="../index.html#milestone-1">阶段成果一</a><a href="../index.html#milestone-2">阶段成果二</a><a href="../index.html#milestone-final">期末报告</a><a href="../index.html#tools">工具栈</a></nav>
+  <button class="menu-toggle theme-toggle" aria-label="展开导航" title="导航">&#9776;</button>
+  <button class="theme-toggle" aria-label="切换主题" title="切换深浅色">&#9790;</button>
+</div></header>
+<main class="doc" class="doc-shell">
+<div class="container">
+  <a class="back-link" href="../index.html">&#8592; 返回首页</a>
+  <div class="doc-crumb"><a href="../index.html">首页</a> / 工具栈 / 法律研究</div>
+  <h1 id="_1">案件梳理工作平台</h1>
+<p>把 PDF、Word、图片、聊天记录等材料安全复制到案件目录，完成增量清洗、时间线抽取、病灶侦查，并生成可离线打开的单文件 HTML 工作台。</p>
+<h2 id="_2">公开范围</h2>
+<p>本目录保留 Skill、<code>run.py</code>、<code>src/</code>、规则、通用模板和操作文档。未上传任何真实案件目录、<code>cases/</code> 运行数据、日志、OCR/LLM 凭据或 <code>.venv</code>。</p>
+<h2 id="_3">最小运行</h2>
+<div class="codehilite"><pre><span></span><code>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+.venv/bin/pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+.venv/bin/python<span class="w"> </span>run.py<span class="w"> </span>--help
+</code></pre></div>
+
+<p>处理私有材料时，建议先建立一个独立测试案件：</p>
+<div class="codehilite"><pre><span></span><code>.venv/bin/python<span class="w"> </span>run.py<span class="w"> </span>--auto<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--case<span class="w"> </span><span class="s2">"本地测试案件"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--source<span class="w"> </span><span class="s2">"/绝对路径/已脱敏测试材料"</span>
+</code></pre></div>
+
+<p>平台只复制输入，不移动、删除或改名源文件。配置了云端 OCR 或大模型时，材料可能发送到相应服务；纯本地处理需显式选择本地 OCR 且不配置 LLM Key。</p>
+</div>
+</main>
+<footer class="site-footer"><div class="container">
+  <span><strong>刘明杰</strong> · 学号 226030105008 · 人工智能大模型应用（AI for Social Science） · 2026 秋季 · 更新于 2026-12-23</span>
+  <span>本站为课程作业展示 · <a href="https://haichaozheng.github.io/ai4s-showcase/intro.html" target="_blank" rel="noopener">课程官方主页 &#8599;</a></span>
+</div></footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

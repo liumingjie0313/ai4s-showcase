@@ -1,0 +1,34 @@
+# 示例：将本项目招标要点转成可复用的质量门禁配置
+banned_strings:
+  - 四川信托【第二次】投标文件
+  - 巴中恩阳机场快速通道
+  - 光明食品集团外聘律师库
+required_headings:
+  - 一、投标函及投标函附录
+  - 二、项目服务团队配置
+  - 三、资格审查资料
+  - 四、项目实施方案
+  - 五、其他材料
+required_strings:
+  - 示例律师事务所
+required_keywords_by_heading:
+  四、项目实施方案:
+    - 项目理解认识与重难点
+    - 服务内容
+expected_headings_by_level:
+  "1": 5
+max_placeholders: 0
+max_date_placeholders: 5
+max_pending_confirmations: 10
+max_blank_table_cells: 30
+min_tables: 1
+min_media_files: 3
+min_sections: 2
+require_toc: true
+require_update_fields: true
+require_footer_page_field: true
+require_cant_split: true
+require_repeat_header: false
+forbid_tracked_changes: true
+forbid_comments: true
+forbid_hidden_text: true

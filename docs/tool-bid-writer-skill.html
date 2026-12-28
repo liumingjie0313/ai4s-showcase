@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="人工智能大模型应用 · AI for Social Science · 课程作业展示 · 刘明杰（学号 226030105008）">
+<meta name="author" content="刘明杰">
+<title>标书制作 Skill · 可审计文档工程 · 刘明杰 · AI4S 个人工具栈与科研产出</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+  <a class="brand" href="../index.html">刘明杰 · AI4S Portfolio<small>226030105008 · AI FOR SOCIAL SCIENCE · 2026 FALL</small></a>
+  <nav class="nav" id="site-nav"><a href="../index.html#overview">研究概览</a><a href="../index.html#timeline">项目之旅</a><a href="../index.html#milestone-1">阶段成果一</a><a href="../index.html#milestone-2">阶段成果二</a><a href="../index.html#milestone-final">期末报告</a><a href="../index.html#tools">工具栈</a></nav>
+  <button class="menu-toggle theme-toggle" aria-label="展开导航" title="导航">&#9776;</button>
+  <button class="theme-toggle" aria-label="切换主题" title="切换深浅色">&#9790;</button>
+</div></header>
+<main class="doc" class="doc-shell">
+<div class="container">
+  <a class="back-link" href="../index.html">&#8592; 返回首页</a>
+  <div class="doc-crumb"><a href="../index.html">首页</a> / 工具栈 / 法律实务</div>
+  <h1 id="skill">标书制作 Skill</h1>
+<p>这是一个本地、可审计的 Word 标书生产工具链。它把招标文件、模板、历史标书和本次项目材料按角色绑定，生成 source map、<code>bid_plan.yaml</code>、可编辑 DOCX 和质量门禁报告。</p>
+<h2 id="_1">公开范围</h2>
+<p>本仓库副本保留：</p>
+<ul>
+<li><code>SKILL.md</code>：Agent 调用规则和流程；</li>
+<li><code>scripts/</code>：工作区扫描、source map、素材管理、DOCX 构建和质量检查；</li>
+<li><code>references/</code>：标书起草与合规清单；</li>
+<li><code>examples/</code>：使用“示例律师事务所”等虚构主体脱敏后的配置样例。</li>
+</ul>
+<p>未上传 <code>knowledge_base/</code>：原目录包含长期积累的具体律所、律师、资质和历史项目材料。公开版本要求使用者在自己的私有素材库中重新绑定，不得补造人员、业绩、证书或报价。</p>
+<h2 id="_2">最小检查</h2>
+<div class="codehilite"><pre><span></span><code>python3<span class="w"> </span>-m<span class="w"> </span>py_compile<span class="w"> </span>scripts/*.py
+python3<span class="w"> </span>scripts/03_vault_manager.py<span class="w"> </span>--help
+</code></pre></div>
+
+<p>完整操作时先阅读 <code>SKILL.md</code>，再在独立项目目录中声明 <code>template</code>、<code>requirements</code>、<code>historical_bid</code>、<code>lawyer_material</code> 和 <code>output</code> 等角色。原始招标文件和模板应留在私有工作区。</p>
+</div>
+</main>
+<footer class="site-footer"><div class="container">
+  <span><strong>刘明杰</strong> · 学号 226030105008 · 人工智能大模型应用（AI for Social Science） · 2026 秋季 · 更新于 2026-12-23</span>
+  <span>本站为课程作业展示 · <a href="https://haichaozheng.github.io/ai4s-showcase/intro.html" target="_blank" rel="noopener">课程官方主页 &#8599;</a></span>
+</div></footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

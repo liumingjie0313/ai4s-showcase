@@ -1,0 +1,349 @@
+:root {
+  --ink: #17221f;
+  --muted: #5f6f69;
+  --paper: #fffdf8;
+  --panel: #f5f1e7;
+  --line: #d8d3c6;
+  --accent: #0b6b57;
+  --accent-soft: #dff2eb;
+  --warm: #b75a28;
+  --code: #f0ede5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #e9ece8;
+  color: var(--ink);
+  font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.72;
+}
+
+body {
+  margin: 0;
+}
+
+.book {
+  background: var(--paper);
+  box-shadow: 0 18px 60px rgba(23, 34, 31, 0.16);
+  margin: 32px auto;
+  max-width: 1080px;
+}
+
+.cover {
+  background:
+    linear-gradient(135deg, rgba(11, 107, 87, 0.98), rgba(12, 74, 68, 0.98)),
+    #0b6b57;
+  color: #fff;
+  min-height: 760px;
+  padding: 92px 84px 70px;
+  position: relative;
+}
+
+.cover::after {
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  border-radius: 50%;
+  content: "";
+  height: 360px;
+  position: absolute;
+  right: -120px;
+  top: 120px;
+  width: 360px;
+}
+
+.cover-kicker {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  opacity: 0.8;
+  text-transform: uppercase;
+}
+
+.cover h1 {
+  border: 0;
+  color: #fff;
+  font-family: "Songti SC", "Noto Serif CJK SC", serif;
+  font-size: clamp(2.5rem, 6vw, 4.8rem);
+  line-height: 1.14;
+  margin: 88px 0 36px;
+  max-width: 780px;
+  padding: 0;
+}
+
+.cover-rule {
+  background: #e4bf7a;
+  height: 4px;
+  margin: 0 0 34px;
+  width: 84px;
+}
+
+.cover-meta {
+  display: grid;
+  gap: 8px;
+  font-size: 1.08rem;
+  margin: 0;
+}
+
+.cover-meta strong {
+  color: rgba(255, 255, 255, 0.72);
+  display: inline-block;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  margin-right: 14px;
+  width: 68px;
+}
+
+.cover-note {
+  bottom: 64px;
+  font-size: 0.86rem;
+  left: 84px;
+  max-width: 560px;
+  opacity: 0.72;
+  position: absolute;
+}
+
+.content {
+  margin: 0 auto;
+  max-width: 900px;
+  padding: 58px 72px 84px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: #123e35;
+  font-family: "Noto Serif CJK SC", "Songti SC", serif;
+  line-height: 1.28;
+}
+
+h2 {
+  border-bottom: 2px solid var(--accent);
+  font-size: 2rem;
+  margin: 72px 0 28px;
+  padding-bottom: 12px;
+}
+
+h3 {
+  border-left: 5px solid var(--accent);
+  font-size: 1.48rem;
+  margin: 52px 0 16px;
+  padding-left: 16px;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: #07624f;
+  text-decoration-color: #76afa2;
+  text-underline-offset: 3px;
+}
+
+strong {
+  color: #163b32;
+}
+
+ul,
+ol {
+  margin: 0.5em 0 1.1em;
+  padding-left: 1.55em;
+}
+
+li {
+  margin: 0.34em 0;
+}
+
+blockquote {
+  background: var(--accent-soft);
+  border-left: 5px solid var(--accent);
+  color: #23483f;
+  margin: 28px 0;
+  padding: 18px 22px;
+}
+
+blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+code {
+  background: var(--code);
+  border-radius: 4px;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 0.86em;
+  padding: 0.12em 0.32em;
+}
+
+pre {
+  background: #18231f;
+  border-radius: 9px;
+  color: #edf8f4;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  padding: 20px 22px;
+  white-space: pre-wrap;
+}
+
+pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+table {
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  line-height: 1.48;
+  margin: 24px 0 34px;
+  width: 100%;
+}
+
+th,
+td {
+  border: 1px solid var(--line);
+  padding: 9px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: #123e35;
+  color: #fff;
+  font-weight: 700;
+  position: sticky;
+  top: 0;
+}
+
+tr:nth-child(even) td {
+  background: #faf8f2;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 42px 0;
+}
+
+.print-note {
+  color: var(--muted);
+  font-size: 0.86rem;
+  margin-top: 20px;
+}
+
+@media (max-width: 760px) {
+  .book {
+    margin: 0;
+  }
+
+  .cover {
+    min-height: 620px;
+    padding: 64px 34px;
+  }
+
+  .cover-note {
+    bottom: 42px;
+    left: 34px;
+    right: 34px;
+  }
+
+  .content {
+    padding: 38px 24px 64px;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 17mm 14mm 18mm;
+  }
+
+  html {
+    background: #fff;
+    font-size: 10.5pt;
+    line-height: 1.6;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .book {
+    box-shadow: none;
+    margin: 0;
+    max-width: none;
+  }
+
+  .cover {
+    break-after: page;
+    height: 267mm;
+    margin: -17mm -14mm -18mm;
+    min-height: 0;
+    padding: 38mm 28mm 26mm;
+  }
+
+  .cover h1 {
+    font-size: 37pt;
+    margin-top: 48mm;
+  }
+
+  .content {
+    max-width: none;
+    padding: 0;
+  }
+
+  h2 {
+    break-before: page;
+    font-size: 20pt;
+    margin-top: 0;
+  }
+
+  h3 {
+    break-after: avoid;
+    font-size: 14pt;
+    margin-top: 28px;
+  }
+
+  p,
+  li {
+    orphans: 3;
+    widows: 3;
+  }
+
+  table {
+    font-size: 7.7pt;
+    table-layout: fixed;
+  }
+
+  th,
+  td {
+    overflow-wrap: anywhere;
+    padding: 5px 6px;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tr,
+  blockquote,
+  pre {
+    break-inside: avoid;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+  }
+
+  pre {
+    font-size: 8.2pt;
+  }
+}

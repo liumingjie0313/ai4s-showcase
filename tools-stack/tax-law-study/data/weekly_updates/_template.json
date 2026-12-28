@@ -1,0 +1,80 @@
+{
+  "week": 3,
+  "title": "第3辑：每周增量更新模板（支持理论讲义型与实战争议型）",
+  "published_date": "YYYY-MM-DD",
+  "notes": "复制本模板为 week-03.json，填写对应模块后运行 python3 scripts/build.py 即可自动合并。track 为 theory（基础理论与框架）或 practice（争议与非诉实战）。",
+  "modules": [
+    {
+      "id": "t2-02",
+      "track": "theory",
+      "stage_id": "stage-2",
+      "week": 3,
+      "order": 2,
+      "status": "published",
+      "title": "企业所得税精讲（示例）",
+      "subtitle": "收入确认、税前扣除三原则、资产税务处理与亏损弥补",
+      "estimated_minutes": 30,
+      "tags": ["企业所得税", "税前扣除", "亏损弥补"],
+      "policy_volatility": {
+        "level": "high",
+        "label": "高频政策变动区",
+        "note": "说明本模块政策变动特征。"
+      },
+      "study_steps": [
+        { "step": 1, "title": "读定义与推导", "minutes": 10, "detail": "学习核心法条与制度原理。" },
+        { "step": 2, "title": "看对比与算例", "minutes": 10, "detail": "掌握类比表与数字算例。" },
+        { "step": 3, "title": "自测与核验", "minutes": 10, "detail": "完成互动自测并核验官方库。" }
+      ],
+      "core_definition": {
+        "term": "核心概念名称",
+        "definition": "教材级清晰定义。",
+        "statutory_basis": "已核验的法律条文或待核验说明。"
+      },
+      "underlying_logic": {
+        "title": "制度逻辑与法条精解",
+        "paragraphs": ["第一段原理推导...", "第二段实务衔接..."],
+        "key_rules": [
+          { "label": "规则一", "text": "核心规则说明", "citation": "出处" }
+        ]
+      },
+      "legal_analogy_table": {
+        "analogy_intro": "对比导入语",
+        "comparison_title": "对照表标题",
+        "headers": ["维度", "类别A", "类别B"],
+        "rows": [["示例", "内容A", "内容B"]]
+      },
+      "numeric_example": {
+        "title": "极简数字算例",
+        "assumptions": "假设前提说明",
+        "steps": ["步骤1", "步骤2"],
+        "legal_implication": "法律含义总结"
+      },
+      "common_pitfalls": [
+        { "title": "误区1", "mistake": "常见错误认识", "correction": "正确理解" }
+      ],
+      "practice_bridge": {
+        "litigation_hook": "向诉讼板块的衔接说明",
+        "non_litigation_hook": "向非诉板块的衔接说明",
+        "related_module_ids": ["p4-04"]
+      },
+      "self_test": {
+        "question": "3分钟自测题干",
+        "question_type": "理论应用",
+        "key_points": ["要点1", "要点2"],
+        "reference_analysis": "参考解析"
+      },
+      "references": [
+        {
+          "id": "ref-t2-02-1",
+          "hierarchy": "法律（已核验原文） / 部门规章 [待官方核验]",
+          "verification_status": "pending_verification",
+          "title": "法规或案例标题",
+          "citation": "规范内容摘要",
+          "source_lib": "全国人大网 / 国家税务总局政策法规库",
+          "search_keywords": ["关键词1", "关键词2"],
+          "verification_note": "核验提示"
+        }
+      ]
+    }
+  ]
+}

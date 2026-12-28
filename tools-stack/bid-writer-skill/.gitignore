@@ -1,0 +1,7 @@
+.bidwork/
+knowledge_base/
+*.docx
+*.pdf
+*.zip
+__pycache__/
+*.pyc

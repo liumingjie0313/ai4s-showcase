@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>公开自研工具索引 · 刘明杰</title>
+  <style>
+    :root { --ink:#17221f; --accent:#0b6b57; --line:#d8d3c6; --paper:#fffdf8; --soft:#edf6f2; }
+    * { box-sizing:border-box; }
+    body { background:#e9ece8; color:var(--ink); font-family:"PingFang SC","Microsoft YaHei",sans-serif; line-height:1.7; margin:0; }
+    main { background:var(--paper); box-shadow:0 18px 60px rgba(23,34,31,.14); margin:36px auto; max-width:980px; padding:56px 64px 72px; }
+    h1 { color:#123e35; font-family:"Songti SC",serif; font-size:2.3rem; margin:0 0 10px; }
+    .lead { border-bottom:2px solid var(--accent); color:#53635d; margin-bottom:30px; padding-bottom:24px; }
+    .notice { background:var(--soft); border-left:5px solid var(--accent); margin:24px 0 34px; padding:18px 22px; }
+    .tool { border:1px solid var(--line); border-radius:10px; display:grid; gap:10px; grid-template-columns:190px 1fr; margin:18px 0; padding:22px 24px; }
+    .tool h2 { color:#123e35; font-family:"Songti SC",serif; font-size:1.32rem; margin:0; }
+    .tool p { margin:0; }
+    .links { display:flex; flex-wrap:wrap; gap:12px; margin-top:8px; }
+    a { color:#07624f; text-underline-offset:3px; }
+    footer { border-top:1px solid var(--line); color:#63716c; font-size:.88rem; margin-top:42px; padding-top:22px; }
+    @media (max-width:720px) { main { margin:0; padding:34px 24px; } .tool { grid-template-columns:1fr; } }
+    @media print { body { background:#fff; } main { box-shadow:none; margin:0; max-width:none; padding:16mm; } .tool { break-inside:avoid; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>公开自研工具索引</h1>
+  <p class="lead">七项原本只保存在本机的工具已脱敏并进入 <strong>ai4s-showcase</strong>。每项同时提供 GitHub 源码入口和 GitHub Pages 说明页。</p>
+  <div class="notice"><strong>公开边界：</strong>真实案件、客户与证据材料、律师和律所素材、私人知识库、API Key、SMTP 授权码、日志、运行数据库和虚拟环境均未上传。详见仓库 <a href="https://github.com/liumingjie0313/ai4s-showcase/tree/main/tools-stack">tools-stack</a> 根说明。</div>
+
+  <section class="tool"><h2>CaseDeadlineReminder</h2><div><p>期限提取、规则推演、强提醒、邮件发送留痕与本地备份。</p><div class="links"><a href="https://github.com/liumingjie0313/ai4s-showcase/tree/main/tools-stack/case-deadline-reminder">GitHub 源码</a><a href="https://liumingjie0313.github.io/ai4s-showcase/docs/tool-case-deadline-reminder.html">网页说明</a></div></div></section>
+  <section class="tool"><h2>标书制作 Skill</h2><div><p>source map、结构化计划、DOCX 生成、事实溯源与质量门禁。</p><div class="links"><a href="https://github.com/liumingjie0313/ai4s-showcase/tree/main/tools-stack/bid-writer-skill">GitHub 源码</a><a href="https://liumingjie0313.github.io/ai4s-showcase/docs/tool-bid-writer-skill.html">网页说明</a></div></div></section>
+  <section class="tool"><h2>案件梳理工作平台</h2><div><p>只读归档、时间线清洗、病灶侦查和可离线打开的单文件 HTML 工作台。</p><div class="links"><a href="https://github.com/liumingjie0313/ai4s-showcase/tree/main/tools-stack/case-review-platform">GitHub 源码</a><a href="https://liumingjie0313.github.io/ai4s-showcase/docs/tool-case-review-platform.html">网页说明</a></div></div></section>
+  <section class="tool"><h2>legal-case-research</h2><div><p>争议焦点、类案检索、真实性核验、原文摘录和长期知识管理。</p><div class="links"><a href="https://github.com/liumingjie0313/ai4s-showcase/tree/main/tools-stack/legal-case-research">GitHub 源码</a><a href="https://liumingjie0313.github.io/ai4s-showcase/docs/tool-legal-case-research.html">网页说明</a></div></div></section>
+  <section class="tool"><h2>lawyer-letter-skill</h2><div><p>商事争议十阶段工作流、金额核验、律师函生成与独立质量审查。</p><div class="links"><a href="https://github.com/liumingjie0313/ai4s-showcase/tree/main/tools-stack/lawyer-letter-skill">GitHub 源码</a><a href="https://liumingjie0313.github.io/ai4s-showcase/docs/tool-lawyer-letter-skill.html">网页说明</a></div></div></section>
+  <section class="tool"><h2>财税法学习工作台</h2><div><p>四板块、十六模块、离线讲义、知识图谱、高亮、自测与本地学习留痕。</p><div class="links"><a href="https://github.com/liumingjie0313/ai4s-showcase/tree/main/tools-stack/tax-law-study">GitHub 源码</a><a href="https://liumingjie0313.github.io/ai4s-showcase/docs/tool-tax-law-study.html">网页说明</a></div></div></section>
+  <section class="tool"><h2>legal-academic-paper</h2><div><p>中国法学论文的法源台账、论证地图、写作、引证核验和模拟评审。</p><div class="links"><a href="https://github.com/liumingjie0313/ai4s-showcase/tree/main/tools-stack/legal-academic-paper">GitHub 源码</a><a href="https://liumingjie0313.github.io/ai4s-showcase/docs/tool-legal-academic-paper.html">网页说明</a></div></div></section>
+  <footer>刘明杰 · 学号 226030105008 · 《我做社科研究中用到的AI工具》公开工具索引</footer>
+</main>
+</body>
+</html>

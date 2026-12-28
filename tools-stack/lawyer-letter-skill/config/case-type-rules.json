@@ -1,0 +1,84 @@
+{
+  "case_types": {
+    "合同款项催收": {
+      "code": "DEBT_COLLECTION",
+      "default_strategy": "正式催告型",
+      "applicable_rules": ["LL-F-001","LL-F-002","LL-F-003","LL-F-004","LL-F-005","LL-F-006","LL-F-007","LL-F-008","LL-F-009","LL-F-010","LL-F-011","LL-F-012","GR-001","GR-002","GR-003","GR-004","GR-005","GR-006","GR-009"],
+      "retention_layers": ["first","second","third","fourth","fifth"],
+      "structure": "default",
+      "requires_grace_period": true
+    },
+    "合同履行催告": {
+      "code": "PERFORMANCE_DEMAND",
+      "default_strategy": "正式催告型",
+      "applicable_rules": ["LL-F-001","LL-F-002","LL-F-004","LL-F-005","LL-F-008","LL-F-009","LL-F-010","LL-F-011","LL-F-012","GR-001","GR-002","GR-009"],
+      "retention_layers": ["first","fourth"],
+      "structure": "performance_demand",
+      "requires_grace_period": true
+    },
+    "逾期付款及违约责任主张": {
+      "code": "BREACH_CLAIM",
+      "default_strategy": "正式催告型",
+      "applicable_rules": ["LL-F-001","LL-F-002","LL-F-003","LL-F-004","LL-F-005","LL-F-006","LL-F-007","LL-F-008","LL-F-009","LL-F-010","LL-F-011","LL-F-012","GR-001","GR-002","GR-003","GR-004","GR-005","GR-006","GR-009"],
+      "retention_layers": ["first","second","third","fourth","fifth"],
+      "structure": "default",
+      "requires_grace_period": true
+    },
+    "工程结算及工程款催收": {
+      "code": "PROJECT_SETTLEMENT",
+      "default_strategy": "正式催告型",
+      "applicable_rules": ["LL-F-001","LL-F-002","LL-F-003","LL-F-004","LL-F-005","LL-F-006","LL-F-007","LL-F-008","LL-F-009","LL-F-010","LL-F-011","LL-F-012","GR-001","GR-002","GR-003","GR-004","GR-005","GR-006","GR-009"],
+      "retention_layers": ["first","second","third","fourth","fifth"],
+      "structure": "default",
+      "requires_grace_period": true
+    },
+    "合同解除及解除通知": {
+      "code": "TERMINATION_NOTICE",
+      "default_strategy": "解除通知型",
+      "applicable_rules": ["LL-F-001","LL-F-002","LL-F-004","LL-F-005","LL-F-008","LL-F-010","LL-F-011","LL-F-012","GR-001","GR-002","GR-004","GR-009"],
+      "retention_layers": ["fourth","fifth"],
+      "structure": "termination",
+      "requires_grace_period": false
+    },
+    "违约警告": {
+      "code": "BREACH_WARNING",
+      "default_strategy": "严正警告型",
+      "applicable_rules": ["LL-F-001","LL-F-002","LL-F-004","LL-F-005","LL-F-008","LL-F-010","LL-F-011","LL-F-012","GR-001","GR-002","GR-009"],
+      "retention_layers": ["third","fourth","fifth"],
+      "structure": "warning",
+      "requires_grace_period": false
+    },
+    "合同权利义务确认": {
+      "code": "RIGHT_CONFIRMATION",
+      "default_strategy": "权利主张型",
+      "applicable_rules": ["LL-F-001","LL-F-002","LL-F-004","LL-F-008","LL-F-010","LL-F-011","LL-F-012","GR-001","GR-002","GR-009"],
+      "retention_layers": ["fourth","fifth"],
+      "structure": "confirmation",
+      "requires_grace_period": false
+    },
+    "商事纠纷权利保留": {
+      "code": "RIGHT_RESERVATION",
+      "default_strategy": "权利主张型",
+      "applicable_rules": ["LL-F-001","LL-F-002","LL-F-004","LL-F-008","LL-F-010","LL-F-011","LL-F-012","GR-001","GR-002","GR-005","GR-009"],
+      "retention_layers": ["fourth","fifth"],
+      "structure": "reservation",
+      "requires_grace_period": false
+    }
+  },
+  "strategy_types": {
+    "温和沟通型": {"level": 1, "retention_layers": ["first","fourth"]},
+    "正式催告型": {"level": 2, "retention_layers": ["first","second","fourth","fifth"]},
+    "严正警告型": {"level": 3, "retention_layers": ["first","second","third","fourth","fifth"]},
+    "权利主张型": {"level": 4, "retention_layers": ["fourth","fifth"]},
+    "解除通知型": {"level": 5, "retention_layers": ["fourth","fifth"]}
+  },
+  "mandatory_baselines": ["GR-009","LL-F-007","GR-001_principles"],
+  "confirmation_required": [
+    "重大事实冲突",
+    "核心法律争议",
+    "金额计算口径选择",
+    "重大权利处分",
+    "发函策略选择",
+    "最终对外文本"
+  ]
+}

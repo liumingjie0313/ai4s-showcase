@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>财税法实战学习工作台</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <button id="mobileMenuBtn" class="icon-btn mobile-only" type="button" aria-label="展开目录">
+          <span>☰ 目录</span>
+        </button>
+        <div>
+          <div class="brand-title-row">
+            <h1 id="siteTitle" class="brand-title">财税法实战学习工作台</h1>
+            <span id="lastUpdatedBadge" class="meta-pill">更新：加载中</span>
+          </div>
+          <p id="siteSubtitle" class="brand-subtitle">法学研究生 / 律所实习生 · 每次 20–30 分钟体系化学习</p>
+        </div>
+      </div>
+
+      <nav class="primary-tabs" role="tablist" aria-label="一级学习专区">
+        <button class="primary-tab active" data-tab="theory" role="tab" aria-selected="true" type="button">
+          📚 基础理论与框架
+        </button>
+        <button class="primary-tab" data-tab="practice" role="tab" aria-selected="false" type="button">
+          ⚖️ 争议与非诉实战
+        </button>
+        <button class="primary-tab" data-tab="graph" role="tab" aria-selected="false" type="button">
+          🗺️ 全局知识图谱
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="progress-summary" title="全库 16 个核心模块学习进度">
+          <div class="progress-text">
+            <span>全局进度</span>
+            <strong id="overallProgressText">0 / 16</strong>
+          </div>
+          <div class="progress-track">
+            <div id="overallProgressBar" class="progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="backup-actions">
+          <button id="showGuideBtn" class="btn btn-ghost btn-sm hidden" type="button">使用指引</button>
+          <button id="exportProgressBtn" class="btn btn-secondary btn-sm" type="button" title="导出进度、笔记、高亮标记与核验记录为 JSON">导出备份</button>
+          <label class="btn btn-secondary btn-sm import-label" title="从 JSON 备份恢复全部学习记录与高亮标记">
+            导入恢复
+            <input id="importProgressInput" type="file" accept=".json,application/json" hidden />
+          </label>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="workspaceShell" class="workspace-shell">
+    <aside id="sidebar" class="sidebar" aria-label="模块导航与篇内大纲">
+      <div class="sidebar-controls">
+        <div class="search-box">
+          <input id="searchInput" type="search" placeholder="搜索讲义、法条、争议焦点…" aria-label="搜索模块" />
+        </div>
+        <div id="filterPills" class="filter-pills" role="tablist" aria-label="筛选模块">
+          <button class="filter-pill active" data-filter="all" type="button">全部</button>
+          <button class="filter-pill" data-filter="published" type="button">完整讲义</button>
+          <button class="filter-pill" data-filter="skeleton" type="button">框架待更</button>
+          <button class="filter-pill" data-filter="uncompleted" type="button">未完成</button>
+        </div>
+      </div>
+
+      <div class="sidebar-scroll">
+        <nav id="moduleNav" class="module-nav"></nav>
+
+        <section id="tocSidebarBox" class="toc-sidebar-box hidden" aria-label="本篇目录大纲">
+          <div class="toc-header">本篇目录大纲 (TOC)</div>
+          <ul id="tocSidebarList" class="toc-list"></ul>
+        </section>
+      </div>
+
+      <div class="sidebar-footer">
+        <p class="sidebar-tip">划选正文任意文字即可弹出<strong>四色高亮荧光笔</strong>，标记自动持久化至本地浏览器并支持随 JSON 备份导出。</p>
+      </div>
+    </aside>
+
+    <div id="sidebarBackdrop" class="sidebar-backdrop hidden"></div>
+
+    <main id="mainContent" class="main-content">
+      <div class="reading-container">
+        <!-- 新手 3 步使用指引卡片 -->
+        <section id="onboardingCard" class="onboarding-card" aria-label="新手 3 步使用指引">
+          <div class="onboarding-header">
+            <div class="onboarding-title-wrap">
+              <span class="badge badge-accent">新手 3 步使用指引</span>
+              <h2 class="onboarding-title">如何用每次 20–30 分钟拿下财税法实务体系？</h2>
+            </div>
+            <div class="onboarding-controls">
+              <button id="toggleGuideBtn" class="btn btn-ghost btn-sm" type="button">收起</button>
+              <button id="dismissGuideBtn" class="btn btn-ghost btn-sm" type="button">关闭</button>
+            </div>
+          </div>
+          <div id="onboardingBody" class="onboarding-grid">
+            <div class="onboarding-step">
+              <div class="step-num">1</div>
+              <div>
+                <h3>先读理论底座，再进实战攻防</h3>
+                <p>在 <strong>📚 基础理论与框架</strong> 读通法理原则、三张表与《增值税法》讲义，再切至 <strong>⚖️ 争议与非诉实战</strong> 练诉讼攻防。</p>
+              </div>
+            </div>
+            <div class="onboarding-step">
+              <div class="step-num">2</div>
+              <div>
+                <h3>划词多色高亮 + TOC 快速跳转</h3>
+                <p>阅读时鼠标划选关键句即可按 <strong>定义/法条/算理/误区</strong> 四色高亮；点击左侧或顶部 <strong>TOC 大纲</strong> 随时定位段落。</p>
+              </div>
+            </div>
+            <div class="onboarding-step">
+              <div class="step-num">3</div>
+              <div>
+                <h3>自动存档 + 权威核验与周更</h3>
+                <p>进度、笔记、高亮与核验勾选自动存入浏览器，支持右上角 <strong>导出备份</strong>。周更包放入 <code>data/weekly_updates/</code> 后运行 <code>build.py</code> 即可增量合并。</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 当前阅读视图（理论/实战） -->
+        <article id="moduleDetail" class="module-detail"></article>
+
+        <!-- 全局知识图谱视图 -->
+        <section id="knowledgeGraphView" class="knowledge-graph-view hidden"></section>
+
+        <footer class="workspace-footer">
+          <div class="whitelist-box">
+            <strong>权威来源白名单与核验声明：</strong>
+            本工作台区分「已核验现行法律条文（经北大法宝 pkulaw / 全国人大网核对施行日期与条号）」与「[待官方核验] 配套条例、征管口径及司法判例」；其余检索指引严格限定全国人大网、中国政府网、国家税务总局政策法规库、财政部官网、中国裁判文书网、最高人民法院公报/指导性案例、人民法院案例库、威科先行、北大法宝、中国税务报及知名律所公开实务文章。
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <!-- 划词高亮浮动工具栏 -->
+  <div id="highlightToolbar" class="hl-toolbar hidden" role="toolbar" aria-label="文本高亮标记工具">
+    <span class="hl-toolbar-label">高亮：</span>
+    <button type="button" class="hl-color-btn hl-yellow" data-hl-color="yellow" title="暖黄：核心定义">定义</button>
+    <button type="button" class="hl-color-btn hl-green" data-hl-color="green" title="浅绿：法条与结论">法条</button>
+    <button type="button" class="hl-color-btn hl-blue" data-hl-color="blue" title="浅蓝：算理与对比">算理</button>
+    <button type="button" class="hl-color-btn hl-pink" data-hl-color="pink" title="粉红：误区与风险">误区</button>
+  </div>
+
+  <!-- 已高亮片段点击编辑弹层 -->
+  <div id="highlightEditPopover" class="hl-toolbar hidden" role="dialog" aria-label="编辑高亮标记">
+    <button type="button" class="hl-swatch hl-yellow" data-edit-color="yellow" title="改暖黄"></button>
+    <button type="button" class="hl-swatch hl-green" data-edit-color="green" title="改浅绿"></button>
+    <button type="button" class="hl-swatch hl-blue" data-edit-color="blue" title="改浅蓝"></button>
+    <button type="button" class="hl-swatch hl-pink" data-edit-color="pink" title="改粉红"></button>
+    <button type="button" id="removeHighlightBtn" class="hl-remove-btn">取消高亮</button>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="data/bundle.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

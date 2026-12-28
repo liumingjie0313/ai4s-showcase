@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://legal-research.local/schemas/search_log.json",
+  "title": "检索日志",
+  "description": "记录每次检索操作的详细日志",
+  "type": "object",
+  "required": [
+    "检索ID",
+    "案件唯一标识",
+    "检索时间",
+    "检索层级",
+    "检索来源",
+    "检索关键词",
+    "检索条件",
+    "检索结果数量",
+    "检索结果"
+  ],
+  "properties": {
+    "检索ID": {
+      "type": "string",
+      "description": "本次检索的唯一标识 UUID"
+    },
+    "案件唯一标识": {
+      "type": "string",
+      "description": "关联的案件唯一标识"
+    },
+    "检索时间": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "检索层级": {
+      "type": "string",
+      "description": "检索所属层级",
+      "enum": ["第一层", "第二层", "第三层", "第四层"]
+    },
+    "检索来源": {
+      "type": "string",
+      "description": "检索的数据来源",
+      "enum": [
+        "人民法院案例库",
+        "最高人民法院官网",
+        "各级法院官网",
+        "中国裁判文书网",
+        "指导性案例",
+        "典型案例",
+        "人民法院报",
+        "专业法律媒体",
+        "律师事务所案例分析",
+        "网络公开检索",
+        "专业数据库"
+      ]
+    },
+    "来源优先级": {
+      "type": "string",
+      "enum": ["第一优先级", "第二优先级", "第三优先级"]
+    },
+    "检索关键词": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "检索条件": {
+      "type": "string",
+      "description": "具体的检索条件描述"
+    },
+    "检索结果数量": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "检索结果": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "案名": {"type": "string"},
+          "法院": {"type": "string"},
+          "案号": {"type": "string"},
+          "来源链接": {"type": "string"},
+          "命中理由": {"type": "string"},
+          "是否纳入候选": {"type": "boolean"},
+          "排除原因": {"type": "string"}
+        }
+      }
+    },
+    "未命中方向": {
+      "type": "array",
+      "description": "记录未命中的检索方向",
+      "items": {"type": "string"}
+    },
+    "检索限制": {
+      "type": "string",
+      "description": "本次检索遇到的限制说明"
+    },
+    "反向案例": {
+      "type": "array",
+      "description": "找到的反向案例",
+      "items": {"type": "string"}
+    },
+    "Token消耗": {
+      "type": "integer",
+      "description": "本次检索的 Token 消耗（估算）"
+    }
+  },
+  "additionalProperties": false
+}

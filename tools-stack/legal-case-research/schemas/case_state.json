@@ -1,0 +1,242 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://legal-research.local/schemas/case_state.json",
+  "title": "案件状态文件",
+  "description": "案件工作区的核心状态文件，记录案件全生命周期状态",
+  "type": "object",
+  "required": [
+    "案件名称",
+    "案件唯一标识",
+    "当前阶段",
+    "材料清单",
+    "已分析材料",
+    "已确认争议焦点",
+    "已确认检索方向",
+    "已完成检索层级",
+    "候选案例",
+    "用户选择案例",
+    "数据库操作审批状态",
+    "已批准预算",
+    "已下载全文",
+    "已完成原文摘录",
+    "Word生成审批状态",
+    "归档审批状态",
+    "当前未完成事项",
+    "下一步任务",
+    "更新时间",
+    "系统版本"
+  ],
+  "properties": {
+    "案件名称": {
+      "type": "string",
+      "description": "案件名称",
+      "minLength": 1
+    },
+    "案件唯一标识": {
+      "type": "string",
+      "description": "UUID 格式的案件唯一标识",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+    },
+    "当前阶段": {
+      "type": "string",
+      "description": "案件当前所处阶段",
+      "enum": [
+        "created",
+        "materials_read",
+        "analysis_done",
+        "focus_confirmed",
+        "search_direction_confirmed",
+        "searching",
+        "candidates_ready",
+        "cases_selected",
+        "db_approval_pending",
+        "db_approved",
+        "fulltext_downloaded",
+        "excerpts_done",
+        "report_review_pending",
+        "report_approved",
+        "word_generated",
+        "archive_pending",
+        "archived"
+      ]
+    },
+    "材料清单": {
+      "type": "array",
+      "description": "原始材料文件清单",
+      "items": {
+        "type": "object",
+        "required": ["文件名", "路径", "类型", "大小"],
+        "properties": {
+          "文件名": {"type": "string"},
+          "路径": {"type": "string"},
+          "类型": {"type": "string", "enum": ["docx", "doc", "pdf", "txt", "md", "xlsx", "其他"]},
+          "大小": {"type": "integer", "description": "字节数"},
+          "读取状态": {"type": "string", "enum": ["未读取", "已读取", "读取失败"], "default": "未读取"}
+        }
+      }
+    },
+    "已分析材料": {
+      "type": "array",
+      "description": "已完成分析的材料",
+      "items": {"type": "string"}
+    },
+    "已确认争议焦点": {
+      "type": "array",
+      "description": "经用户确认的争议焦点",
+      "items": {
+        "type": "object",
+        "required": ["焦点名称", "优先级"],
+        "properties": {
+          "焦点名称": {"type": "string"},
+          "对应事实": {"type": "string"},
+          "法律关系": {"type": "string"},
+          "规范依据": {"type": "string"},
+          "检索问题": {"type": "string"},
+          "不同裁判立场": {"type": "string"},
+          "优先级": {"type": "integer", "minimum": 1}
+        }
+      }
+    },
+    "已确认检索方向": {
+      "type": "object",
+      "description": "经用户确认的检索方向",
+      "properties": {
+        "确认时间": {"type": "string", "format": "date-time"},
+        "关键词": {"type": "array", "items": {"type": "string"}},
+        "检索条件": {"type": "string"},
+        "四层检索配置": {
+          "type": "object",
+          "properties": {
+            "第一层": {"type": "boolean"},
+            "第二层": {"type": "boolean"},
+            "第三层": {"type": "boolean"},
+            "第四层": {"type": "boolean"}
+          }
+        }
+      }
+    },
+    "已完成检索层级": {
+      "type": "array",
+      "description": "已完成的检索层级",
+      "items": {"type": "string", "enum": ["第一层", "第二层", "第三层", "第四层"]}
+    },
+    "候选案例": {
+      "type": "array",
+      "description": "检索到的候选案例",
+      "items": {
+        "type": "object",
+        "required": ["案例编号", "案名", "检索层级"],
+        "properties": {
+          "案例编号": {"type": "string"},
+          "案名": {"type": "string"},
+          "法院": {"type": "string"},
+          "案号": {"type": "string"},
+          "裁判日期": {"type": "string"},
+          "基本事实": {"type": "string"},
+          "争议焦点": {"type": "string"},
+          "裁判观点": {"type": "string"},
+          "与本案相似之处": {"type": "string"},
+          "与本案不同之处": {"type": "string"},
+          "参考价值": {"type": "string"},
+          "检索层级": {"type": "string", "enum": ["第一层", "第二层", "第三层", "第四层"]},
+          "层级标签": {"type": "array", "items": {"type": "string"}},
+          "原始来源": {"type": "string"},
+          "来源链接": {"type": "string"},
+          "真实性核验状态": {"type": "string", "enum": ["已核验", "部分核验", "待核验", "无法核验"]},
+          "事实相似度": {"type": "string", "enum": ["高", "中", "低"]},
+          "法律参考价值": {"type": "string", "enum": ["高", "中", "低"]},
+          "裁判规则明确程度": {"type": "string", "enum": ["高", "中", "低"]},
+          "来源可靠性": {"type": "string", "enum": ["高", "中", "低"]},
+          "参考价值类型": {"type": "string", "enum": ["直接裁判依据型", "事实参照型", "法律解释型", "论证方法型", "反向参考型"]}
+        }
+      }
+    },
+    "用户选择案例": {
+      "type": "array",
+      "description": "用户选择进入全文处理的案例",
+      "items": {"type": "string"}
+    },
+    "数据库操作审批状态": {
+      "type": "object",
+      "description": "专业数据库操作审批状态",
+      "properties": {
+        "状态": {"type": "string", "enum": ["未申请", "待审批", "已批准", "已拒绝", "已执行", "已暂停"]},
+        "数据库名称": {"type": "string"},
+        "审批申请ID": {"type": "string"},
+        "批准时间": {"type": "string", "format": "date-time"},
+        "已批准预算": {"type": "object"}
+      }
+    },
+    "已批准预算": {
+      "type": "object",
+      "description": "已批准的 Token 预算",
+      "properties": {
+        "数据库名称": {"type": "string"},
+        "预计页面数量": {"type": "integer"},
+        "预计截图数量": {"type": "integer"},
+        "预计下载全文数量": {"type": "integer"},
+        "Token消耗估算区间": {"type": "string"},
+        "估算依据": {"type": "string"},
+        "额外消耗风险": {"type": "string"}
+      }
+    },
+    "已下载全文": {
+      "type": "array",
+      "description": "已下载的案例全文",
+      "items": {
+        "type": "object",
+        "properties": {
+          "案例编号": {"type": "string"},
+          "文件名": {"type": "string"},
+          "文件路径": {"type": "string"},
+          "文件格式": {"type": "string", "enum": ["docx", "pdf", "txt", "其他"]},
+          "下载方式": {"type": "string", "enum": ["自动下载", "手动下载"]}
+        }
+      }
+    },
+    "已完成原文摘录": {
+      "type": "array",
+      "description": "已完成裁判原文摘录的案例",
+      "items": {"type": "string"}
+    },
+    "Word生成审批状态": {
+      "type": "object",
+      "description": "Word 报告生成审批状态",
+      "properties": {
+        "状态": {"type": "string", "enum": ["未申请", "待审批", "已批准", "已拒绝", "已生成"]},
+        "审批时间": {"type": "string", "format": "date-time"},
+        "报告路径": {"type": "string"},
+        "报告版本": {"type": "string"}
+      }
+    },
+    "归档审批状态": {
+      "type": "object",
+      "description": "案件归档审批状态",
+      "properties": {
+        "状态": {"type": "string", "enum": ["未申请", "待审批", "已批准", "已拒绝", "已归档"]},
+        "审批时间": {"type": "string", "format": "date-time"},
+        "归档路径": {"type": "string"},
+        "案例编号列表": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "当前未完成事项": {
+      "type": "array",
+      "description": "当前未完成的任务列表",
+      "items": {"type": "string"}
+    },
+    "下一步任务": {
+      "type": "string",
+      "description": "下一步需要执行的任务"
+    },
+    "更新时间": {
+      "type": "string",
+      "format": "date-time",
+      "description": "状态文件最后更新时间"
+    },
+    "系统版本": {
+      "type": "string",
+      "description": "生成此状态文件的系统版本"
+    }
+  },
+  "additionalProperties": false
+}

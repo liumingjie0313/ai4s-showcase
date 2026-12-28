@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://legal-research.local/schemas/db_approval.json",
+  "title": "数据库操作预算审批申请",
+  "description": "专业数据库操作的预算审批申请记录",
+  "type": "object",
+  "required": [
+    "申请ID",
+    "数据库名称",
+    "检索案例",
+    "关键词和检索条件",
+    "浏览器操作步骤",
+    "预计页面数量",
+    "预计截图数量",
+    "预计下载全文数量",
+    "Token消耗估算区间",
+    "估算依据",
+    "额外消耗风险",
+    "用户手动操作替代方案",
+    "审批状态"
+  ],
+  "properties": {
+    "申请ID": {
+      "type": "string",
+      "description": "申请唯一标识 UUID"
+    },
+    "案件唯一标识": {
+      "type": "string",
+      "description": "关联案件 ID"
+    },
+    "数据库名称": {
+      "type": "string",
+      "description": "目标数据库",
+      "examples": ["北大法宝", "威科先行", "无讼", "中国裁判文书网"]
+    },
+    "检索案例": {
+      "type": "array",
+      "description": "计划检索的案例列表",
+      "items": {
+        "type": "object",
+        "properties": {
+          "案名": {"type": "string"},
+          "案号": {"type": "string"},
+          "法院": {"type": "string"}
+        }
+      }
+    },
+    "关键词和检索条件": {
+      "type": "string",
+      "description": "具体的关键词和高级检索条件"
+    },
+    "浏览器操作步骤": {
+      "type": "array",
+      "description": "逐步操作说明",
+      "items": {"type": "string"}
+    },
+    "预计页面数量": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "预计浏览的页面数"
+    },
+    "预计截图数量": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "预计截取的截图数"
+    },
+    "预计下载全文数量": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "预计下载的文书数"
+    },
+    "Token消耗估算区间": {
+      "type": "string",
+      "description": "如 5000-8000"
+    },
+    "估算依据": {
+      "type": "string",
+      "description": "估算方法和参考"
+    },
+    "额外消耗风险": {
+      "type": "string",
+      "description": "可能导致超预算的风险"
+    },
+    "用户手动操作替代方案": {
+      "type": "string",
+      "description": "手动替代流程说明"
+    },
+    "审批状态": {
+      "type": "string",
+      "enum": ["待审批", "已批准", "已拒绝", "已执行", "已暂停", "超预算暂停"]
+    },
+    "审批时间": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "实际Token消耗": {
+      "type": "integer",
+      "description": "操作完成后的实际 Token 消耗"
+    },
+    "审批备注": {
+      "type": "string",
+      "description": "审批备注或修改说明"
+    }
+  },
+  "additionalProperties": false
+}

@@ -209,6 +209,7 @@ def render_milestone(ms: dict) -> str:
 
 def render_tools(tools: list) -> str:
     cards = ""
+    tools_n = len(tools)
     for t in tools:
         link = f'<a class="more" href="{t["page"]}">架构说明 &#8599;</a>' if t.get("page") else ""
         cards += f"""<div class="card">
@@ -221,7 +222,7 @@ def render_tools(tools: list) -> str:
     return f"""<section id="tools" class="container">
   <div class="section-kicker">Tool Stack</div>
   <h2 class="section-title">个人 AI4S 工具栈 · 自设计工具库</h2>
-  <p class="section-desc">覆盖科研全流程的工具栈，含 3 个自设计工具（均附源码与架构说明）。详见 <a href="docs/tools-stack.html">工具栈架构汇总 &#8599;</a>。</p>
+  <p class="section-desc">覆盖科研、仿真与法律研究流程的工具栈，含 {tools_n} 个自设计工具（均附源码或公开说明）。详见 <a href="docs/tools-stack.html">工具栈架构汇总 &#8599;</a>。</p>
   <div class="card-grid">{cards}</div>
 </section>"""
 
@@ -276,7 +277,7 @@ def build_tools_stack() -> str:
   <div class="doc-crumb"><a href="../index.html">首页</a> / 工具栈汇总</div>
   <h1>个人科研工具栈汇总</h1>
   <blockquote><strong>阶段成果二（W8，15%）</strong>：覆盖文献检索、综述、空缺识别、假设构建、方法设计等环节的个人工具栈，其中至少 2 个为自设计工具。</blockquote>
-  <p>当前已构建 <strong>3 个自设计工具</strong>，覆盖文献智能与选题两大模块。工具栈遵循统一原则：<strong>人判断、AI 执行</strong>；关键闸口人工裁决；全过程留痕可审计。</p>
+  <p>当前已公开 <strong>{len(DATA["tools"])} 个自设计工具</strong>，覆盖文献检索、综述、研究空缺、仿真、期限管理、案件梳理、类案检索、法律文书和财税法学习。工具栈遵循统一原则：<strong>人判断、AI 执行</strong>；关键闸口人工裁决；全过程留痕可审计。</p>
   {tools}
   <h2>待补模块</h2>
   <ul>

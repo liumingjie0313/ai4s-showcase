@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "thresholds": {
+    "silence_days": 180,
+    "burst_multiplier": 2.5,
+    "minimum_burst_events": 5,
+    "minimum_substantive_chars": 4,
+    "temporal_eligible_precisions": [
+      "exact",
+      "date_only"
+    ],
+    "conflict_pair_days": 14,
+    "hot_window_limit": 8,
+    "hot_window_min_score": 1.0,
+    "max_events_per_llm_batch": 80,
+    "max_chars_per_llm_batch": 14000,
+    "max_flags_per_dimension": 12
+  },
+  "dimensions": [
+    {
+      "id": "contract_conduct_divergence",
+      "code": "CCD",
+      "name": "文本与行为背离",
+      "english_name": "Contract vs. Conduct",
+      "description": "书面合同约定与实际聊天履行、口头变更、私人账户收付款之间的冲突。",
+      "prompt_template": "围绕维度「{dimension_name}（{english_name}）」审查窗口 {window_label} 内案件「{case_name}」的证据。该维度含义：{description}。重点关注：{rules_hint}。必须引用给定事件编号，区分合同文本、实际履行行为和待核实推测：\n{context}",
+      "severity_weight": 1.3,
+      "color": "#b83b32",
+      "local_hints": [
+        "书面条款与口头减免、延期或变更并存",
+        "合同指定对公账户但聊天出现私人账户、个人收款码或第三方代收代付",
+        "实际履行方式、金额或主体与合同文本明显不一致"
+      ]
+    },
+    {
+      "id": "temporal_anomalies",
+      "code": "TMP",
+      "name": "时间轴长静默断点与异常爆发",
+      "english_name": "Temporal Anomalies",
+      "description": "超 180 天或接近诉讼时效临界点的沟通空白，以及短期内消息和附件密度骤增的突发事件簇。",
+      "prompt_template": "围绕维度「{dimension_name}（{english_name}）」审查窗口 {window_label} 内案件「{case_name}」的证据。该维度含义：{description}。重点关注：{rules_hint}。结合时间戳、断点和事件密度判断其法律意义，不要把单纯沉默直接等同于放弃权利：\n{context}",
+      "severity_weight": 1.15,
+      "color": "#b36b16",
+      "local_hints": [
+        "相邻实质事件间隔达到或超过 180 天",
+        "长静默结束后突然出现催告、违约、起诉、律师函或集中补证",
+        "同一月份消息数量达到全周期月均值的 2.5 倍以上"
+      ]
+    },
+    {
+      "id": "actor_authority_drift",
+      "code": "AAD",
+      "name": "主体越权、混同与身份漂移",
+      "english_name": "Actor & Authority Drift",
+      "description": "经办人离职、无授权承诺减免或延期、关联公司或个人代付代收引发的表见代理或人格混同风险。",
+      "prompt_template": "围绕维度「{dimension_name}（{english_name}）」审查窗口 {window_label} 内案件「{case_name}」的证据。该维度含义：{description}。重点关注：{rules_hint}。请分析发言人的身份变化、授权边界、收付款主体以及公司和个人之间的混同迹象：\n{context}",
+      "severity_weight": 1.25,
+      "color": "#6c4bb6",
+      "local_hints": [
+        "自称负责人、经理或经办人的主体离职、换岗后仍作出承诺",
+        "未经书面授权提出减免、延期、折扣、解除或放弃权利",
+        "关联公司、法定代表人或员工个人代收代付但缺少委托或追认材料"
+      ]
+    },
+    {
+      "id": "tone_inflection",
+      "code": "TON",
+      "name": "话语情绪与措辞第一拐点",
+      "english_name": "Tone Inflection",
+      "description": "双方从正常协作第一次出现异议、整改、拒签、律师函、违约、解除等对抗措辞的临界窗口。",
+      "prompt_template": "围绕维度「{dimension_name}（{english_name}）」审查窗口 {window_label} 内案件「{case_name}」的证据。该维度含义：{description}。重点关注：{rules_hint}。识别措辞由协作转向对抗的首次拐点及其前后触发事件：\n{context}",
+      "severity_weight": 0.95,
+      "color": "#c25a2a",
+      "local_hints": [
+        "首次出现异议、整改、拒签、投诉、律师函、违约、解除或起诉",
+        "称呼、礼貌用语或回应速度发生突变",
+        "从协商语气升级为最后通牒、责任切割或明确拒绝履行"
+      ]
+    },
+    {
+      "id": "missing_evidence_link",
+      "code": "MSL",
+      "name": "证据链物理缺口与孤证预警",
+      "english_name": "Missing Link",
+      "description": "聊天中提及外部重要补充协议、寄送凭证或其他关键材料，但案件材料库中实际缺失的幽灵证据。",
+      "prompt_template": "围绕维度「{dimension_name}（{english_name}）」审查窗口 {window_label} 内案件「{case_name}」的证据。该维度含义：{description}。重点关注：{rules_hint}。仅根据材料库文件清单判定疑似缺失，不得把普通寒暄误判为关键证据；须给出需要补充调取的具体材料：\n{context}",
+      "severity_weight": 1.2,
+      "color": "#237a6b",
+      "local_hints": [
+        "聊天明确提及补充协议、承诺函、担保函、对账单或还款计划",
+        "聊天提及已邮寄、已签收、快递单、回执或寄送凭证但库内无对应文件",
+        "关键外部文件只有转述或截图，缺少原件、完整附件或签章页"
+      ]
+    }
+  ]
+}

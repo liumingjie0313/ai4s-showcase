@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="人工智能大模型应用 · AI for Social Science · 课程作业展示 · 刘明杰（学号 226030105008）">
+<meta name="author" content="刘明杰">
+<title>财税法实战学习工作台 · 离线知识树 · 刘明杰 · AI4S 个人工具栈与科研产出</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+  <a class="brand" href="../index.html">刘明杰 · AI4S Portfolio<small>226030105008 · AI FOR SOCIAL SCIENCE · 2026 FALL</small></a>
+  <nav class="nav" id="site-nav"><a href="../index.html#overview">研究概览</a><a href="../index.html#timeline">项目之旅</a><a href="../index.html#milestone-1">阶段成果一</a><a href="../index.html#milestone-2">阶段成果二</a><a href="../index.html#milestone-final">期末报告</a><a href="../index.html#tools">工具栈</a></nav>
+  <button class="menu-toggle theme-toggle" aria-label="展开导航" title="导航">&#9776;</button>
+  <button class="theme-toggle" aria-label="切换主题" title="切换深浅色">&#9790;</button>
+</div></header>
+<main class="doc" class="doc-shell">
+<div class="container">
+  <a class="back-link" href="../index.html">&#8592; 返回首页</a>
+  <div class="doc-crumb"><a href="../index.html">首页</a> / 工具栈 / 法学学习</div>
+  <h1 id="v20">财税法实战学习工作台（v2.0 体系化升级版）</h1>
+<p>面向<strong>法学研究生 / 律所实习生</strong>（具备民商法与公司法基础，偏诉讼起步、后期向非诉拓展）的纯静态财税法学习工作台。</p>
+<hr />
+<h2 id="v20_1">一、v2.0 核心架构升级亮点</h2>
+<ol>
+<li><strong>三大一级学习专区</strong>：</li>
+<li><strong>📚 基础理论与框架</strong>：采用 <code>max-width: 780px</code> 居中教材级舒适排版，配备可跳转目录大纲（TOC），每篇讲义包含【核心定义卡片】【底层逻辑推导】【民商法类比与对比表】【极简数字算例】【常见误区提示】【争议与非诉接口】【互动自测】【权威来源核验】。</li>
+<li><strong>⚖️ 争议与非诉实战</strong>：按“人话底座 → 典型争议切片（三方攻防）→ 非诉风控接口 → 自测复述”展开，并可直接一键跳回前置理论底座。</li>
+<li><strong>🗺️ 全局知识图谱</strong>：全景展示 4 大板块、16 个核心模块的层级知识树与上下位制度依赖脉络。</li>
+<li><strong>体系化知识树（4 大板块 × 16 个核心模块）</strong>：</li>
+<li><strong>板块一（全 4 篇完整讲义）</strong>：财税法基本原则、会计三张表勾稽逻辑、税制要素与 18 个税种全景图、税会差异底层逻辑；</li>
+<li><strong>板块二（增值税精讲已上线 + 两大所得税框架）</strong>：《增值税法》精讲（依据 2026-01-01 施行的《中华人民共和国增值税法》逐条校准）、企业所得税精讲、个人所得税精讲；</li>
+<li><strong>板块三（全 4 篇完整实战）</strong>：发票与抵扣损失、包税条款效力、违约金含税认定、股权转让与对赌回购；</li>
+<li><strong>板块四（5 篇框架大纲，支持每周增量更新）</strong>：偷逃税界限、税务稽查与复议清税前置、追征期与核定抗辩、收并购税务尽调清单、商事合同涉税条款模板。</li>
+<li><strong>原生 JS 四色文本高亮与持久化</strong>：</li>
+<li>鼠标划选讲义或案例正文任意文字，即可弹出浮动工具栏按 <strong>定义（暖黄）/ 法条（浅绿）/ 算理（浅蓝）/ 误区（粉红）</strong> 高亮标记；</li>
+<li>点击已有高亮可更换颜色或取消；全部标记与进度、自测草稿、复述笔记、核验勾选一起自动保存在浏览器 <code>localStorage</code> 中，并支持导出/导入 JSON 备份。</li>
+<li><strong>权威法源核验分级</strong>：</li>
+<li>核心基本法律（《立法法(2023修正)》《税收征收管理法(2015修正)》《会计法(2024修正)》《增值税法》《企业所得税法》《个人所得税法》及 14 部单行税法位阶）已经北大法宝（pkulaw）核验原文与施行日期；配套条例、征管口径与司法判例均标明 <code>[待官方核验]</code> 与白名单官方库检索词。</li>
+</ol>
+<hr />
+<h2 id="_1">二、如何打开与部署</h2>
+<ul>
+<li><strong>本地学习</strong>：在仓库中直接打开 <code>tools-stack/tax-law-study/index.html</code>（数据已打包在 <code>data/bundle.js</code>，离线可用）。</li>
+<li><strong>每周增量更新</strong>：复制 <code>data/weekly_updates/_template.json</code> 为 <code>week-03.json</code> 等文件并填充内容，运行：
+  <code>bash
+  cd tools-stack/tax-law-study
+  python3 scripts/build.py</code></li>
+<li><strong>GitHub Pages 自动发布</strong>：推送到 GitHub 仓库 <code>main</code> 分支并在 Repository Settings → Pages 选择 <code>GitHub Actions</code>，<a href=".github/workflows/deploy.yml">.github/workflows/deploy.yml</a> 会自动执行 <code>python3 scripts/build.py</code> 并部署。</li>
+</ul>
+</div>
+</main>
+<footer class="site-footer"><div class="container">
+  <span><strong>刘明杰</strong> · 学号 226030105008 · 人工智能大模型应用（AI for Social Science） · 2026 秋季 · 更新于 2026-12-23</span>
+  <span>本站为课程作业展示 · <a href="https://haichaozheng.github.io/ai4s-showcase/intro.html" target="_blank" rel="noopener">课程官方主页 &#8599;</a></span>
+</div></footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>
