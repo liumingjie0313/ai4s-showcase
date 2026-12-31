@@ -5,7 +5,7 @@
 > **在线地址**：https://liumingjie0313.github.io/ai4s-showcase/
 > **源码仓库**：https://github.com/liumingjie0313/ai4s-showcase
 
-> **当前进度**：W1–W7 已完成并归档（2026-12-23），**阶段成果一（W5，25%）已达 100%**；W6 为 StatsPAI 实证实验（docs/w6-statspai.html），W7 为 dsh 插件实验与谢林模型仿真（docs/w7-dsh.html，源文件 week7/）；W8–W9 随作业推进增量更新。全程未删除或修改任何原始作业文件——归档均为复制。
+> **当前进度**：W1–W8 已完成并归档（2026-12-31），**阶段成果一（W5，25%）与阶段成果二（W8，15%）均达 100%**；W6 为 StatsPAI 实证实验（docs/w6-statspai.html），W7 为 dsh 插件实验与谢林模型仿真（docs/w7-dsh.html，源文件 week7/），W8 为 LangGraph 智能体与舆论极化仿真（docs/w8-langgraph.html，源文件 week8/）；W9 随作业推进增量更新。全程未删除或修改任何原始作业文件——归档均为复制。
 
 ---
 

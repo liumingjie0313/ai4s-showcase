@@ -218,7 +218,7 @@ def render_tools(tools: list) -> str:
   <div class="card-foot">{badge(t['status'])}{link}</div>
 </div>"""
     cards += """<div class="card placeholder">
-  <h3>＋ 你的下一个工具</h3><p>工具栈持续扩充中：W8 将补入 LangGraph 科研智能体系统。</p>""" + badge("pending") + "</div>"
+  <h3>＋ 你的下一个工具</h3><p>工具栈持续扩充中：W8 已补入 LangGraph 科研智能体与社会仿真系统。</p>""" + badge("pending") + "</div>"
     return f"""<section id="tools" class="container">
   <div class="section-kicker">Tool Stack</div>
   <h2 class="section-title">个人 AI4S 工具栈 · 自设计工具库</h2>

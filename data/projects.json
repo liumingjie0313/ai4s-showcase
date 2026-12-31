@@ -459,12 +459,12 @@
       "title": "LangGraph 科研智能体 · 工具栈汇总",
       "module": "写作集成",
       "milestone": "阶段成果二 15%",
-      "status": "in_progress",
-      "summary": "已有 3 个自设计工具（my-paper-search、review-gen、gap-analysis）；工具栈汇总文档与 LangGraph 系统待补。",
+      "status": "completed",
+      "summary": "已完成 LangGraph StateGraph、工具与 MCP、Subagents 多智能体与 Mesa+Streamlit 舆论极化仿真（路线 A+B），并归档 3 个自设计工具。",
       "deliverables": [
         {
           "name": "个人科研工具栈汇总（≥2 自设计工具）",
-          "status": "in_progress",
+          "status": "completed",
           "path": "tools-stack/",
           "page": "docs/tools-stack.html"
         },
@@ -487,9 +487,10 @@
           "page": "docs/tool-gap-analysis.html"
         },
         {
-          "name": "LangGraph 设计方案 / 运行记录 / interrupt 断点",
-          "status": "pending",
-          "path": null
+          "name": "LangGraph 智能体与舆论极化仿真（设计方案 / 运行记录 / 反思）",
+          "status": "completed",
+          "path": "week8/",
+          "page": "docs/w8-langgraph.html"
         }
       ]
     },
@@ -598,10 +599,10 @@
       "label": "阶段成果二",
       "week": "W8",
       "weight": "15%",
-      "status": "in_progress",
-      "progress": 80,
+      "status": "completed",
+      "progress": 100,
       "title": "个人科研工具栈汇总",
-      "desc": "覆盖文献检索、综述、研究设计、仿真、法律实务与知识管理的个人工具栈。当前已公开 10 个自设计工具，LangGraph 系统仍待补。",
+      "desc": "覆盖文献检索、综述、研究设计、仿真、法律实务与知识管理的个人工具栈。已公开 10 个自设计工具，并完成 LangGraph 智能体与社会仿真实验归档。",
       "cards": [
         {
           "title": "自设计工具① · my-paper-search",
@@ -635,9 +636,9 @@
         },
         {
           "title": "LangGraph 科研智能体",
-          "status": "pending",
-          "note": "待更新（W8 补齐）",
-          "page": null
+          "status": "completed",
+          "note": "StateGraph / 工具与 MCP / Subagents / Mesa 舆论极化仿真（路线 A+B）",
+          "page": "docs/w8-langgraph.html"
         }
       ]
     },
@@ -1034,6 +1035,12 @@
       "title": "legal-academic-paper · 中国法学论文工作流",
       "source": "tools-stack/legal-academic-paper/README.md",
       "crumb": "工具栈 / 法学研究"
+    },
+    {
+      "file": "w8-langgraph",
+      "title": "W8 · LangGraph 科研智能体与社会仿真",
+      "source": "week8/DISPLAY.md",
+      "crumb": "W8 / 智能体与仿真"
     }
   ]
 }
